@@ -123,9 +123,7 @@
     </nav>
     <h1 class="fw-bold">{% trans "Scaling & Polishing" %}</h1>
     <p class="hero-sub mx-auto">{% trans "Professional deep cleaning to remove plaque, tartar, and surface stains." %}</p>
-    <div class="mt-4">
-      <a href="{% url 'main:contact' %}#book" class="btn btn-warning text-dark py-2 px-4 rounded-pill fw-bold">{% trans "Book a Professional Clean from" %} {{ service.starting_price }}</a>
-    </div>
+   
   </div>
 </section>
 
@@ -417,21 +415,4 @@
     {% include 'components/related_services_row.html' %}
   </div>
 </section>
-
-<!-- 6. CTA STRIP -->
-<div class="nd-cta-strip" id="book">
-  <div class="cta-inner container">
-    <h2>{% trans "Give Your Smile a Fresh Start" %}</h2>
-    <p>{% trans "Experience the incredibly smooth, clean feeling of professionally polished teeth." %}</p>
-    <div class="d-flex gap-3 justify-content-center flex-wrap">
-      <a href="{% url 'main:contact' %}#appointment" class="btn btn-light rounded-pill px-4 py-2.5 fw-bold text-dark shadow-sm d-inline-flex align-items-center gap-2">
-        {% trans "Book Your Cleaning Now" %}
-      </a>
-      <a href="{% url 'main:smile_transformations' %}" class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-bold d-inline-flex align-items-center gap-2">
-        {% trans "View Smile Gallery" %}
-      </a>
-    </div>
-  </div>
-</div>
-
 {% endblock %}
