@@ -131,7 +131,6 @@
 }
 
 /* ── Buttons ─────────────────────────────────────────────── */
-.btn-nd-green,
 .cf-btn-primary {
   background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
   color: #fff !important;
@@ -150,7 +149,6 @@
   text-decoration: none !important;
 }
 
-.btn-nd-green:hover,
 .cf-btn-primary:hover {
   background: linear-gradient(135deg, #0369A1 0%, #075985 100%) !important;
   transform: translateY(-2px) !important;
@@ -158,7 +156,6 @@
   color: #fff !important;
 }
 
-.btn-nd-gold,
 .cf-btn-outline-primary {
   background: transparent !important;
   color: #0284C7 !important;
@@ -176,7 +173,6 @@
   text-decoration: none !important;
 }
 
-.btn-nd-gold:hover,
 .cf-btn-outline-primary:hover {
   background: #0284C7 !important;
   color: #FFFFFF !important;
@@ -185,7 +181,6 @@
   box-shadow: 0 6px 20px rgba(2, 132, 199, 0.25) !important;
 }
 
-.btn-nd-white,
 .cf-btn-outline {
   background: rgba(255, 255, 255, 0.12) !important;
   color: #FFFFFF !important;
@@ -205,7 +200,6 @@
   text-decoration: none !important;
 }
 
-.btn-nd-white:hover,
 .cf-btn-outline:hover {
   background: #FFFFFF !important;
   color: #081C33 !important;
@@ -214,316 +208,4 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
 }
 
-/* ── Stat Cards ──────────────────────────────────────────── */
-.nd-stat-card {
-  background: #fff;
-  border-radius: 16px;
-  border: 1px solid #E2E8F0;
-  padding: 24px 20px;
-  text-align: center;
-  box-shadow: 0 4px 16px rgba(11, 37, 69, 0.04);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
 
-.nd-stat-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.14);
-  border-color: #0284C7;
-}
-
-.nd-stat-card .stat-num {
-  font-family: var(--cf-font-head, 'Outfit', sans-serif);
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--cf-primary, #0284C7);
-  line-height: 1;
-  margin-bottom: 6px;
-}
-
-.nd-stat-card .stat-label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.nd-stat-card .stat-icon {
-  font-size: 2rem;
-  color: var(--cf-primary, #0284C7);
-  margin-bottom: 12px;
-  display: block;
-}
-
-/* ── Feature / Value Cards ───────────────────────────────── */
-.nd-value-card {
-  background: #fff;
-  border-radius: 18px;
-  border: 1px solid #E2E8F0;
-  padding: 28px 24px;
-  box-shadow: 0 4px 18px rgba(11, 37, 69, 0.04);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.nd-value-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 36px rgba(2, 132, 199, 0.16);
-  border-color: #0284C7;
-}
-
-.nd-value-card .vc-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
-  background: rgba(2, 132, 199, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--cf-primary, #0284C7);
-  margin-bottom: 18px;
-  transition: all 0.3s ease;
-}
-
-.nd-value-card:hover .vc-icon {
-  background: var(--cf-primary, #0284C7);
-  color: #fff;
-}
-
-.nd-value-card h5 {
-  font-family: var(--cf-font-head, 'Outfit', sans-serif);
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--cf-navy, #081C33);
-  margin-bottom: 8px;
-}
-
-.nd-value-card p {
-  font-size: 0.9rem;
-  color: #64748B;
-  line-height: 1.65;
-  margin: 0;
-}
-
-/* ── Checklist ───────────────────────────────────────────── */
-.nd-checklist {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 24px;
-}
-
-.nd-checklist li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--cf-text-dark);
-  line-height: 1.5;
-}
-
-.nd-checklist li i {
-  color: var(--cf-primary);
-  font-size: 1rem;
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-
-@media (max-width: 575.98px) {
-  .nd-checklist { grid-template-columns: 1fr; }
-}
-
-/* ── Doctor Cards (Niko Dental Premium) ────────────────────────── */
-.cf-doctor-card,
-.nd-doctor-card {
-  background: #FFFFFF;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(8, 28, 51, 0.06);
-  border: 1.5px solid #E2E8F0;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-  height: 100%;
-}
-
-.cf-doctor-card:hover,
-.nd-doctor-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 45px rgba(2, 132, 199, 0.16);
-  border-color: rgba(2, 132, 199, 0.4);
-}
-
-.cf-doc-photo-wrap,
-.nd-doctor-card .doc-photo-wrap {
-  position: relative;
-  overflow: hidden;
-  height: 320px;
-  background: linear-gradient(135deg, #081C33 0%, #0B2545 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cf-doc-img,
-.nd-doctor-card .doc-photo-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cf-doctor-card:hover .cf-doc-img,
-.nd-doctor-card:hover .doc-photo-wrap img {
-  transform: scale(1.06);
-}
-
-.cf-doc-photo-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(8, 28, 51, 0.85) 0%, rgba(8, 28, 51, 0.2) 40%, rgba(8, 28, 51, 0) 100%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.cf-doc-specialty-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  color: #0284C7;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 50px;
-  letter-spacing: 0.3px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  border: 1px solid rgba(2, 132, 199, 0.15);
-}
-
-.cf-doc-status-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 2;
-  background: rgba(8, 28, 51, 0.85);
-  backdrop-filter: blur(8px);
-  color: #FFFFFF;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: 50px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.cf-doc-body {
-  padding: 24px 22px 24px;
-  background: #FFFFFF;
-}
-
-.cf-doc-name {
-  font-family: var(--cf-font-head, 'Outfit', sans-serif);
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #081C33;
-  letter-spacing: -0.01em;
-}
-
-.cf-doc-designation {
-  font-size: 0.88rem;
-  color: #0284C7;
-  font-weight: 600;
-}
-
-/* ── Clinic Gallery ──────────────────────────────────────── */
-.clinic-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: auto;
-  gap: 12px;
-}
-
-.clinic-gallery .gallery-item {
-  border-radius: 16px;
-  overflow: hidden;
-  position: relative;
-}
-
-.clinic-gallery .gallery-item img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-  display: block;
-}
-
-.clinic-gallery .gallery-item:first-child {
-  grid-column: span 2;
-}
-
-.clinic-gallery .gallery-item:first-child img {
-  height: 340px;
-}
-
-.clinic-gallery .gallery-item:hover img {
-  transform: scale(1.05);
-}
-
-.clinic-gallery .gallery-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(8, 28, 51, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.clinic-gallery .gallery-item:hover .gallery-overlay {
-  opacity: 1;
-}
-
-.clinic-gallery .gallery-overlay i {
-  font-size: 2rem;
-  color: #fff;
-}
-
-@media (max-width: 767.98px) {
-  .clinic-gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .clinic-gallery .gallery-item:first-child {
-    grid-column: span 2;
-  }
-
-  .clinic-gallery .gallery-item:first-child img {
-    height: 240px;
-  }
-
-  .clinic-gallery .gallery-item img {
-    height: 160px;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .clinic-gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .clinic-gallery .gallery-item:first-child {
-    grid-column: span 1;
-  }
-}

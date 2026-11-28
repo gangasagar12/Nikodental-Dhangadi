@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const btnNpr = document.getElementById("btn-npr");
     const btnUsd = document.getElementById("btn-usd");
     const priceCols = document.querySelectorAll(".price-col");
+    if (!btnNpr || !btnUsd || !priceCols.length) return;
     
     let exchangeRate = 0.0075; // Fallback rate (1 NPR = 0.0075 USD)
 

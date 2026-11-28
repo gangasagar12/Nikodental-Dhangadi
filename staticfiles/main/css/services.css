@@ -185,70 +185,6 @@
   margin: 0 auto 28px;
 }
 
-/* Service Detail Buttons */
-.btn-nd-green,
-.btn-nd-primary {
-  background: var(--cf-primary, #0284C7);
-  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-  color: #fff;
-  border: none;
-  border-radius: var(--cf-radius-full, 9999px);
-  padding: 12px 30px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: all 0.25s ease;
-  display: inline-flex;
-  align-items: center;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
-}
-
-.btn-nd-green:hover,
-.btn-nd-primary:hover {
-  background: linear-gradient(135deg, #0369A1 0%, #075985 100%);
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
-}
-
-.btn-nd-gold {
-  background: #F59E0B;
-  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-  color: #FFFFFF;
-  border: none;
-  border-radius: var(--cf-radius-full, 9999px);
-  padding: 12px 30px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  transition: all 0.25s ease;
-  display: inline-flex;
-  align-items: center;
-}
-
-.btn-nd-gold:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
-  color: #FFFFFF;
-}
-
-.btn-nd-white {
-  background: #fff;
-  color: var(--cf-navy, #0B2545);
-  border: 1px solid var(--cf-border);
-  border-radius: var(--cf-radius-full, 9999px);
-  padding: 12px 30px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  transition: all 0.25s ease;
-  display: inline-flex;
-  align-items: center;
-}
-
-.btn-nd-white:hover {
-  background: var(--cf-primary-subtle, #F0F9FF);
-  color: var(--cf-primary, #0284C7);
-  transform: translateY(-2px);
-}
-
 /* Filters */
 .service-filters {
   display: flex;
@@ -444,35 +380,3 @@
   transform: translateX(4px);
 }
 
-/* Trust Bar */
-.trust-bar {
-  background: var(--cf-primary-subtle, #F0F9FF);
-  padding: 34px 0;
-  border-top: 1px solid var(--cf-border, #E2E8F0);
-  margin-top: 40px;
-}
-
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.trust-icon {
-  font-size: 2.4rem;
-  color: var(--cf-primary, #0284C7);
-}
-
-.trust-text h5 {
-  margin: 0 0 3px 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--cf-navy, #0B2545);
-  font-family: var(--cf-font-head, 'Outfit', sans-serif);
-}
-
-.trust-text p {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--cf-text-secondary, #475569);
-}
