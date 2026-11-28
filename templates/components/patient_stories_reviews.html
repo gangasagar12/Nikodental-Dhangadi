@@ -1,0 +1,534 @@
+{% load static %}
+{% load i18n %}
+
+<!-- ================================================================= -->
+<!-- PATIENT STORIES & REVIEWS (UNIFIED SOCIAL PROOF EXPERIENCE)      -->
+<!-- ================================================================= -->
+<section id="patient-stories-reviews" class="psr-main-section" aria-labelledby="psrMainTitle">
+  <div class="container">
+    
+    <!-- 1. SECTION HEADER -->
+    <div class="psr-header text-center mx-auto">
+      <div class="psr-eyebrow-pill mb-3">
+        
+        <span>{% trans "PATIENT STORIES & REVIEWS" %}</span>
+      </div>
+      <h2 id="psrMainTitle" class="psr-main-title">
+        {% trans "Exceptional care, in our patients' own words." %}
+      </h2>
+      <p class="psr-subtitle">
+        {% trans "From independent Google ratings to real patient experiences, discover why thousands of patients trust CareFirst Dental Clinic in Kathmandu." %}
+      </p>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- 2. AUTHENTIC GOOGLE REVIEWS TRUST SHOWCASE CARD               -->
+    <!-- ============================================================= -->
+    <div class="psr-google-showcase mt-5 p-4 p-md-5 text-center mx-auto" style="max-width: 820px;">
+      <div class="d-inline-flex align-items-center gap-2 mb-3 bg-white px-3.5 py-1.5 rounded-pill shadow-sm border">
+        <svg class="psr-g-icon" width="20" height="20" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.17 0 9.99 0 12s.45 3.83 1.25 5.42l4.03-3.15z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+        </svg>
+        <span class="fw-bold text-dark small text-uppercase letter-spacing-1">Google Business Rating</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">100% Verified</span>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-center flex-wrap gap-3 mb-2">
+        <span class="psr-big-rating">5.0</span>
+        <div class="text-start">
+          <div class="psr-big-stars text-warning mb-1" aria-label="5.0 out of 5 stars">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+          </div>
+          <p class="text-muted small mb-0 fw-semibold">
+            {% trans "Rated 5.0 / 5.0 based on" %} <strong class="text-dark">{% if google_business %}{{ google_business.review_count|default:34 }}{% else %}34{% endif %}+ {% trans "Google Reviews" %}</strong>
+          </p>
+        </div>
+      </div>
+
+      <p class="psr-clinic-loc text-secondary mb-4">
+        <i class="bi bi-geo-alt-fill text-danger me-1"></i> {% trans "Carefirst Dental Clinic · Shankhamul, Kathmandu" %}
+      </p>
+
+      <!-- Direct Google Actions -->
+      <div class="d-flex align-items-center justify-content-center flex-wrap gap-3 pt-2">
+        <a href="https://maps.google.com/?cid=8403623970546070943" target="_blank" rel="noopener" class="btn psr-google-primary-btn rounded-pill px-4 py-2.5 fw-bold shadow-sm">
+          <i class="bi bi-google me-2 text-primary"></i> {% trans "Read Real Reviews on Google" %} ({% if google_business %}{{ google_business.review_count|default:34 }}{% else %}34{% endif %}) <i class="bi bi-arrow-up-right ms-1"></i>
+        </a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJceVAcnkZ6zkRnzVbFnqrn3Q" target="_blank" rel="noopener" class="btn psr-google-outline-btn rounded-pill px-3.5 py-2.5 fw-bold">
+          <i class="bi bi-pencil-square me-1.5 text-success"></i> {% trans "Write a Google Review" %}
+        </a>
+      </div>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- 3. SUBTLE ELEGANT VISUAL TRANSITION DIVIDER                   -->
+    <!-- ============================================================= -->
+    <div class="psr-divider my-5">
+      <span class="psr-divider-line"></span>
+      <span class="psr-divider-badge">
+         {% trans "Patient Testimonials" %}
+      </span>
+      <span class="psr-divider-line"></span>
+    </div>
+
+  </div> <!-- /container -->
+
+  <!-- ============================================================= -->
+  <!-- 4. CONTINUOUSLY FLOWING PATIENT TESTIMONIALS (RIGHT TO LEFT) -->
+  <!-- ============================================================= -->
+  <div class="psr-continuous-flow-section">
+    <div class="container text-center mb-4">
+      <div class="psr-stories-badge text-uppercase fw-bold mb-2">
+        {% trans "PATIENT EXPERIENCES" %}
+      </div>
+      <h3 class="psr-stories-title fw-bold mb-2">
+        {% trans "Real treatments. Real transformations. Real people." %}
+      </h3>
+      <p class="text-muted mx-auto" style="max-width: 600px;">
+        {% trans "Read authentic experiences from patients who underwent root canal, cosmetic veneers, teeth whitening, and dental implants at CareFirst." %}
+      </p>
+    </div>
+
+    <!-- Swiper Infinite Linear Right-to-Left Continuous Marquee Ticker -->
+    <div class="swiper psrContinuousSwiper swiper-container-continuous" style="padding: 1rem 0 2rem 0; cursor: grab;">
+      <div class="swiper-wrapper">
+        {% for ts in patient_stories %}
+        <div class="swiper-slide" style="width: 360px; height: auto;">
+          <div class="ts-flow-card">
+            <div>
+              <div class="ts-flow-header">
+                <div class="ts-flow-avatar">
+                  {% if ts.photo %}
+                    <img src="{{ ts.photo.url }}" alt="{{ ts.patient_name }}">
+                  {% else %}
+                    <span>{{ ts.patient_name|slice:":2"|upper }}</span>
+                  {% endif %}
+                </div>
+                <div>
+                  <h5 class="ts-flow-name">{{ ts.patient_name }}</h5>
+                  <p class="ts-flow-treatment">{{ ts.treatment|default:_("Dental Care") }}</p>
+                </div>
+              </div>
+
+              <div class="ts-flow-stars">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+
+              <p class="ts-flow-quote">"{{ ts.review }}"</p>
+            </div>
+
+            <div class="ts-flow-footer d-flex align-items-center justify-content-between pt-3 border-top mt-auto">
+              <span class="ts-flow-verified">
+                <i class="bi bi-check-circle-fill"></i> {% trans "Verified Patient" %}
+              </span>
+              <button type="button" class="btn ts-flow-detail-btn"
+                data-name="{{ ts.patient_name }}" 
+                data-treatment="{{ ts.treatment }}" 
+                data-img="{{ ts.get_image_url }}" 
+                data-concern="{{ ts.get_concern }}" 
+                data-journey="{{ ts.get_journey }}" 
+                data-outcome="{{ ts.get_outcome }}" 
+                data-quote="{{ ts.review }}"
+                onclick="openDynamicStoryModal(this)">
+                {% trans "Details" %} <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================= -->
+<!-- 5. PATIENT STORY DETAILED MODAL                                   -->
+<!-- ================================================================= -->
+<div class="modal fade" id="psrStoryModal" tabindex="-1" aria-labelledby="psrStoryModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="modal-header border-0 bg-light p-4 pb-2">
+        <div>
+          <span id="modalStoryBadge" class="badge bg-primary text-white rounded-pill px-3 py-1 mb-2">{% trans "Case Journey" %}</span>
+          <h4 id="psrStoryModalTitle" class="modal-title fw-bold text-dark">{% trans "Patient Journey" %}</h4>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4 pt-2">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-5">
+            <div class="rounded-3 overflow-hidden shadow-sm">
+              <img id="modalStoryImg" src="{% static 'images/carefirst_clinic_operatory_treatment.jpg' %}" alt="Treatment Transformation" class="img-fluid w-100" style="height: 240px; object-fit: cover;">
+            </div>
+            <div class="mt-3 p-3 bg-light rounded-3">
+              <p class="mb-1 text-muted small">{% trans "Treating Specialist" %}:</p>
+              <h6 class="mb-0 text-dark fw-bold">{% if request.LANGUAGE_CODE == 'ne' %}डा. सुवास बन्जाडे <span class="badge bg-success small">BDS, NMC #३२५२४</span>{% else %}Dr. Subash Banjade <span class="badge bg-success small">BDS, NMC #32524</span>{% endif %}</h6>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="mb-3">
+              <span class="text-muted small text-uppercase fw-bold">{% trans "Initial Concern" %}:</span>
+              <p id="modalStoryConcern" class="text-dark mb-2"></p>
+            </div>
+            <div class="mb-3">
+              <span class="text-muted small text-uppercase fw-bold">{% trans "Clinical Journey & Procedure" %}:</span>
+              <p id="modalStoryJourney" class="text-dark mb-2"></p>
+            </div>
+            <div class="mb-3">
+              <span class="text-muted small text-uppercase fw-bold">{% trans "Final Outcome" %}:</span>
+              <p id="modalStoryOutcome" class="text-success fw-semibold mb-0"></p>
+            </div>
+            <blockquote class="p-3 bg-light rounded-3 border-start border-3 border-primary my-3">
+              <p id="modalStoryQuote" class="mb-0 fst-italic text-secondary small"></p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 bg-light p-3 px-4 d-flex justify-content-between align-items-center">
+        <span class="text-muted small">{% trans "Verified Patient Consent on Record" %}</span>
+        <a href="{% url 'appointments:book' %}" class="btn btn-primary rounded-pill px-4 fw-bold">
+          {% trans "Book Similar Consultation" %} &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================= -->
+<!-- 6. SECTION STYLING (LUXURY HEALTHCARE + CONTINUOUS SWIPER)        -->
+<!-- ================================================================= -->
+<style>
+  .psr-main-section {
+    padding: 5rem 0 4rem 0;
+    background: #FDFEFE;
+    color: #1E293B;
+    overflow: hidden;
+  }
+  .psr-header {
+    max-width: 760px;
+  }
+  .psr-eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(2, 132, 199, 0.1);
+    color: #0284C7;
+    border: 1px solid rgba(2, 132, 199, 0.25);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .psr-main-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 800;
+    color: #081C33;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .psr-subtitle {
+    color: #64748B;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  /* Authentic Google Showcase Card */
+  .psr-google-showcase {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%);
+    border: 1px solid #E2E8F0;
+    border-radius: 28px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+  }
+  @media (min-width: 992px) {
+    .border-end-lg {
+      border-right: 1px solid #E2E8F0 !important;
+    }
+  }
+  .psr-big-rating {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: clamp(3.2rem, 5vw, 4.2rem);
+    font-weight: 900;
+    color: #081C33;
+    line-height: 1;
+  }
+  .psr-big-stars {
+    font-size: 1.35rem;
+    letter-spacing: 2px;
+  }
+  .psr-clinic-loc {
+    font-size: 0.92rem;
+  }
+  .psr-google-primary-btn {
+    background: #FFFFFF;
+    color: #081C33;
+    border: 1px solid #CBD5E1;
+    transition: all 0.25s ease;
+  }
+  .psr-google-primary-btn:hover {
+    background: #081C33;
+    color: #FFFFFF;
+    border-color: #081C33;
+    transform: translateY(-2px);
+  }
+  .psr-google-outline-btn {
+    background: transparent;
+    color: #0284C7;
+    border: 1px solid #BAE6FD;
+    transition: all 0.25s ease;
+  }
+  .psr-google-outline-btn:hover {
+    background: #0284C7;
+    color: #FFFFFF;
+    border-color: #0284C7;
+    transform: translateY(-2px);
+  }
+
+  /* Divider */
+  .psr-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .psr-divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #E2E8F0, transparent);
+  }
+  .psr-divider-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #64748B;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 5px 16px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ======================================================== */
+  /* CONTINUOUS FLOW CARDS (RIGHT TO LEFT MARQUEE)            */
+  /* ======================================================== */
+  .psr-stories-badge {
+    color: #0284C7;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+  .psr-stories-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    color: #081C33;
+    font-weight: 800;
+  }
+
+  /* Continuous Flow Card Style */
+  .ts-flow-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 1.6rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    height: 100%;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .ts-flow-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(2, 132, 199, 0.14);
+    border-color: #0284C7;
+  }
+  .ts-flow-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .ts-flow-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284C7 0%, #081C33 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+    border: 2px solid #E2E8F0;
+  }
+  .ts-flow-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ts-flow-name {
+    color: #081C33;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .ts-flow-treatment {
+    color: #0284C7;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 0;
+    margin-top: 2px;
+  }
+  .ts-flow-stars {
+    color: #F59E0B;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 2px;
+  }
+  .ts-flow-quote {
+    color: #334155;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ts-flow-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.74rem;
+    color: #0F766E;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #CCFBF1;
+    padding: 3px 10px;
+    border-radius: 50px;
+  }
+  .ts-flow-verified i {
+    color: #0D9488;
+    font-size: 0.85rem;
+  }
+  .ts-flow-detail-btn {
+    background: transparent;
+    color: #0284C7;
+    border: 1px solid #BAE6FD;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 4px 12px;
+    transition: all 0.2s ease;
+  }
+  .ts-flow-detail-btn:hover {
+    background: #0284C7;
+    color: #FFFFFF;
+    border-color: #0284C7;
+  }
+
+  /* Linear continuous scrolling animation override for Swiper */
+  .swiper-container-continuous .swiper-wrapper {
+    -webkit-transition-timing-function: linear !important;
+    transition-timing-function: linear !important;
+  }
+
+  @media (max-width: 768px) {
+    .psr-main-section {
+      padding: 3.5rem 0 2.5rem 0;
+    }
+    .psr-google-showcase {
+      border-radius: 20px;
+    }
+  }
+</style>
+
+<!-- ================================================================= -->
+<!-- 7. JAVASCRIPT LOGIC (SWIPER CONTINUOUS MARQUEE ENGINE)            -->
+<!-- ================================================================= -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Swiper Continuous Linear Marquee Flow (Right to Left)
+    if (typeof Swiper !== 'undefined') {
+      new Swiper('.psrContinuousSwiper', {
+        slidesPerView: 'auto',
+        spaceBetween: 24,
+        loop: true,
+        speed: 4000,
+        autoplay: {
+          delay: 0,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        },
+        grabCursor: true,
+        freeMode: true,
+        breakpoints: {
+          320: {
+            slidesPerView: 1.15,
+            spaceBetween: 16,
+          },
+          768: {
+            slidesPerView: 2.3,
+            spaceBetween: 20,
+          },
+          1024: {
+            slidesPerView: 3.2,
+            spaceBetween: 24,
+          },
+          1400: {
+            slidesPerView: 4,
+            spaceBetween: 24,
+          }
+        }
+      });
+    }
+  });
+
+  // Dynamic Story Detail Modal Handler
+  function openDynamicStoryModal(btn) {
+    if (!btn) return;
+    const name = btn.getAttribute("data-name") || "Patient";
+    const treatment = btn.getAttribute("data-treatment") || "Treatment Journey";
+    const img = btn.getAttribute("data-img") || "{% static 'images/carefirst_clinic_operatory_treatment.jpg' %}";
+    const concern = btn.getAttribute("data-concern") || "";
+    const journey = btn.getAttribute("data-journey") || "";
+    const outcome = btn.getAttribute("data-outcome") || "";
+    const quote = btn.getAttribute("data-quote") || "";
+
+    document.getElementById("psrStoryModalTitle").textContent = `${name} — ${treatment}`;
+    document.getElementById("modalStoryBadge").textContent = treatment;
+    const imgEl = document.getElementById("modalStoryImg");
+    imgEl.src = img;
+    imgEl.onerror = function() { this.src = "{% static 'images/carefirst_clinic_operatory_treatment.jpg' %}"; };
+    document.getElementById("modalStoryConcern").textContent = concern;
+    document.getElementById("modalStoryJourney").textContent = journey;
+    document.getElementById("modalStoryOutcome").textContent = outcome;
+    document.getElementById("modalStoryQuote").textContent = quote ? `"${quote}"` : "";
+
+    const modal = new bootstrap.Modal(document.getElementById("psrStoryModal"));
+    modal.show();
+  }
+</script>

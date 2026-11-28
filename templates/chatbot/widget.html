@@ -1,0 +1,128 @@
+{% load static i18n %}
+
+<!-- Floating CareFirst AI Assistant Container (Left Aligned) -->
+<div class="cf-chat-launcher-container" id="cfChatLauncherContainer">
+  
+  <!-- Proactive Context Speech Bubble (Optional) -->
+  <div class="cf-chat-callout" id="cfChatCallout" style="display: none;">
+    <div class="cf-chat-callout-content" onclick="window.careFirstChat && window.careFirstChat.open ? window.careFirstChat.open() : document.getElementById('cfChatPanel').classList.add('active')">
+      <span class="cf-callout-wave" id="cfCalloutIcon">👋</span>
+      <span id="cfCalloutMsg">{% trans "Have questions about dental care or pricing?" %} <strong>{% trans "Ask here!" %}</strong></span>
+    </div>
+    <button class="cf-chat-callout-close" id="cfCalloutClose" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <!-- Floating Context-Aware AI Receptionist Launcher -->
+  <div class="cf-chat-launcher" id="cfChatLauncher" role="button" tabindex="0" aria-label="Open CareFirst Dental Assistant">
+    <div class="cf-launcher-ripple"></div>
+    <div class="cf-chat-launcher-badge">
+      <span class="cf-launcher-icon-emoji" id="cfLauncherEmoji">👋</span>
+    </div>
+    <div class="cf-chat-launcher-text" id="cfLauncherTextWrapper">
+      <span class="cf-launcher-dynamic-title" id="cfLauncherTitle">{% trans "Need dental help?" %}</span>
+      <span class="cf-launcher-dynamic-sub" id="cfLauncherSub">{% trans "CareFirst AI • Online" %}</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Chatbot Window Panel (Left Aligned) -->
+<div class="cf-chat-panel cf-chat-panel-left" id="cfChatPanel" aria-hidden="true">
+  
+  <!-- Header -->
+  <div class="cf-chat-header">
+    <div class="cf-chat-header-brand">
+      <div class="cf-chat-avatar" style="width:38px;height:38px;min-width:38px;min-height:38px;max-width:38px;max-height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;">
+        <img src="{% static 'main/img/care-first-logo.jpeg' %}" alt="CareFirst Logo" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div>
+        <h3 class="cf-chat-header-title">Care<span style="color:#38BDF8;">First</span> Assistant</h3>
+        <div class="cf-chat-header-subtitle">
+          <span class="cf-chat-status-dot"></span>
+          <span>{% trans "Online • Verified Care Guidance" %}</span>
+        </div>
+      </div>
+    </div>
+    <div class="cf-chat-header-actions">
+      <button class="cf-chat-header-btn" id="cfChatClose" aria-label="Close Assistant">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Messages Body -->
+  <div class="cf-chat-body" id="cfChatBody">
+    <!-- Messages & interactive cards dynamically appended via chatbot.js -->
+  </div>
+
+  <!-- Typing Indicator -->
+  <div class="cf-chat-typing-wrap" id="cfChatTyping" style="display: none; padding: 6px 16px 10px 16px; background: transparent;">
+    <div class="cf-chat-typing-bubble" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; box-shadow: 0 2px 6px rgba(8,28,51,0.04);">
+      <div class="cf-chat-typing-avatar" style="width: 16px; height: 16px; min-width: 16px; min-height: 16px; max-width: 16px; max-height: 16px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+        <img src="{% static 'main/img/care-first-logo.jpeg' %}" alt="CareFirst AI" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <span class="cf-chat-typing-label" id="cfTypingLabel" style="font-size: 0.76rem; font-weight: 600; color: #0284C7; letter-spacing: -0.1px;">{% trans "CareFirst is typing..." %}</span>
+      <div class="cf-chat-typing-dots" style="display: inline-flex; align-items: center; gap: 3px; margin-left: 2px;">
+        <div class="cf-chat-dot" style="width: 4px; height: 4px; border-radius: 50%; background: #0284C7;"></div>
+        <div class="cf-chat-dot" style="width: 4px; height: 4px; border-radius: 50%; background: #0284C7;"></div>
+        <div class="cf-chat-dot" style="width: 4px; height: 4px; border-radius: 50%; background: #0284C7;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Action Chips -->
+  <div class="cf-chat-quick-actions" id="cfChatQuickActions" style="display: none;">
+    <!-- Action buttons populated dynamically -->
+  </div>
+
+  <!-- Footer Input Bar -->
+  <div class="cf-chat-footer">
+    <div class="cf-chat-input-wrap">
+      <input type="text" id="cfChatInput" class="cf-chat-input" placeholder="{% trans 'Ask about treatments, price, appointments...' %}" maxlength="2000" autocomplete="off">
+      <button class="cf-chat-send-btn" id="cfChatSend" aria-label="Send Message">
+        <i class="bi bi-send-fill"></i>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    function initDirectLauncher() {
+      const launcher = document.getElementById('cfChatLauncher');
+      const panel = document.getElementById('cfChatPanel');
+      const closeBtn = document.getElementById('cfChatClose');
+      if (launcher && panel) {
+        launcher.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const willOpen = !panel.classList.contains('active');
+          if (willOpen) {
+            panel.classList.add('active');
+            launcher.classList.add('is-open');
+            if (window.careFirstChat && typeof window.careFirstChat.open === 'function') {
+              window.careFirstChat.open();
+            }
+          } else {
+            panel.classList.remove('active');
+            launcher.classList.remove('is-open');
+          }
+        };
+      }
+      if (closeBtn && panel) {
+        closeBtn.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          panel.classList.remove('active');
+          if (launcher) launcher.classList.remove('is-open');
+        };
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDirectLauncher);
+    } else {
+      initDirectLauncher();
+    }
+  })();
+</script>

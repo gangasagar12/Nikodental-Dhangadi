@@ -1,0 +1,877 @@
+{% extends 'base.html' %}
+{% load static i18n form_tags %}
+
+{% block title %}{% trans "Contact Us" %} — Carefirst Dental Clinic{% endblock %}
+{% block meta_description %}{% trans "Contact Carefirst Dental Clinic in Kathmandu. Book an appointment, view our clinic location in Shankhamul / New Baneshwor, or call for emergency dental care." %}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" href="{% static 'main/css/appointment_funnel.css' %}?v=9.0">
+<link rel="stylesheet" href="{% static 'main/css/services.css' %}?v=3.0">
+
+<style>
+  /* ── Contact Page Hero with Authentic Operatory Background ── */
+  .cf-contact-hero {
+    background: linear-gradient(135deg, rgba(8,28,51,0.88) 0%, rgba(11,37,69,0.82) 55%, rgba(3,105,161,0.72) 100%), url('{% static "images/carefirst_clinic_operatory_treatment.jpg" %}') center 40%/cover no-repeat !important;
+    color: #FFFFFF !important;
+    padding: 56px 0 68px 0 !important;
+    position: relative !important;
+    text-align: center !important;
+  }
+
+  .cf-contact-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #BAE6FD;
+    padding: 5px 16px;
+    border-radius: 50px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    backdrop-filter: blur(8px);
+  }
+
+  .cf-contact-hero-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+    line-height: 1.2;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  .cf-contact-hero-sub {
+    font-size: 1.05rem;
+    color: #E0F2FE;
+    max-width: 680px;
+    margin: 0 auto 22px auto;
+    line-height: 1.6;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+  }
+
+  .cf-contact-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .cf-hero-pill-item {
+    background: rgba(11, 37, 69, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+
+  .cf-hero-pill-item:hover {
+    background: #0284C7;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    border-color: #BAE6FD;
+  }
+
+  /* ── Split-Screen Contact & Message Section ── */
+  .cf-split-contact-section {
+    background: radial-gradient(circle at top right, #E0F2FE 0%, #F1F5F9 45%, #F8FAFC 100%) !important;
+    padding: 44px 0 60px 0 !important;
+  }
+
+  .cf-split-contact-wrapper {
+    background: #FFFFFF !important;
+    border-radius: 28px !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 24px 70px rgba(11, 37, 69, 0.1), 0 4px 16px rgba(0, 0, 0, 0.03) !important;
+    overflow: hidden !important;
+    margin: 0 auto !important;
+  }
+
+  /* LEFT SIDE: Dental Visual & Direct Contact Reassurance (45%) */
+  .cf-contact-left-visual {
+    position: relative !important;
+    background: #081C33 !important;
+    min-height: 580px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .cf-contact-visual-img {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 30% !important;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .cf-contact-left-visual:hover .cf-contact-visual-img {
+    transform: scale(1.03) !important;
+  }
+
+  .cf-contact-visual-gradient {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(180deg, rgba(11, 37, 69, 0.15) 0%, rgba(8, 28, 51, 0.88) 100%) !important;
+    pointer-events: none !important;
+  }
+
+  /* Top Hotspot Tag */
+  .cf-contact-hotspot {
+    position: relative !important;
+    z-index: 3 !important;
+    margin: 24px 0 0 24px !important;
+    align-self: flex-start !important;
+    background: rgba(11, 37, 69, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .cf-hotspot-pulse {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background: #38BDF8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.4) !important;
+    animation: cfHotspotGlow 2s infinite ease-in-out !important;
+  }
+
+  @keyframes cfHotspotGlow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.6; }
+  }
+
+  /* Bottom Trust Card */
+  .cf-contact-trust-card {
+    position: relative !important;
+    z-index: 3 !important;
+    margin: 0 24px 24px 24px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-radius: 20px !important;
+    padding: 22px !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28) !important;
+  }
+
+  .cf-contact-trust-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif) !important;
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    color: #0B2545 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .cf-contact-trust-sub {
+    font-size: 0.85rem !important;
+    color: #64748B !important;
+    margin-bottom: 14px !important;
+    line-height: 1.45 !important;
+  }
+
+  .cf-contact-quick-pills {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .cf-cpill {
+    background: #F0F9FF !important;
+    border: 1px solid #BAE6FD !important;
+    color: #0369A1 !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    padding: 7px 12px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .cf-cpill:hover {
+    background: #E0F2FE !important;
+    color: #0284C7 !important;
+    transform: translateX(3px) !important;
+  }
+
+  /* RIGHT SIDE: Contact Form (55%) */
+  .cf-contact-right-panel {
+    padding: 44px 48px !important;
+    background: #FFFFFF !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .cf-contact-header {
+    margin-bottom: 24px !important;
+    padding-bottom: 18px !important;
+    border-bottom: 1px solid #F1F5F9 !important;
+  }
+
+  .cf-contact-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 0.76rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+    color: #0284C7 !important;
+    background: #F0F9FF !important;
+    border: 1px solid #BAE6FD !important;
+    padding: 4px 12px !important;
+    border-radius: 50px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .cf-contact-heading {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: 2.2rem !important;
+    font-weight: 800 !important;
+    color: #0B2545 !important;
+    letter-spacing: -0.5px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .cf-contact-sub {
+    font-size: 0.98rem !important;
+    color: #64748B !important;
+    margin-bottom: 0 !important;
+    line-height: 1.5 !important;
+  }
+
+  .cf-contact-form .form-label {
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    color: #1E293B !important;
+    margin-bottom: 6px !important;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+  }
+
+  .cf-contact-form .form-control {
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    border: 1.5px solid #E2E8F0 !important;
+    font-size: 0.92rem !important;
+    color: #1E293B !important;
+    background-color: #F8FAFC !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .cf-contact-form .form-control:focus {
+    background-color: #FFFFFF !important;
+    border-color: #0284C7 !important;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15) !important;
+  }
+
+  /* Redesigned Primary CTA Button */
+  .cf-btn-send-message {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    color: #FFFFFF !important;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    padding: 14px 36px !important;
+    border-radius: 50px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.4) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+  }
+
+  .cf-btn-send-message .cf-btn-arrow {
+    transition: transform 0.25s ease !important;
+  }
+
+  .cf-btn-send-message:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 14px 32px rgba(2, 132, 199, 0.55) !important;
+    background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%) !important;
+    color: #FFFFFF !important;
+  }
+
+  .cf-btn-send-message:hover .cf-btn-arrow {
+    transform: translateX(4px) !important;
+  }
+
+  /* Shortcuts Row */
+  .cf-shortcut-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px 12px !important;
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .cf-shortcut-item:hover {
+    background: #FFFFFF !important;
+    border-color: #BAE6FD !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.12) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .cf-shortcut-icon {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.1rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Location Info Panel */
+  .cf-location-info-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 36px 30px;
+    box-shadow: 0 12px 35px rgba(8, 28, 51, 0.06);
+    border: 1.5px solid #E2E8F0;
+    border-top: 5px solid #0284C7;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .cf-loc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284C7;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    width: fit-content;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+  }
+  .cf-loc-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .cf-loc-row:last-of-type {
+    border-bottom: none;
+    margin-bottom: 20px;
+    padding-bottom: 0;
+  }
+  .cf-loc-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: rgba(2, 132, 199, 0.08);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: #0284C7;
+  }
+  .cf-loc-row h6 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #081C33;
+    margin-bottom: 4px;
+  }
+  .cf-loc-row p {
+    font-size: 0.88rem;
+    color: #64748B;
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+  .cf-map-wrapper {
+    border-radius: 24px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 440px;
+    box-shadow: 0 12px 35px rgba(8, 28, 51, 0.08);
+    border: 1.5px solid #E2E8F0;
+  }
+  .cf-map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    border: 0;
+    display: block;
+  }
+
+  @media (max-width: 991.98px) {
+    .cf-contact-right-panel {
+      padding: 30px 20px !important;
+    }
+    .cf-contact-heading {
+      font-size: 1.85rem !important;
+    }
+    .cf-contact-left-visual {
+      min-height: 320px !important;
+      height: 320px !important;
+    }
+    .cf-contact-trust-card {
+      margin: 0 16px 16px 16px !important;
+      padding: 16px !important;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- 1. COMPACT PREMIUM HERO HEADER WITH AUTHENTIC OPERATORY BACKGROUND -->
+<section class="cf-contact-hero">
+  <div class="container position-relative z-2">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb justify-content-center mb-0 small">
+        <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-white text-decoration-none opacity-75">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item active text-info fw-bold">{% trans "Contact Us" %}</li>
+      </ol>
+    </nav>
+    
+    <div class="cf-contact-hero-badge">
+      
+      <span>{% trans "CAREFIRST CONTACT DESK" %}</span>
+    </div>
+
+    <h1 class="cf-contact-hero-title">{% trans "We're Here for Your Smile" %}</h1>
+    <p class="cf-contact-hero-sub">
+      {% trans "Have a question about dental treatments or ready to schedule your consultation? Reach out to our specialist team in Shankhamul, Kathmandu." %}
+    </p>
+
+    <div class="cf-contact-hero-pills">
+      <a href="tel:+9779807464136" class="cf-hero-pill-item">
+        
+        <span>+977 980-7464136</span>
+      </a>
+      <a href="https://wa.me/9779807464136" target="_blank" rel="noopener" class="cf-hero-pill-item">
+        
+        <span>{% trans "WhatsApp Available" %}</span>
+      </a>
+      <span class="cf-hero-pill-item">
+       
+        <span>{% trans "Open Daily: 7:30 AM – 7:30 PM" %}</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+ <!-- 2. PREMIUM BACKGROUND CONTACT & MESSAGE SECTION -->
+<style>
+  .cf-operatory-contact-section {
+    position: relative;
+    background-image: url("{% static 'images/contact_hero_dental_care.jpg' %}");
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+    min-height: 640px;
+    padding: 75px 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .cf-contact-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.55) 35%,
+      rgba(255, 255, 255, 0.92) 55%,
+      rgba(255, 255, 255, 0.98) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .cf-contact-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .cf-contact-form-wrap {
+    padding: 10px;
+  }
+
+  .cf-contact-badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(2, 132, 199, 0.1);
+    color: #0284C7;
+    border: 1px solid rgba(2, 132, 199, 0.25);
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .cf-contact-form-heading {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: 2.35rem;
+    font-weight: 800;
+    color: #0B2545;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .cf-contact-form-sub {
+    font-size: 0.95rem;
+    color: #64748B;
+    margin-bottom: 28px;
+  }
+
+  .cf-cform-label {
+    font-family: var(--cf-font-body, 'Inter', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .cf-cform-label .required-star {
+    color: #0284C7;
+    font-weight: 700;
+  }
+
+  .cf-cform-input {
+    background: #FFFFFF !important;
+    border: 1.5px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    padding: 13px 16px !important;
+    font-size: 0.935rem !important;
+    color: #0F172A !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 2px 6px rgba(11, 37, 69, 0.02) !important;
+    width: 100%;
+  }
+
+  .cf-cform-input::placeholder {
+    color: #94A3B8 !important;
+    font-size: 0.9rem;
+  }
+
+  .cf-cform-input:focus {
+    border-color: #0284C7 !important;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12) !important;
+    outline: none !important;
+    background: #FFFFFF !important;
+  }
+
+  textarea.cf-cform-input {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .cf-cform-submit-btn {
+    background: #E07A5F;
+    background: linear-gradient(135deg, #E07A5F 0%, #D96B43 100%);
+    color: #FFFFFF !important;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 14px 34px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(224, 122, 95, 0.35);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .cf-cform-submit-btn:hover {
+    background: linear-gradient(135deg, #D96B43 0%, #C85A32 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(224, 122, 95, 0.45);
+    color: #FFFFFF !important;
+  }
+
+  .cf-cform-submit-btn:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 991.98px) {
+    .cf-operatory-contact-section {
+      background-position: center center;
+      padding: 50px 0;
+    }
+    .cf-contact-overlay {
+      background: rgba(255, 255, 255, 0.95);
+    }
+    .cf-contact-form-heading {
+      font-size: 1.9rem;
+    }
+    .cf-cform-submit-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<section class="cf-operatory-contact-section" id="message-form">
+  <div class="cf-contact-overlay"></div>
+
+  <div class="container cf-contact-container">
+    <div class="row justify-content-end">
+      
+      <!-- Right Form Column (Spanning Right 7 Columns) -->
+      <div class="col-lg-7 col-xl-7 col-md-12">
+        <div class="cf-contact-form-wrap">
+          
+          <div class="cf-contact-badge-tag">
+           </i> {% trans "Contact CareFirst" %}
+          </div>
+          <h2 class="cf-contact-form-heading">{% trans "Have a Question?" %}</h2>
+          <p class="cf-contact-form-sub">{% trans "We're here to help with treatment questions, appointments, pricing, and general dental inquiries." %}</p>
+
+          <form action="{% url 'main:contact' %}" method="POST" id="cfDirectContactForm">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="contact">
+
+            <!-- 1. Honeypot Field (Invisible to human users, traps automated bots) -->
+            <div style="position: absolute; left: -9999px; top: -9999px; height: 0; width: 0; overflow: hidden; opacity: 0; pointer-events: none;" aria-hidden="true">
+              <label for="contactWebsiteCheck">Do not fill this field</label>
+              <input type="text" name="website_url_check" id="contactWebsiteCheck" tabindex="-1" autocomplete="off" value="">
+            </div>
+
+            <!-- 2. reCAPTCHA v3 / Security Token Carrier -->
+            <input type="hidden" name="g-recaptcha-response" id="gRecaptchaResponseContact" value="">
+
+            {% if CLOUDFLARE_TURNSTILE_SITE_KEY %}
+            <div class="col-12 mb-2">
+              <div class="cf-turnstile" data-sitekey="{{ CLOUDFLARE_TURNSTILE_SITE_KEY }}" data-theme="light"></div>
+            </div>
+            {% endif %}
+
+            <div class="row g-3">
+              
+              <!-- Row 1: Name & Email -->
+              <div class="col-md-6">
+                <label class="cf-cform-label" for="contactFullName">
+                  {% trans "Your Name" %} <span class="required-star">*</span>
+                </label>
+                <input type="text" name="name" id="contactFullName" class="cf-cform-input" placeholder="{% trans 'Full Name' %}" required autocomplete="name">
+              </div>
+
+              <div class="col-md-6">
+                <label class="cf-cform-label" for="contactEmail">
+                  {% trans "Your Email Address" %} <span class="required-star">*</span>
+                </label>
+                <input type="email" name="email" id="contactEmail" class="cf-cform-input" placeholder="{% trans 'Email' %}" required autocomplete="email">
+              </div>
+
+              <!-- Row 2: Contact Number & Subject -->
+              <div class="col-md-6">
+                <label class="cf-cform-label" for="contactPhone">
+                  {% trans "Contact Number" %}
+                </label>
+                <input type="tel" name="phone" id="contactPhone" class="cf-cform-input" placeholder="{% trans 'Phone (e.g. 98XXXXXXXX)' %}" autocomplete="tel">
+              </div>
+
+              <div class="col-md-6">
+                <label class="cf-cform-label" for="contactSubject">
+                  {% trans "Subject" %}
+                </label>
+                <input type="text" name="subject" id="contactSubject" class="cf-cform-input" placeholder="{% trans 'e.g. Treatment Inquiry' %}">
+              </div>
+
+              <!-- Row 3: Message (Renamed Anti-Bot Payload Key) -->
+              <div class="col-12">
+                <label class="cf-cform-label" for="contactMessage">
+                  {% trans "Your Message" %} <span class="required-star">*</span>
+                </label>
+                <textarea name="patient_message_content" id="contactMessage" class="cf-cform-input" rows="3" placeholder="{% trans 'Tell us how we can help you...' %}" required></textarea>
+              </div>
+
+              <!-- Row 4: Action Button -->
+              <div class="col-12 pt-2">
+                <button type="submit" class="cf-cform-submit-btn" id="cfContactSubmitBtn">
+                  <i class="bi bi-send-fill me-1"></i> {% trans "Send Message Now" %}
+                </button>
+              </div>
+
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3. SPLIT-SCREEN APPOINTMENT BOOKING DESK -->
+<div id="book">
+  {% include 'components/split_screen_appointment_funnel.html' %}
+</div>
+<!-- 14. CAREFIRST SMILE REWARDS (NO-PORTAL PROMOTIONAL SECTION) -->
+{% include 'components/loyalty_promo_banner.html' %}
+<!-- 4. CLINIC LOCATION & INTERACTIVE MAP -->
+<section class="section-py bg-white" id="location">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="cf-eyebrow-badge justify-content-center"><i class="bi bi-geo-alt-fill"></i> {% trans "Visit Our Clinic" %}</div>
+      <h2 class="cf-section-title">{% trans "Find Us in Kathmandu" %}</h2>
+      <p class="text-muted mt-2 mx-auto" style="max-width: 580px;">{% trans "Conveniently located in Shankhamul, Kathmandu with accessible parking, peaceful clinical rooms, and modern digital facilities." %}</p>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      <!-- Clinic Details Card -->
+      <div class="col-lg-5">
+        <div class="cf-location-info-card">
+          <div class="cf-loc-badge"><i class="bi bi-building-check"></i> {% trans "Kathmandu Central Clinic" %}</div>
+          <h3 class="fw-bold text-dark mb-4" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); font-size: 1.45rem;">
+            {% trans "Carefirst Dental Clinic" %}
+          </h3>
+
+          <div class="cf-loc-row">
+            <div class="cf-loc-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <h6>{% trans "Address" %}</h6>
+              <p>{% trans "Pragatinagar Road, Shankhamul-31, Kathmandu 44600" %}<br><small class="text-muted">{% trans "Shankhamul / New Baneshwor Area" %}</small></p>
+            </div>
+          </div>
+
+          <div class="cf-loc-row">
+            <div class="cf-loc-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <h6>{% trans "Operating Hours" %}</h6>
+              <p>{% trans "Open daily (Monday to Sunday) from 7:30 AM to 7:30 PM" %}</p>
+            </div>
+          </div>
+
+          <div class="cf-loc-row">
+            <div class="cf-loc-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <h6>{% trans "Direct Phone & Reception" %}</h6>
+              <p>
+                <a href="tel:+9779807464136" class="text-primary fw-bold text-decoration-none" style="color: #0284C7 !important;">+977 980-7464136</a><br>
+                <a href="tel:015916886" class="text-dark fw-bold text-decoration-none">01-5916886</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="cf-loc-row">
+            <div class="cf-loc-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <h6>{% trans "Email Desk" %}</h6>
+              <p><a href="mailto:carefirstdentalclinic@gmail.com" class="text-primary text-decoration-none" style="color: #0284C7 !important;">carefirstdentalclinic@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="mt-auto pt-3 border-top d-flex gap-2">
+            <a href="https://maps.google.com/?cid=8403623970546070943" target="_blank" rel="noopener" class="btn btn-primary rounded-pill w-100 py-2.5 fw-bold shadow-sm" style="background: #0284C7; border: none;">
+              <i class="bi bi-box-arrow-up-right me-2"></i>{% trans "Open in Google Maps" %}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Maps Embed -->
+      <div class="col-lg-7">
+        <div class="cf-map-wrapper">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.0031174621113!2d85.33418527581335!3d27.686280426421946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a16f0d2c67%3A0xc075ec90059e09d5!2sCarefirst%20dental%20clinic!5e0!3m2!1sen!2snp!4v1741500000000!5m2!1sen!2snp" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade" 
+            title="Carefirst Dental Clinic Location Map Shankhamul Kathmandu">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT STORIES & REVIEWS (UNIFIED MASTER SOCIAL PROOF) -->
+{% include 'components/patient_stories_reviews.html' %}
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="{% static 'main/js/appointment_funnel.js' %}?v=8.0"></script>
+
+{% if CLOUDFLARE_TURNSTILE_SITE_KEY %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
+
+{% if RECAPTCHA_SITE_KEY %}
+<script src="https://www.google.com/recaptcha/api.js?render={{ RECAPTCHA_SITE_KEY }}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.getElementById('cfDirectContactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        const tokenField = document.getElementById('gRecaptchaResponseContact');
+        if (tokenField && !tokenField.value && typeof grecaptcha !== 'undefined') {
+          e.preventDefault();
+          grecaptcha.ready(function() {
+            grecaptcha.execute('{{ RECAPTCHA_SITE_KEY }}', {action: 'contact_submit'}).then(function(token) {
+              tokenField.value = token;
+              contactForm.submit();
+            }).catch(function() {
+              contactForm.submit();
+            });
+          });
+        }
+      });
+    }
+  });
+</script>
+{% endif %}
+{% endblock %}

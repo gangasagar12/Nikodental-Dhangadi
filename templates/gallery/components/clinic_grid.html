@@ -1,0 +1,105 @@
+{% load i18n static %}
+{% if not hide_title %}
+<div class="text-center mb-5">
+  <div class="nd-eyebrow justify-content-center">{% trans "Photo Gallery" %}</div>
+  <h2 class="section-heading">{% trans "Browse Our Clinic Spaces" %}</h2>
+  <p class="text-muted mx-auto mt-2" style="max-width: 580px;">{% trans "Take a tour of our modern operatories, advanced diagnostic imaging systems, and comfortable consultation lounge in Shankhamul, Kathmandu." %}</p>
+</div>
+{% endif %}
+
+<!-- Filter Buttons -->
+<div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
+  <button class="gf-btn active" data-filter="all">{% trans "All Spaces" %}</button>
+  <button class="gf-btn" data-filter="treatment">{% trans "Treatment Rooms" %}</button>
+  <button class="gf-btn" data-filter="equipment">{% trans "Digital Equipment" %}</button>
+  <button class="gf-btn" data-filter="reception">{% trans "Lounge & Reception" %}</button>
+</div>
+
+<!-- Masonry / Uniform Grid Gallery -->
+<div class="gallery-grid" id="clinicGallery">
+  {% if gallery_images %}
+    {% for image in gallery_images %}
+    <a class="g-item {% if forloop.counter > 6 %}cf-extra-gallery-item d-none{% endif %}" data-caption="{{ image.caption }}" data-src="{{ image.image.url }}" data-filter="{{ image.category|default:'treatment' }}">
+      <img src="{{ image.image.url }}" alt="{{ image.caption }}" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption">{{ image.caption }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  {% else %}
+    <!-- Authentic Clinical Gallery Items -->
+    <a class="g-item" data-caption="{% trans 'CareFirst Reception Lounge & Patient Welcome Desk — Shankhamul, Kathmandu' %}" data-src="{% static 'carefirst-gallery/clinic-gallery1.jpeg' %}" data-filter="reception">
+      <img src="{% static 'carefirst-gallery/clinic-gallery1.jpeg' %}" alt="CareFirst Reception & Lounge" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption"><i class="bi bi-geo-alt-fill me-1 text-warning"></i> {% trans "Reception Lounge & Welcome Area" %}</span>
+      </div>
+    </a>
+
+    <a class="g-item" data-caption="{% trans 'Advanced Dental Operatory Suite with Ergonomic Treatment Chair' %}" data-src="{% static 'carefirst-gallery/clinic-gallery2.jpeg' %}" data-filter="treatment">
+      <img src="{% static 'carefirst-gallery/clinic-gallery2.jpeg' %}" alt="CareFirst Dental Operatory Suite" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption"><i class="bi bi-heart-pulse-fill me-1 text-info"></i> {% trans "Advanced Operatory Suite" %}</span>
+      </div>
+    </a>
+
+    <a class="g-item" data-caption="{% trans 'Modern Chairside Diagnostic & Ultrasonic Instrumentation System' %}" data-src="{% static 'carefirst-gallery/clinic-gallery3.jpeg' %}" data-filter="equipment">
+      <img src="{% static 'carefirst-gallery/clinic-gallery3.jpeg' %}" alt="Modern Chairside Equipment" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption"><i class="bi bi-cpu-fill me-1 text-warning"></i> {% trans "Chairside Clinical Systems" %}</span>
+      </div>
+    </a>
+
+    <a class="g-item" data-caption="{% trans 'Private Patient Consultation & Digital Treatment Planning Suite' %}" data-src="{% static 'carefirst-gallery/clinic-gallery4.jpeg' %}" data-filter="reception">
+      <img src="{% static 'carefirst-gallery/clinic-gallery4.jpeg' %}" alt="Private Consultation Room" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption"><i class="bi bi-chat-heart-fill me-1 text-primary"></i> {% trans "Consultation & Planning Room" %}</span>
+      </div>
+    </a>
+
+    <a class="g-item" data-caption="{% trans 'Comprehensive Clinical Operatory & Precision Dental Workstation' %}" data-src="{% static 'carefirst-gallery/clinic-gallery5.jpeg' %}" data-filter="treatment">
+      <img src="{% static 'carefirst-gallery/clinic-gallery5.jpeg' %}" alt="Comprehensive Operatory Workstation" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption"><i class="bi bi-shield-check me-1 text-success"></i> {% trans "Comprehensive Clinical Setup" %}</span>
+      </div>
+    </a>
+
+    <a class="g-item" data-caption="{% trans 'Digital Panoramic OPG & Low-Radiation Diagnostic Imaging' %}" data-src="{% static 'images/digital_panoramic_opg.jpg' %}" data-filter="equipment">
+      <img src="{% static 'images/digital_panoramic_opg.jpg' %}" alt="Digital Panoramic OPG" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption"><i class="bi bi-broadcast-pin me-1 text-info"></i> {% trans "Digital Panoramic Imaging" %}</span>
+      </div>
+    </a>
+
+    <!-- Extra Items (Expandable via 'View More') -->
+    <a class="g-item cf-extra-gallery-item d-none" data-caption="{% trans 'High-Precision RVG Digital Sensor for Instant Low-Radiation X-Rays' %}" data-src="{% static 'images/digital_xray_sensor.jpg' %}" data-filter="equipment">
+      <img src="{% static 'images/digital_xray_sensor.jpg' %}" alt="RVG Digital Sensor" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption"><i class="bi bi-cpu-fill me-1 text-primary"></i> {% trans "Digital RVG Sensor" %}</span>
+      </div>
+    </a>
+
+    <a class="g-item cf-extra-gallery-item d-none" data-caption="{% trans 'Strict Rubber Dam Isolation & Hospital-Grade Autoclave Sterilization' %}" data-src="{% static 'images/rct_gallery_isolation.jpg' %}" data-filter="treatment">
+      <img src="{% static 'images/rct_gallery_isolation.jpg' %}" alt="Sterilization & Isolation" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption"><i class="bi bi-shield-check me-1 text-success"></i> {% trans "Sterilization & Infection Control" %}</span>
+      </div>
+    </a>
+
+    <a class="g-item cf-extra-gallery-item d-none" data-caption="{% trans 'High-Intensity LED Curing & Aesthetic Composite Dental Restorations' %}" data-src="{% static 'images/fill_procedure_curing.jpg' %}" data-filter="equipment">
+      <img src="{% static 'images/fill_procedure_curing.jpg' %}" alt="Aesthetic Restorative Equipment" loading="lazy">
+      <div class="g-item-overlay">
+        <span class="g-item-caption"> {% trans "Aesthetic Curing & Restorations" %}</span>
+      </div>
+    </a>
+  {% endif %}
+</div>
+
+<!-- View More Gallery Expander Button -->
+<div class="text-center mt-5" id="cfGalleryLoadMoreWrap">
+  <button type="button" class="btn btn-outline-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm" id="cfBtnLoadMoreGallery" onclick="toggleMoreHomeGallery()">
+ {% trans "View More Clinic Photos" %}
+  </button>
+  <a href="{% url 'main:clinic_gallery' %}" class="btn btn-outline-secondary rounded-pill px-4 py-2.5 fw-bold ms-2 shadow-sm d-none d-md-inline-flex align-items-center">
+   </i> {% trans "Full Gallery" %}
+  </a>
+</div>

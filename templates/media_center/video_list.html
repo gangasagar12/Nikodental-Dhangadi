@@ -1,0 +1,394 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Video Library & Patient Education" %} — Carefirst Dental Clinic{% endblock %}
+{% block meta_description %}{% trans "Watch expert dental video guides, patient smile makeovers, dental implant procedures, and oral health tips from Carefirst Dental Clinic Kathmandu." %}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'main/css/services.css' %}?v=3.0">
+<style>
+  /* ── Video Library Styles ── */
+  .cf-video-filters-bar {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    box-shadow: 0 4px 20px rgba(8, 28, 51, 0.04);
+    position: sticky;
+    top: 75px;
+    z-index: 1020;
+    backdrop-filter: blur(12px);
+  }
+
+  .cf-filter-pill {
+    background: #F8FAFC;
+    color: #475569;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 50px;
+    padding: 9px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .cf-filter-pill:hover {
+    background: #F1F5F9;
+    color: #0284C7;
+    border-color: #BAE6FD;
+    transform: translateY(-2px);
+  }
+
+  .cf-filter-pill.active {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    color: #FFFFFF !important;
+    border-color: #0284C7 !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+  }
+
+  .cf-video-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid #E2E8F0;
+    box-shadow: 0 10px 30px rgba(8, 28, 51, 0.06);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    cursor: pointer;
+    text-decoration: none !important;
+  }
+
+  .cf-video-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(2, 132, 199, 0.16);
+    border-color: rgba(2, 132, 199, 0.4);
+  }
+
+  .cf-video-thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #081C33 0%, #0B2545 100%);
+    overflow: hidden;
+  }
+
+  .cf-video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    display: block;
+  }
+
+  .cf-video-card:hover .cf-video-thumb {
+    transform: scale(1.06);
+  }
+
+  .cf-video-play-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8, 28, 51, 0.75) 0%, rgba(8, 28, 51, 0.2) 60%, rgba(8, 28, 51, 0) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+    z-index: 2;
+  }
+
+  .cf-video-card:hover .cf-video-play-overlay {
+    background: rgba(8, 28, 51, 0.4);
+  }
+
+  .cf-play-btn-circle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0284C7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    padding-left: 4px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .cf-video-card:hover .cf-play-btn-circle {
+    transform: scale(1.15);
+    background: #0284C7;
+    color: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(2, 132, 199, 0.45);
+  }
+
+  .cf-platform-pill {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .cf-platform-pill.youtube {
+    color: #E50914 !important;
+  }
+  .cf-platform-pill.youtube i {
+    color: #E50914 !important;
+    font-size: 1rem;
+  }
+
+  .cf-platform-pill.instagram {
+    color: #E1306C !important;
+  }
+  .cf-platform-pill.instagram i {
+    color: #E1306C !important;
+    font-size: 1rem;
+  }
+
+  .cf-video-content {
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background: #FFFFFF;
+  }
+
+  .cf-video-cat-badge {
+    background: rgba(2, 132, 199, 0.08);
+    color: #0284C7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    width: fit-content;
+    margin-bottom: 12px;
+    border: 1px solid rgba(2, 132, 199, 0.15);
+  }
+
+  .cf-video-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0E5A4F;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.25s ease;
+  }
+
+  .cf-video-card:hover .cf-video-title {
+    color: #0284C7;
+  }
+
+  .cf-video-desc {
+    font-size: 0.88rem;
+    color: #64748B;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cf-video-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cf-watch-link {
+    color: #0284C7;
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cf-video-date {
+    color: #94A3B8;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* Custom horizontal scrollbar for filters */
+  .cf-filters-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .cf-filters-scroll::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- 1. HERO BANNER -->
+<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(5, 18, 36, 0.88) 0%, rgba(11, 37, 69, 0.80) 60%, rgba(3, 85, 135, 0.72) 100%), url('{% static "carefirst-gallery/clinic-gallery5.jpeg" %}') center/cover no-repeat;">
+  <div class="hero-inner container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-white text-decoration-none opacity-75">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item active text-warning fw-bold">{% trans "Video Library" %}</li>
+      </ol>
+    </nav>
+    <div class="cf-eyebrow-badge justify-content-center mb-3" style="background: rgba(255, 255, 255, 0.18) !important; color: #FFFFFF !important; border: 1px solid rgba(255, 255, 255, 0.35) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+      {% trans "Patient Education & Video Guides" %}
+    </div>
+    <h1 class="display-4 fw-bold text-white mb-3">
+      {% trans "Watch & Learn Before Your Visit" %}
+    </h1>
+    <p class="hero-sub mx-auto text-white opacity-75" style="font-size: 1.15rem; max-width: 720px;">
+      {% trans "Explore 3D treatment walk-throughs, patient smile transformations, dental implant guides, and oral hygiene tips from the CareFirst clinical team." %}
+    </p>
+  </div>
+</section>
+
+<!-- 2. CATEGORY FILTERS (STICKY) -->
+<section class="cf-video-filters-bar py-3">
+  <div class="container" style="max-width: 1280px;">
+    <div class="d-flex flex-nowrap gap-2 justify-content-lg-center cf-filters-scroll py-1" id="videoFilters">
+      <button class="cf-filter-pill active" data-filter="all">
+        <i class="bi bi-grid-fill me-1"></i>{% trans "All Videos" %}
+      </button>
+      {% for cat in categories %}
+      <button class="cf-filter-pill" data-filter="{{ cat.slug }}">
+        {{ cat.name }}
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 3. VIDEO GRID -->
+<section class="section-py" style="background: #F8FAFC;">
+  <div class="container" style="max-width: 1280px;">
+    <div class="row g-4 justify-content-center row-cols-1 row-cols-md-2 row-cols-lg-3" id="videoGrid">
+      {% for video in videos %}
+      <div class="col video-card-col" data-category="{{ video.category.slug|default:'all' }}">
+        <a href="{% url 'media_center:video_detail' video.slug %}" class="cf-video-card">
+          <!-- Thumbnail & Play Overlay -->
+          <div class="cf-video-thumb-wrap">
+            <!-- Platform Pill -->
+            {% if video.platform == 'youtube' %}
+            <span class="cf-platform-pill youtube">
+              <i class="bi bi-youtube me-1"></i> YouTube
+            </span>
+            {% elif video.platform == 'instagram' %}
+            <span class="cf-platform-pill instagram">
+              <i class="bi bi-instagram me-1"></i> Instagram
+            </span>
+            {% endif %}
+
+            <!-- Play Button Overlay -->
+            <div class="cf-video-play-overlay">
+              <div class="cf-play-btn-circle">
+                <i class="bi bi-play-fill"></i>
+              </div>
+            </div>
+
+            <!-- Thumbnail Image -->
+            {% if video.get_thumbnail %}
+              <img loading="lazy" src="{{ video.get_thumbnail }}" alt="{{ video.title }}" class="cf-video-thumb">
+            {% else %}
+              <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white-50">
+                <i class="bi bi-camera-video fs-1"></i>
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Card Body -->
+          <div class="cf-video-content">
+            {% if video.category %}
+            <span class="cf-video-cat-badge">
+              <i class="bi bi-tag-fill me-1"></i>{{ video.category.name }}
+            </span>
+            {% endif %}
+
+            <h3 class="cf-video-title">{{ video.title }}</h3>
+
+            {% if video.short_description %}
+            <p class="cf-video-desc">{{ video.short_description }}</p>
+            {% endif %}
+
+            <div class="cf-video-footer">
+              <span class="cf-watch-link">
+                <i class="bi bi-play-circle-fill"></i> {% trans "Watch Video" %}
+              </span>
+              <span class="cf-video-date">
+                <i class="bi bi-calendar3 me-1"></i>{{ video.published_date|date:"M d, Y" }}
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <div class="bg-white rounded-4 p-5 shadow-sm border mx-auto" style="max-width: 480px;">
+          <i class="bi bi-camera-video-off text-primary fs-1 mb-3 d-block"></i>
+          <h4 class="fw-bold mb-2">{% trans "No Videos Found" %}</h4>
+          <p class="text-muted small mb-0">{% trans "We are currently editing new treatment videos. Please check back shortly!" %}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterPills = document.querySelectorAll('.cf-filter-pill');
+    const videoCols = document.querySelectorAll('.video-card-col');
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', function() {
+        filterPills.forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+
+        const filter = this.getAttribute('data-filter');
+
+        videoCols.forEach(col => {
+          const colCat = col.getAttribute('data-category');
+          if (filter === 'all' || colCat === filter) {
+            col.style.display = 'block';
+            col.style.opacity = '0';
+            col.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+              col.style.transition = 'all 0.3s ease';
+              col.style.opacity = '1';
+              col.style.transform = 'translateY(0)';
+            }, 30);
+          } else {
+            col.style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+</script>
+{% endblock %}

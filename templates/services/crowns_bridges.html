@@ -1,0 +1,809 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+
+{% block title %}Crowns & Bridges — Carefirst Dental Clinic{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'main/css/services.css' %}">
+<meta name="description" content="Restore damaged or missing teeth with premium Crowns & Bridges at Carefirst Dental Clinic. Zirconia, E-max, and PFM crowns available.">
+<style>
+  .cb-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid rgba(14,90,79,0.08);
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .cb-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(14,90,79,0.08);
+  }
+  .cb-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: var(--cf-primary-tint);
+    color: var(--cf-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+  .cb-type-card {
+    border: 1px solid rgba(14,90,79,0.1);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+    height: 100%;
+    transition: border-color 0.3s ease;
+  }
+  .cb-type-card:hover {
+    border-color: var(--cf-primary);
+  }
+  .cb-tip-card {
+    border-left: 4px solid var(--cf-accent);
+    background: #fff;
+    padding: 20px;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+  }
+  
+  /* Pricing Table */
+  .cf-pricing-card {
+    background: #FFFFFF !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: 0 16px 40px rgba(8, 28, 51, 0.15) !important;
+    border: 1.5px solid #E2E8F0 !important;
+  }
+  .cf-pricing-header {
+    background: linear-gradient(135deg, #081C33 0%, #0B2545 60%, #0369A1 100%) !important;
+    color: #FFFFFF !important;
+    padding: 28px 24px !important;
+    text-align: center !important;
+  }
+  .cf-pricing-header h3,
+  .cf-pricing-header h2,
+  .cf-pricing-header h1 {
+    color: #FFFFFF !important;
+  }
+  .cf-pricing-header p {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+  .cf-pricing-body {
+    padding: 24px 20px !important;
+    background: #FFFFFF !important;
+  }
+  .pricing-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #F1F5F9;
+    border-radius: 12px;
+  }
+  .pricing-row:last-child {
+    border-bottom: none;
+  }
+  .pricing-row .title {
+    font-weight: 700;
+    color: #0F172A !important;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  .pricing-row .price {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0284C7 !important;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  }
+  .pricing-row .currency {
+    font-size: 0.85rem;
+    color: #64748B !important;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  /* Gallery */
+  .cb-gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .cb-gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .cb-gallery-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(14,90,79,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .cb-gallery-item:hover img { transform: scale(1.05); }
+  .cb-gallery-item:hover .cb-gallery-overlay { opacity: 1; }
+
+  /* 4-column custom grid layout for crowns */
+  .crown-grid-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e9ecef;
+    overflow: visible;
+    position: relative;
+    margin-top: 50px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .crown-grid-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+  .cgc-top-bar {
+    height: 12px;
+    background: var(--cf-primary-dark);
+    border-radius: 15px 15px 0 0;
+  }
+  .cgc-header {
+    text-align: center;
+    padding: 16px 15px 14px;
+    font-weight: 800;
+    color: var(--cf-primary-dark);
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+  }
+  .cgc-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-top: 1px solid #f1f3f5;
+    border-bottom: 1px solid #f1f3f5;
+  }
+  .cgc-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .cgc-desc {
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .cgc-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+  }
+  .cgc-features li {
+    font-size: 0.85rem;
+    color: #333;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+  }
+  .cgc-features li i {
+    color: var(--cf-primary-dark);
+    margin-right: 8px;
+    font-size: 0.95rem;
+    margin-top: 1px;
+  }
+  .cgc-ideal {
+    margin-top: auto;
+    background: #fdfdfd;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid #f1f3f5;
+  }
+  .cgc-ideal-icon i {
+    font-size: 2rem;
+    color: #adb5bd;
+    line-height: 1;
+  }
+  .cgc-ideal-text {
+    font-size: 0.8rem;
+    color: #555;
+    line-height: 1.4;
+  }
+  .cgc-ideal-text strong {
+    color: #212529;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+  }
+  .cgc-info-banner {
+    background: var(--cf-primary-dark);
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 50px;
+  }
+  .cgc-info-text {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+  }
+  .cgc-info-text i {
+    font-size: 2rem;
+    color: var(--cf-accent);
+  }
+  .cgc-info-text p {
+    margin: 0;
+    font-size: 1.05rem;
+    max-width: 900px;
+  }
+  .cgc-info-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 1px solid rgba(255,255,255,0.2);
+    padding-left: 30px;
+    margin-left: 20px;
+  }
+  @media (max-width: 992px) {
+    .cgc-info-banner { flex-direction: column; text-align: center; gap: 20px; }
+    .cgc-info-logo { border-left: none; padding-left: 0; margin-left: 0; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; }
+  }
+
+  .ba-vs-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #0284C7;
+    font-weight: 800;
+    font-size: 0.78rem;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    border: 2px solid #0284C7;
+    letter-spacing: 0.5px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- 1. HERO BANNER -->
+<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static "images/crown_during.png" %}') center/cover no-repeat;">
+  <div class="hero-inner container">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-white text-decoration-none opacity-75">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'main:services_list' %}" class="text-white text-decoration-none opacity-75">{% trans "Services" %}</a></li>
+        <li class="breadcrumb-item active text-warning fw-bold">{% trans "Crowns & Bridges" %}</li>
+      </ol>
+    </nav>
+    <h1 class="display-4 fw-bold text-white mb-3">{% trans "Crowns & Bridges" %}</h1>
+    <p class="hero-sub mx-auto text-white opacity-75 mb-4" style="font-size: 1.25rem;">{% trans "Restore the strength, function, and aesthetics of damaged or missing teeth." %}</p>
+    <div class="mt-5">
+      <a href="{% url 'main:contact' %}#book" class="cf-btn-primary py-3 px-5 rounded-pill fw-bold shadow-lg d-inline-block text-white text-decoration-none" style="font-size: 1.1rem;">{% trans "Restore Your Smile" %}</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. INTRODUCTION & WHAT ARE THEY -->
+<section class="section-py bg-white">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="cf-eyebrow-badge">{% trans "Introduction" %}</div>
+        <h2 class="cf-section-title mb-4">{% trans "What Are Crowns & Bridges?" %}</h2>
+        <p class="text-muted" style="line-height:1.85;">
+          {% trans "Crowns and bridges are fixed prosthetic devices cemented onto existing teeth or implants. Unlike dentures, which you can take out and clean daily, crowns and bridges can only be removed by a dentist." %}
+        </p>
+        
+        <div class="mt-4">
+          <h5 class="fw-bold text-success"><span style="color:#0284C7; margin-right:8px;">•</span> {% trans "Dental Crowns" %}</h5>
+          <p class="text-muted small">{% blocktrans %}A crown (or \"cap\") completely covers a damaged, weak, or severely decayed tooth to restore its original shape, size, strength, and appearance. It is typically used after a root canal or when a large cavity threatens the health of the tooth.{% endblocktrans %}</p>
+        </div>
+        
+        <div class="mt-4">
+          <h5 class="fw-bold text-primary"><span style="color:#0284C7; margin-right:8px;">•</span> {% trans "Dental Bridges" %}</h5>
+          <p class="text-muted small">{% trans "A bridge is used to replace one or more missing teeth. It consists of an artificial tooth (pontic) anchored between two crowns placed on the healthy teeth (abutments) on either side of the gap." %}</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img loading="lazy" src="{% static 'images/e-max-crown.jpg' %}" alt="Crowns and Bridges Model" class="img-fluid rounded-4 shadow-lg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WHEN NEEDED & TYPES -->
+<section class="section-py" style="background:var(--cf-bg-light);">
+  <div class="container">
+    <div class="text-center mb-5 pb-3">
+      <div class="cf-eyebrow-badge">{% trans "Custom Solutions" %}</div>
+      <h2 class="cf-section-title">{% trans "Types of Crowns" %}</h2>
+      <p class="text-muted mx-auto mt-2 fs-5">{% trans "High-quality materials. Natural results. Long-lasting smiles." %}</p>
+    </div>
+    
+    <div class="row g-4">
+      
+      <!-- 1. Metal Crown -->
+      <div class="col-lg-3 col-md-6">
+        <div class="crown-grid-card">
+          <div class="cgc-top-bar"></div>
+          <div class="cgc-header">{% trans "METAL CROWN" %}</div>
+          <img loading="lazy" src="{% static 'images/metal-crown.jpg' %}" alt="Metal Crown" class="cgc-image">
+          <div class="cgc-body">
+            <p class="cgc-desc">{% trans "Extremely durable and long-lasting. Ideal for back teeth that handle heavy chewing forces." %}</p>
+            <ul class="cgc-features">
+              <li><span style="color:#0284C7; font-size:1.1rem; margin-right:8px;">•</span> {% trans "Highly durable" %}</li>
+              <li><span style="color:#0284C7; font-size:1.1rem; margin-right:8px;">•</span> {% trans "Resistant to wear and fracture" %}</li>
+              <li><span style="color:#0284C7; font-size:1.1rem; margin-right:8px;">•</span> {% trans "Ideal for back molars" %}</li>
+              <li><span style="color:#0284C7; font-size:1.1rem; margin-right:8px;">•</span> {% trans "Cost-effective" %}</li>
+            </ul>
+            <div class="cgc-ideal">
+              <div class="cgc-ideal-text">
+                <strong>{% trans "IDEAL FOR:" %}</strong>
+                {% trans "Back teeth and molars where strength is the top priority." %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PFM Crown -->
+      <div class="col-lg-3 col-md-6">
+        <div class="crown-grid-card">
+          <div class="cgc-top-bar" style="background: var(--cf-accent);"></div>
+          <div class="cgc-header" style="color: var(--cf-accent-dark);">{% trans "PFM CROWN" %}</div>
+          <img loading="lazy" src="{% static 'images/pfm-crown.jpg' %}" alt="PFM Crown" class="cgc-image">
+          <div class="cgc-body">
+            <p class="cgc-desc">{% trans "Porcelain fused to metal for strength and natural appearance. A perfect balance of durability and aesthetics." %}</p>
+            <ul class="cgc-features">
+              <li> {% trans "Strong and durable" %}</li>
+              <li> {% trans "Natural tooth-colored appearance" %}</li>
+              <li> {% trans "Good for front and back teeth" %}</li>
+              <li> {% trans "More affordable than all-ceramic" %}</li>
+            </ul>
+            <div class="cgc-ideal">
+              <div class="cgc-ideal-text">
+                <strong>{% trans "IDEAL FOR:" %}</strong>
+                {% trans "Front and back teeth where strength and aesthetics are needed." %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Zirconia Crown -->
+      <div class="col-lg-3 col-md-6">
+        <div class="crown-grid-card">
+          <div class="cgc-top-bar"></div>
+          <div class="cgc-header">{% trans "ZIRCONIA CROWN" %}</div>
+          <img loading="lazy" src="{% static 'images/zirconia-crown.jpg' %}" alt="Zirconia Crown" class="cgc-image">
+          <div class="cgc-body">
+            <p class="cgc-desc">{% trans "Made from high-strength zirconia ceramic. Extremely durable with excellent natural appearance." %}</p>
+            <ul class="cgc-features">
+              <li><span style="color:#0284C7; font-size:1.1rem; margin-right:8px;">•</span> {% trans "Exceptional strength" %}</li>
+              <li><span style="color:#0284C7; font-size:1.1rem; margin-right:8px;">•</span> {% trans "Highly aesthetic" %}</li>
+              <li><span style="color:#0284C7; font-size:1.1rem; margin-right:8px;">•</span> Biocompatible & metal-free</li>
+              <li><span style="color:#0284C7; font-size:1.1rem; margin-right:8px;">•</span> {% trans "Ideal for all teeth" %}</li>
+            </ul>
+            <div class="cgc-ideal">
+              <div class="cgc-ideal-text">
+                <strong>{% trans "IDEAL FOR:" %}</strong>
+                {% trans "Both front and back teeth. Best all-round performance." %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. E-max Crown -->
+      <div class="col-lg-3 col-md-6">
+        <div class="crown-grid-card">
+          <div class="cgc-top-bar" style="background: var(--cf-accent);"></div>
+          <div class="cgc-header" style="color: var(--cf-accent-dark);">{% trans "E-MAX CROWN" %}</div>
+          <img loading="lazy" src="{% static 'images/e-max-crown.jpg' %}" alt="E-max Crown" class="cgc-image">
+          <div class="cgc-body">
+            <p class="cgc-desc">{% trans "Premium all-ceramic crown known for its lifelike translucency and beautiful aesthetics." %}</p>
+            <ul class="cgc-features">
+              <li> {% trans "Superior aesthetics" %}</li>
+              <li> {% trans "Natural translucency" %}</li>
+              <li> Metal-free & biocompatible</li>
+              <li> {% trans "Perfect for front teeth" %}</li>
+            </ul>
+            <div class="cgc-ideal">
+              <div class="cgc-ideal-text">
+                <strong>{% trans "IDEAL FOR:" %}</strong>
+                {% trans "Front teeth and visible areas for the best aesthetics." %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Info Banner at Bottom -->
+    <div class="cgc-info-banner">
+      <div class="cgc-info-text">
+        
+        <p>{% blocktrans %}\"Our dentists will recommend the most suitable crown material based on your oral condition, tooth location, functional needs, aesthetic expectations, and budget.\"{% endblocktrans %}</p>
+      </div>
+      <div class="cgc-info-logo">
+        <h5 class="fw-bold mb-0 text-white" style="font-family: var(--cf-font-head);"><span style="color:#0284C7; margin-right:8px;">•</span>{% trans "CAREFIRST DENTAL" %}</h5>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+    <!-- Problems Solved -->
+    <div class="bg-white p-5 rounded-4 shadow-sm border" style="border-color: rgba(14,90,79,0.08)!important;">
+      <div class="row align-items-center">
+          <h3 class="fw-bold mb-3" style="color:var(--cf-primary-dark);">{% trans "When Are They Needed?" %}</h3>
+          <p class="text-muted mb-0">{% trans "Crowns and bridges solve a wide variety of dental issues, preventing further decay and restoring functionality." %}</p>
+        </div>
+        <div class="col-lg-7">
+          <ul class="symptom-list mb-0">
+            <li> <span>{% trans "To protect a weak tooth from fracturing after a root canal." %}</span></li>
+            <li> <span>{% trans "To cover a dental implant." %}</span></li>
+            <li> <span>{% blocktrans %}To replace a large filling when there isn't enough tooth remaining.{% endblocktrans %}</span></li>
+            <li> <span>{% trans "To fill the gap of a missing tooth (Bridge) to stop teeth from shifting." %}</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 4. BENEFITS & WHY CHOOSE US -->
+<section class="section-py bg-white">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Benefits -->
+      <div class="col-lg-7">
+        <div class="cf-eyebrow-badge">{% trans "Advantages" %}</div>
+        <h3 class="cf-section-title mb-4">{% trans "Benefits of Crowns & Bridges" %}</h3>
+        <div class="row g-4 mt-1">
+          <div class="col-sm-6">
+            <div class="cb-card">
+              <h6 class="fw-bold">{% trans "Aesthetic Restoration" %}</h6>
+              <p class="small text-muted mb-0">{% trans "Custom-shaded to match your surrounding teeth perfectly." %}</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="cb-card">
+              <h6 class="fw-bold">{% trans "Tooth Protection" %}</h6>
+              <p class="small text-muted mb-0">{% trans "Provides a protective shield for brittle or root-canal treated teeth." %}</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="cb-card">
+              <h6 class="fw-bold">{% trans "Prevents Shifting" %}</h6>
+              <p class="small text-muted mb-0">{% blocktrans %}Bridges fill gaps so adjacent teeth don't drift out of alignment.{% endblocktrans %}</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="cb-card">
+              <h6 class="fw-bold">{% trans "Restores Chewing" %}</h6>
+              <p class="small text-muted mb-0">{% trans "Allows you to eat your favorite foods without pain or hesitation." %}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Why Us -->
+      <div class="col-lg-5">
+        <div class="cf-eyebrow-badge">{% trans "Why Us?" %}</div>
+        <h3 class="cf-section-title mb-4">{% trans "Why Choose Carefirst Dental Clinic?" %}</h3>
+        <ul class="symptom-list mb-0">
+          <li> <span><strong>{% trans "Digital Impressions:" %}</strong> {% trans "We use precise 3D scanners instead of messy, uncomfortable putty to mold your teeth." %}</span></li>
+          <li> <span><strong>{% trans "Top-tier Labs:" %}</strong> {% trans "Our crowns are milled by expert technicians ensuring a perfect, micro-precise fit." %}</span></li>
+          <li> <span><strong>{% trans "Aesthetic Matching:" %}</strong> {% trans "We take lighting and natural translucency into account for an invisible restoration." %}</span></li>
+          <li> <span><strong>{% trans "Warranty:" %}</strong> {% trans "We stand by the quality of our premium Zirconia and E-max crowns." %}</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PROCESS & PRICING -->
+<section class="section-py" style="background: linear-gradient(135deg, #081C33 0%, #0B2545 60%, #0369A1 100%); color:#fff;">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      
+      <!-- Step-by-Step -->
+      <div class="col-lg-7">
+        <div class="cf-eyebrow-badge d-inline-flex align-items-center gap-2 border-white text-white mb-3" style="background: rgba(255,255,255,0.15); width: fit-content; padding: 6px 16px; border-radius: 50px;"> {% trans "The Procedure" %}</div>
+        <h2 class="cf-section-title text-white mb-5">{% trans "Our Treatment Process" %}</h2>
+        
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <div class="d-flex align-items-start">
+              <div class="fs-3 text-info me-3" style="line-height:1;"></div>
+              <div>
+                <h6 class="fw-bold mb-1 text-info">{% trans "Preparation" %}</h6>
+                <p class="text-white small opacity-75 mb-0">{% trans "The tooth is numbed, and a thin layer of enamel is shaped to make room for the crown to fit over it perfectly." %}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex align-items-start">
+              <div class="fs-3 text-warning me-3" style="line-height:1;"></div>
+              <div>
+                <h6 class="fw-bold mb-1 text-warning">{% trans "Digital Impressions" %}</h6>
+                <p class="text-white small opacity-75 mb-0">{% trans "We take a precise 3D scan of your mouth and send the data to our dental lab to custom-mill your crown or bridge." %}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex align-items-start">
+              <div class="fs-3 text-success me-3" style="line-height:1;"></div>
+              <div>
+                <h6 class="fw-bold mb-1 text-success">{% trans "Temporary Placement" %}</h6>
+                <p class="text-white small opacity-75 mb-0">{% trans "While your permanent crown is being crafted, we place a temporary crown to protect your tooth." %}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex align-items-start">
+              <div class="fs-3 me-3" style="color: #FBBF24; line-height:1;"></div>
+              <div>
+                <h6 class="fw-bold mb-1" style="color: #FBBF24;">{% trans "Final Cementation" %}</h6>
+                <p class="text-white small opacity-75 mb-0">{% trans "On your return visit, we verify the fit, shade, and bite, then permanently bond the crown in place." %}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- PRICING TABLE -->
+      <div class="col-lg-5">
+        <div class="cf-pricing-card h-100 shadow-lg sticky-top" style="top: 100px;">
+          <div class="cf-pricing-header text-center">
+            <h3 class="fw-bold text-white mb-0">{% trans "Treatment Charges" %}</h3>
+            <p class="text-white-50 small mb-0 mt-2">{% trans "Clear & Transparent Pricing (Per Unit)" %}</p>
+          </div>
+          <div class="cf-pricing-body">
+            
+            <div class="pricing-row mb-2">
+              <div class="text-start">
+                <p class="title">{% trans "Metal Crown" %}</p>
+                <p class="text-muted small mb-0 mt-1">{% trans "Durable, non-aesthetic" %}</p>
+              </div>
+              <div class="text-end">
+                <span class="price"><span class="currency">{% trans "NPR" %}</span> {{ dynamic_prices.metal_crown|default:"3,000" }}</span>
+              </div>
+            </div>
+            
+            <div class="pricing-row mb-2" style="background-color: #F8FAFC !important;">
+              <div class="text-start">
+                <p class="title">{% trans "PFM Crown" %}</p>
+                <p class="text-muted small mb-0 mt-1">{% trans "Porcelain Fused to Metal" %}</p>
+              </div>
+              <div class="text-end">
+                <span class="price"><span class="currency">{% trans "NPR" %}</span> {{ dynamic_prices.pfm_crown|default:"6,000" }}</span>
+              </div>
+            </div>
+            
+            <div class="pricing-row mb-2">
+              <div class="text-start">
+                <p class="title">{% trans "Zirconia Crown" %}</p>
+                <p class="text-muted small mb-0 mt-1">{% trans "High strength, natural aesthetic" %}</p>
+              </div>
+              <div class="text-end">
+                <span class="price"><span class="currency">{% trans "NPR" %}</span> 12,000</span>
+              </div>
+            </div>
+            
+            <div class="pricing-row mb-3" style="background-color: #F8FAFC !important;">
+              <div class="text-start">
+                <p class="title">{% trans "E-max Crown" %}</p>
+                <p class="text-muted small mb-0 mt-1">{% trans "Premium All-Ceramic" %}</p>
+              </div>
+              <div class="text-end">
+                <span class="price"><span class="currency">{% trans "NPR" %}</span> 18,000</span>
+              </div>
+            </div>
+
+            <div class="p-3 text-center border-top">
+              <p class="small text-muted mb-4 fst-italic">
+                {% trans "* Note: Prices are per unit (per tooth). A 3-tooth bridge made of PFM would be NPR 6,000 x 3 = NPR 18,000. Final costs depend on clinical evaluation." %}
+              </p>
+              <a href="{% url 'main:contact' %}#book" class="cf-btn-primary w-100 rounded-pill py-3 fw-bold d-inline-block text-center text-white text-decoration-none">{% trans "Schedule Consultation" %}</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TREATMENT GALLERY (LIGHTBOX) -->
+<section class="section-py bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="cf-eyebrow-badge">{% trans "Results" %}</div>
+      <h2 class="cf-section-title">{% trans "Smile Restorations" %}</h2>
+      <p class="text-muted mx-auto mt-3" style="max-width: 600px;">{% trans "See the seamless, natural-looking results achievable with our premium Zirconia and E-max crowns." %}</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="cb-gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'images/crown_before.png' %}'">
+          <img loading="lazy" src="{% static 'images/crown_before.png' %}" alt="Decayed Tooth Before">
+          <div class="cb-gallery-overlay"></div>
+          <div class="p-3 bg-light text-center small fw-bold text-dark border-top">{% trans "Before: Severely Decayed Tooth" %}</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cb-gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'images/crown_during.png' %}'">
+          <img loading="lazy" src="{% static 'images/crown_during.png' %}" alt="Crown Preparation">
+          <div class="cb-gallery-overlay"></div>
+          <div class="p-3 bg-light text-center small fw-bold text-dark border-top">{% trans "During: Tooth Preparation" %}</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="cb-gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'images/crown_after.png' %}'">
+          <img loading="lazy" src="{% static 'images/crown_after.png' %}" alt="Zirconia Crown After">
+          <div class="cb-gallery-overlay"></div>
+          <div class="p-3 bg-light text-center small fw-bold text-dark border-top">{% trans "After: Zirconia Crown Placed" %}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Modal -->
+<div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-body p-0 position-relative text-center">
+        <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" aria-label="Close"></button>
+        <img loading="lazy" id="modalImg" src="" class="img-fluid rounded shadow" alt="Treatment Preview" style="max-height: 85vh;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. AFTERCARE, FAQ & TESTIMONIALS -->
+<section class="section-py bg-light">
+  <div class="container">
+    <div class="row g-5">
+      
+      <!-- Care Tips -->
+      <div class="col-lg-4">
+        <div class="cf-eyebrow-badge">{% trans "Maintenance" %}</div>
+        <h3 class="cf-section-title mb-4">{% trans "Aftercare Tips" %}</h3>
+        
+        <div class="cb-tip-card border-success">
+          <h6 class="fw-bold"><span style="color:#0284C7; margin-right:8px;">•</span> {% trans "Normal Hygiene" %}</h6>
+          <p class="small text-muted mb-0">{% trans "Brush and floss your crowned teeth exactly like natural teeth to prevent decay at the gum line." %}</p>
+        </div>
+        <div class="cb-tip-card border-primary">
+          <h6 class="fw-bold"><span style="color:#0284C7; margin-right:8px;">•</span> {% trans "Flossing Bridges" %}</h6>
+          <p class="small text-muted mb-0">{% trans "Use special floss threaders or a water flosser to clean underneath the artificial tooth of a bridge." %}</p>
+        </div>
+        <div class="cb-tip-card border-warning">
+          <h6 class="fw-bold"><span style="color:#0284C7; margin-right:8px;">•</span> {% trans "Avoid Hard Foods" %}</h6>
+          <p class="small text-muted mb-0">{% trans "Avoid chewing ice, hard candies, or using your teeth to open packages, which can chip porcelain." %}</p>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="col-lg-8">
+        
+        <div class="mb-5">
+          <div class="cf-eyebrow-badge">{% trans "FAQ" %}</div>
+          <h3 class="cf-section-title mb-4">{% trans "Frequently Asked Questions" %}</h3>
+          <div class="accordion nd-accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  {% trans "How long do crowns and bridges last?" %}
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  {% trans "With proper oral hygiene and regular dental checkups, a high-quality Zirconia or PFM crown can last anywhere from 10 to 15 years, and often much longer." %}
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                  {% trans "Does getting a crown hurt?" %}
+                </button>
+              </h2>
+              <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  {% blocktrans %}No. We use local anesthesia during the tooth preparation process so you won't feel any pain. You may experience some mild sensitivity for a few days after the procedure, which is normal.{% endblocktrans %}
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                  {% trans "What is the difference between Zirconia and E-max?" %}
+                </button>
+              </h2>
+              <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  {% trans "Zirconia is incredibly strong and durable, making it excellent for back teeth (molars) that withstand heavy chewing. E-max is slightly less strong but offers superior translucency and aesthetics, making it the preferred choice for highly visible front teeth." %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient Testimonial -->
+        <div class="bg-white p-4 rounded-4 shadow-sm border border-success border-opacity-25 position-relative">
+          
+          <div class="d-flex align-items-center mb-3">
+            <div class="text-warning fs-5">
+              
+            </div>
+          </div>
+          <p class="fst-italic text-muted mb-3 position-relative z-1">{% blocktrans %}\"I had a large gap from a missing tooth and was always self-conscious. The Zirconia bridge Dr. Subash placed looks exactly like my real teeth. The color match is perfect, and I can finally chew on that side again!\"{% endblocktrans %}</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">{% trans "S.M." %}</div>
+            <div>
+              <h6 class="fw-bold mb-0">{% trans "Sunita M." %}</h6>
+              <p class="small text-muted mb-0">{% trans "Zirconia Bridge Patient" %}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- RELATED SERVICES -->
+<section class="section-py" style="background: #F8FAFC;">
+  <div class="container">
+    {% include 'components/related_services_row.html' %}
+  </div>
+</section>
+
+<!-- 9. CTA STRIP -->
+<div class="nd-cta-strip" id="book">
+  <div class="cta-inner container">
+    <h2>{% trans "Strengthen Your Smile Today" %}</h2>
+    <p>{% blocktrans %}Don't let a weak or missing tooth hold you back. Book a consultation for premium crowns and bridges.{% endblocktrans %}</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="{% url 'main:contact' %}#appointment" class="btn btn-light btn-lg rounded-pill px-4 py-2 fw-bold text-dark shadow">
+        {% trans "Book Consultation" %}
+      </a>
+      <a href="tel:+9779807464136" class="btn btn-outline-light btn-lg rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2">
+        {% trans "Call Now" %}
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

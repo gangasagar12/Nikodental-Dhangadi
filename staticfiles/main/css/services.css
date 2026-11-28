@@ -1,0 +1,478 @@
+/* =========================================================
+   CareFirst Dental Clinic - Services Stylesheet
+   Depends on: variables.css, base.css, utilities.css
+   ========================================================= */
+
+/* ── Hero Banner ─────────────────────────────────────────── */
+.service-hero,
+.services-hero-banner {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #07192C 0%, #0B2545 60%, #0284C7 100%);
+  padding: 85px 0 65px;
+  overflow: hidden;
+}
+
+.service-hero .hero-inner,
+.services-hero-banner .container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+
+.service-hero h1,
+.services-hero-banner h1 {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.service-hero .hero-sub,
+.services-hero-banner .hero-sub {
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* ── Section Utilities ───────────────────────────────────── */
+.section-py {
+  padding: 80px 0;
+}
+
+.section-py-sm {
+  padding: 50px 0;
+}
+
+.nd-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cf-primary, #0284C7);
+  margin-bottom: 12px;
+}
+
+.nd-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--cf-primary, #0284C7);
+  border-radius: 2px;
+}
+
+.section-heading {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--cf-navy, #0B2545);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.section-heading .accent {
+  color: var(--cf-primary, #0284C7);
+}
+
+/* ── Service Detail - Symptoms Checklist ─────────────────── */
+.symptom-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.symptom-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--cf-charcoal, #1E293B);
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.symptom-list li i {
+  color: var(--cf-primary, #0284C7);
+  font-size: 1.1rem;
+  margin-top: 2px;
+}
+
+/* ── Service Detail - FAQs ───────────────────────────────── */
+.nd-accordion {
+  --bs-accordion-border-color: #E2E8F0;
+  --bs-accordion-bg: #fff;
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-active-bg: var(--cf-primary-subtle, #F0F9FF);
+  --bs-accordion-active-color: var(--cf-primary, #0284C7);
+}
+
+.nd-accordion .accordion-item {
+  border-radius: var(--cf-radius-md, 12px);
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid var(--bs-accordion-border-color);
+  box-shadow: var(--cf-shadow-sm);
+}
+
+.nd-accordion .accordion-button {
+  font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 18px 24px;
+  color: var(--cf-navy, #0B2545);
+  box-shadow: none;
+}
+
+.nd-accordion .accordion-button:not(.collapsed) {
+  font-weight: 700;
+  background: var(--cf-primary-subtle, #F0F9FF);
+  color: var(--cf-primary, #0284C7);
+}
+
+.nd-accordion .accordion-body {
+  padding: 0 24px 20px;
+  font-size: 0.95rem;
+  color: var(--cf-text-secondary, #475569);
+  line-height: 1.7;
+}
+
+/* ── CTA Strip ───────────────────────────────────────────── */
+.nd-cta-strip {
+  background: linear-gradient(135deg, #081C33 0%, #0B2545 50%, #0369A1 100%);
+  padding: 70px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.nd-cta-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(2, 132, 199, 0.2), transparent 70%);
+}
+
+.nd-cta-strip .cta-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.nd-cta-strip h2 {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.nd-cta-strip p {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+
+/* Service Detail Buttons */
+.btn-nd-green,
+.btn-nd-primary {
+  background: var(--cf-primary, #0284C7);
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--cf-radius-full, 9999px);
+  padding: 12px 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+}
+
+.btn-nd-green:hover,
+.btn-nd-primary:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #075985 100%);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+}
+
+.btn-nd-gold {
+  background: #F59E0B;
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--cf-radius-full, 9999px);
+  padding: 12px 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-nd-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+  color: #FFFFFF;
+}
+
+.btn-nd-white {
+  background: #fff;
+  color: var(--cf-navy, #0B2545);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-full, 9999px);
+  padding: 12px 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-nd-white:hover {
+  background: var(--cf-primary-subtle, #F0F9FF);
+  color: var(--cf-primary, #0284C7);
+  transform: translateY(-2px);
+}
+
+/* Filters */
+.service-filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  background: white;
+  border: 1px solid var(--cf-border, #E2E8F0);
+  border-radius: 50px;
+  padding: 8px 22px;
+  color: var(--cf-charcoal, #1E293B);
+  font-weight: 600;
+  font-size: 0.885rem;
+  transition: all 0.25s ease;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--cf-primary, #0284C7);
+  color: white;
+  border-color: var(--cf-primary, #0284C7);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.filter-btn i {
+  margin-right: 5px;
+}
+
+/* Premium Service Cards */
+.service-card-premium {
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid #E2E8F0;
+}
+
+.service-card-premium:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px -5px rgba(2, 132, 199, 0.28);
+  border-color: #0284C7;
+}
+
+.sc-img-wrap {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.sc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card-premium:hover .sc-img {
+  transform: scale(1.06);
+}
+
+.sc-icon {
+  position: absolute;
+  right: 20px;
+  bottom: -20px;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  border: 2px solid white;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+  z-index: 4;
+}
+
+.sc-popular-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: linear-gradient(135deg, #0B2545 0%, #0369A1 100%);
+  color: white;
+  font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  z-index: 5;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.3);
+}
+
+.sc-body {
+  padding: 24px 22px 20px;
+  background: linear-gradient(180deg, #F0F7FD 0%, #E8F3FC 100%);
+  border-top: 2px solid rgba(2, 132, 199, 0.15);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sc-category {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+  background: #FFFFFF;
+  color: #0284C7;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);
+}
+
+.sc-title {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0B2545;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.sc-features {
+  font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: #1E293B;
+  margin-bottom: 0;
+  margin-top: auto;
+}
+
+.sc-features li {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.sc-footer {
+  padding: 16px 22px;
+  border-top: 1px solid #E2E8F0;
+  background: #FFFFFF;
+}
+
+.sc-price-box small {
+  font-size: 0.725rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748B;
+}
+
+.sc-price-box strong {
+  font-size: 1.05rem;
+  color: #0284C7;
+  font-weight: 800;
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+}
+
+.sc-learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #0284C7;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.sc-learn-more:hover {
+  color: #0369A1;
+  transform: translateX(4px);
+}
+
+/* Trust Bar */
+.trust-bar {
+  background: var(--cf-primary-subtle, #F0F9FF);
+  padding: 34px 0;
+  border-top: 1px solid var(--cf-border, #E2E8F0);
+  margin-top: 40px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trust-icon {
+  font-size: 2.4rem;
+  color: var(--cf-primary, #0284C7);
+}
+
+.trust-text h5 {
+  margin: 0 0 3px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cf-navy, #0B2545);
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+}
+
+.trust-text p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--cf-text-secondary, #475569);
+}

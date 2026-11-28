@@ -1,0 +1,441 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+
+{% block title %}Scaling & Polishing — Carefirst dental clinic
+{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'main/css/services.css' %}">
+<meta name="description" content="Professional teeth cleaning (scaling and polishing) at Carefirst Dental Clinic. Remove plaque, tartar, and surface stains for healthy gums and a brighter smile.">
+<style>
+  .sp-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid rgba(14,90,79,0.08);
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .sp-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(14,90,79,0.08);
+  }
+  .sp-icon-wrapper {
+    width: 50px;
+    height: 50px;
+    background: var(--cf-primary-tint);
+    color: var(--cf-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+  .sp-gallery-img {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  .sp-gallery-img img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+  }
+  .sp-tip-card {
+    border-left: 4px solid var(--cf-accent);
+    background: #fff;
+    padding: 20px;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 15px;
+  }
+  /* Pricing Table Modernized */
+  .pricing-table {
+    background: #FFFFFF !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: 0 12px 36px rgba(11, 37, 69, 0.12) !important;
+    border: 1.5px solid #E2E8F0 !important;
+  }
+  .pricing-header {
+    background: linear-gradient(135deg, #081C33 0%, #0B2545 60%, #0369A1 100%) !important;
+    color: #FFFFFF !important;
+    padding: 28px 24px !important;
+    text-align: center !important;
+  }
+  .pricing-header h3,
+  .pricing-header h2,
+  .pricing-header h1 {
+    color: #FFFFFF !important;
+  }
+  .pricing-header p {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+  .pricing-body {
+    padding: 30px 24px !important;
+    background: #FFFFFF !important;
+  }
+  .price-amount {
+    font-size: 3rem !important;
+    font-weight: 800 !important;
+    color: #0B2545 !important;
+    margin-bottom: 5px !important;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif) !important;
+  }
+  .price-currency {
+    font-size: 1.2rem;
+    color: var(--cf-accent-dark);
+    vertical-align: super;
+  }
+
+  .ba-vs-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #0284C7;
+    font-weight: 800;
+    font-size: 0.78rem;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    border: 2px solid #0284C7;
+    letter-spacing: 0.5px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- 1. HERO BANNER -->
+<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static 'images/scalling_hero.jpg' %}') center/cover no-repeat;">
+  <div class="hero-inner container position-relative z-2">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-white text-decoration-none opacity-75">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'main:services_list' %}" class="text-white text-decoration-none opacity-75">{% trans "Services" %}</a></li>
+        <li class="breadcrumb-item active text-warning">{% trans "Scaling & Polishing" %}</li>
+      </ol>
+    </nav>
+    <h1 class="fw-bold">{% trans "Scaling & Polishing" %}</h1>
+    <p class="hero-sub mx-auto">{% trans "Professional deep cleaning to remove plaque, tartar, and surface stains." %}</p>
+    <div class="mt-4">
+      <a href="{% url 'main:contact' %}#book" class="btn btn-warning text-dark py-2 px-4 rounded-pill fw-bold">{% trans "Book a Professional Clean from" %} {{ service.starting_price }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. INTRODUCTION & IMPORTANCE -->
+<section class="section-py bg-white">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="cf-eyebrow-badge">{% trans "Introduction" %}</div>
+        <h2 class="cf-section-title mb-4">{% trans "What is Scaling & Polishing?" %}</h2>
+        <p class="text-muted" style="line-height:1.85;">
+          {% blocktrans %}Scaling and polishing (often referred to simply as a \"dental cleaning\") is a professional procedure designed to thoroughly clean the teeth and gums. Even with the best at-home brushing and flossing routine, plaque can accumulate in hard-to-reach areas and harden into tartar (calculus)—a substance so tough it can only be removed by a dental professional.{% endblocktrans %}
+        </p>
+        
+        <h4 class="cf-section-title mt-4 mb-3">{% trans "Why It Is Important" %}</h4>
+        <p class="text-muted" style="line-height:1.85;">
+          {% trans "Left untreated, plaque and tartar harbor bacteria that irritate the gums, leading to gingivitis and eventually advanced periodontal (gum) disease. Professional cleaning is the single most effective way to prevent these issues, halt bone loss, and keep your natural teeth for a lifetime." %}
+        </p>
+        
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <span class="badge bg-light text-dark border p-2"> {% trans "Prevents Gum Disease" %}</span>
+          <span class="badge bg-light text-dark border p-2"> {% trans "Removes Stubborn Stains" %}</span>
+          <span class="badge bg-light text-dark border p-2"> {% trans "Cures Bad Breath" %}</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img loading="lazy" src="{% static 'images/scalling_intro.jpg' %}" alt="Professional Teeth Cleaning" class="img-fluid rounded-4 shadow-lg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SIGNS YOU NEED IT & BENEFITS -->
+<section class="section-py" style="background:var(--cf-bg-light);">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Signs -->
+      <div class="col-lg-5">
+        <div class="cf-eyebrow-badge">{% trans "When To Visit" %}</div>
+        <h3 class="cf-section-title mb-4">{% trans "Signs You Need a Cleaning" %}</h3>
+        <p class="text-muted mb-4">{% trans "You should schedule a scaling and polishing session if you notice any of these common warning signs:" %}</p>
+        <ul class="symptom-list mb-0">
+          <li> <span>{% trans "Gums that bleed easily when brushing or flossing." %}</span></li>
+          <li> <span>{% trans "Yellow or brown hard deposits along the gumline." %}</span></li>
+          <li> <span>{% trans "Persistent bad breath that won't go away." %}</span></li>
+          <li> <span>{% trans "Visible tea, coffee, or tobacco stains on the teeth." %}</span></li>
+          <li> <span>{% trans "It has been more than 6 months since your last cleaning." %}</span></li>
+        </ul>
+      </div>
+      <!-- Benefits -->
+      <div class="col-lg-7">
+        <div class="bg-white p-5 rounded-4 h-100 shadow-sm border" style="border-color: rgba(14,90,79,0.08)!important;">
+          <h4 class="cf-section-title mb-4">{% trans "Benefits of Scaling & Polishing" %}</h4>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="sp-card border-0 shadow-none p-0 bg-transparent">
+                <h6 class="fw-bold">{% trans "Healthy Gums" %}</h6>
+                <p class="small text-muted mb-0">{% trans "Reverses early-stage gingivitis and prevents advanced gum disease." %}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="sp-card border-0 shadow-none p-0 bg-transparent">
+                <h6 class="fw-bold">{% trans "Brighter Smile" %}</h6>
+                <p class="small text-muted mb-0">{% trans "Effectively removes unsightly surface stains caused by food and drinks." %}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="sp-card border-0 shadow-none p-0 bg-transparent">
+                <h6 class="fw-bold">{% trans "Fresh Breath" %}</h6>
+                <p class="small text-muted mb-0">{% trans "Eliminates the plaque and bacteria that are the primary cause of halitosis." %}</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="sp-card border-0 shadow-none p-0 bg-transparent">
+                <h6 class="fw-bold">{% trans "Systemic Health" %}</h6>
+                <p class="small text-muted mb-0">{% trans "Reduces oral inflammation, which is linked to heart disease and diabetes." %}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TREATMENT PROCESS & PRICING -->
+<section class="section-py" style="background: #0B2545; color:#fff;">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <!-- Process -->
+      <div class="col-lg-7">
+        <div class="cf-eyebrow-badge justify-content-start border-white text-white" style="background: rgba(255,255,255,0.1);"> {% trans "Step-by-step" %}</div>
+        <h2 class="cf-section-title text-white mb-5">{% trans "Our Treatment Process" %}</h2>
+        
+        <div class="d-flex mb-4 position-relative">
+          <div class="fs-2 text-warning me-4 bg-transparent z-1"></div>
+          <div class="pb-4 border-start border-secondary position-absolute ms-3 h-100 top-50"></div>
+          <div>
+            <h5 class="fw-bold text-white mb-1">{% trans "Assessment" %}</h5>
+            <p class="text-white-50 mb-0">{% trans "A quick physical examination of your entire mouth to check for signs of gingivitis or severe tartar buildup." %}</p>
+          </div>
+        </div>
+        <div class="d-flex mb-4 position-relative">
+          <div class="fs-2 text-warning me-4 bg-transparent z-1"></div>
+          <div class="pb-4 border-start border-secondary position-absolute ms-3 h-100 top-50"></div>
+          <div>
+            <h5 class="fw-bold text-white mb-1">{% trans "Ultrasonic Scaling" %}</h5>
+            <p class="text-white-50 mb-0">{% trans "We use an advanced ultrasonic scaler that gently vibrates with water to break down and flush away hard tartar from above and below the gumline." %}</p>
+          </div>
+        </div>
+        <div class="d-flex mb-4 position-relative">
+          <div class="fs-2 text-warning me-4 bg-transparent z-1"></div>
+          <div class="pb-4 border-start border-secondary position-absolute ms-3 h-100 top-50"></div>
+          <div>
+            <h5 class="fw-bold text-white mb-1">{% trans "Professional Polishing" %}</h5>
+            <p class="text-white-50 mb-0">{% trans "A high-powered electric brush and specialized gritty toothpaste are used to remove deep surface stains and leave the enamel perfectly smooth." %}</p>
+          </div>
+        </div>
+        <div class="d-flex">
+          <div class="fs-2 text-warning me-4 bg-transparent z-1"></div>
+          <div>
+            <h5 class="fw-bold text-white mb-1">{% trans "Expert Flossing" %}</h5>
+            <p class="text-white-50 mb-0">{% trans "We finish by expertly flossing between your teeth to ensure no plaque or polishing paste is left behind." %}</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Pricing Card -->
+      <div class="col-lg-5">
+        <div class="pricing-table h-100">
+          <div class="pricing-header">
+            <h3 class="fw-bold text-white mb-0">{% trans "Treatment Charges" %}</h3>
+            <p class="text-white-50 small mb-0 mt-2">
+          {% blocktrans %}Clear & Transparent Pricing{% endblocktrans %}
+        </p>
+          </div>
+          <div class="pricing-body text-center">
+            <p class="text-muted mb-1 text-uppercase fw-bold small tracking-wide">{% trans "Starting From" %}</p>
+            <div class="price-amount" style="color: #0B2545; font-weight: 800; font-size: 3rem;"><span class="price-currency" style="font-size: 1.2rem; vertical-align: super; color: #0284C7;">{% trans "NPR" %}</span> {{ dynamic_prices.scaling_polishing|default:"2,000" }}</div>
+            <p class="text-muted fw-bold mb-4">
+          {% blocktrans %}For Standard Scaling & Polishing{% endblocktrans %}
+        </p>
+            
+            <ul class="text-start text-muted small mb-4 px-3" style="list-style:none; padding:0;">
+              <li class="mb-3"> {% trans "Full mouth ultrasonic scaling" %}</li>
+              <li class="mb-3"> {% trans "Stain-removing paste polish" %}</li>
+              <li class="mb-3"> {% trans "Post-treatment oral hygiene instruction" %}</li>
+              <li class="mt-4 fst-italic text-center text-danger" style="font-size: 0.8rem; border-top: 1px dashed #E2E8F0; padding-top: 15px;">
+                {% trans "* Note: If severe gum disease is detected, Deep Periodontal Treatment may be recommended." %}
+              </li>
+            </ul>
+            <a href="{% url 'main:contact' %}#book" class="cf-btn-primary w-100 rounded-pill py-3 fw-bold">{% trans "Schedule Your Cleaning" %}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.5. GALLERY SECTION -->
+<section class="section-py bg-white">
+  <div class="container">
+    <div class="text-center mb-5 mx-auto" style="max-width: 600px;">
+      <div class="cf-eyebrow-badge">{% trans "Our Work" %}</div>
+      <h2 class="cf-section-title mb-3">{% trans "Treatment Gallery" %}</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="rounded-4 overflow-hidden shadow-sm" style="height: 250px;">
+          <img loading="lazy" src="{% static 'images/scaling_gallery_1.png' %}" alt="Scaling Procedure" class="w-100 h-100 object-fit-cover" style="transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="rounded-4 overflow-hidden shadow-sm" style="height: 250px;">
+          <img loading="lazy" src="{% static 'images/scaling_gallery_2.png' %}" alt="Clean Smile" class="w-100 h-100 object-fit-cover" style="transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="rounded-4 overflow-hidden shadow-sm" style="height: 250px;">
+          <img loading="lazy" src="{% static 'promos/scaling_3d.png' %}" alt="Treatment Result" class="w-100 h-100 object-fit-cover" style="transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BEFORE & AFTER, AFTERCARE, FAQ -->
+<section class="section-py bg-light">
+  <div class="container">
+    <div class="row g-5">
+      
+      <!-- Left Column: Before & After + Tips -->
+      <div class="col-lg-5">
+        <!-- Before & After -->
+        <div class="mb-5">
+          <div class="cf-eyebrow-badge">{% trans "Results" %}</div>
+          <h3 class="cf-section-title mb-4">{% trans "Before & After Treatment" %}</h3>
+          <div class="d-flex flex-column gap-3">
+            <div class="sp-gallery-img">
+              <img loading="lazy" src="{% static 'images/scaling_before.png' %}" alt="Teeth Before Scaling">
+              <div class="position-absolute bottom-0 start-0 w-100 p-2 bg-dark bg-opacity-75 text-white text-center small fw-bold">{% trans "Before: Tartar & Stains" %}</div>
+            </div>
+            <div class="sp-gallery-img">
+              <img loading="lazy" src="{% static 'images/scaling_after.png' %}" alt="Teeth After Polishing">
+              <div class="position-absolute bottom-0 start-0 w-100 p-2 bg-success bg-opacity-75 text-white text-center small fw-bold">{% trans "After: Clean & Polished" %}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aftercare Tips -->
+        <div>
+          <h4 class="cf-section-title mb-3">{% trans "Aftercare Tips" %}</h4>
+          <div class="sp-tip-card">
+            <h6 class="fw-bold">{% trans "Mild Sensitivity is Normal" %}</h6>
+            <p class="small text-muted mb-0">{% trans "Your teeth may feel slightly sensitive for a day or two, especially if you had heavy tartar buildup. Use a sensitivity toothpaste if needed." %}</p>
+          </div>
+          <div class="sp-tip-card">
+            <h6 class="fw-bold">{% trans "Avoid Staining Foods" %}</h6>
+            <p class="small text-muted mb-0">{% trans "Try to avoid dark coffee, tea, red wine, and smoking for at least 24 hours to let the freshly polished enamel settle." %}</p>
+          </div>
+          <div class="sp-tip-card border-success">
+            <h6 class="fw-bold">{% trans "Maintain the Routine" %}</h6>
+            <p class="small text-muted mb-0">{% trans "Brush twice daily and floss once a day to prevent the tartar from returning quickly." %}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: FAQ & Related -->
+      <div class="col-lg-7">
+        <div class="cf-eyebrow-badge">{% trans "FAQ" %}</div>
+        <h3 class="cf-section-title mb-4">{% trans "Frequently Asked Questions" %}</h3>
+        <div class="accordion nd-accordion mb-5" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                {% trans "Will scaling make my teeth weak or loose?" %}
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                {% trans "No, this is a very common myth. Scaling only removes the hard tartar (calculus) that is actively destroying the bone holding your teeth in place. Removing it actually stops the bone loss and strengthens the foundation of your teeth." %}
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                {% trans "Does professional teeth cleaning hurt?" %}
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                {% trans "For most patients, scaling is completely painless and feels like a light vibration or tickling sensation. If your gums are highly inflamed or your teeth are very sensitive, we can apply a topical numbing gel to ensure your comfort." %}
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                {% trans "Is scaling the same as teeth whitening?" %}
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                {% trans "No. Scaling and polishing removes surface stains (like tea/coffee) and restores your teeth to their natural color. Teeth whitening uses bleaching agents to change the internal color of the tooth to a significantly lighter shade." %}
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFour">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                {% trans "How often should I get my teeth cleaned?" %}
+              </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                {% trans "The standard recommendation is every 6 months. However, patients with a history of gum disease, smokers, or those with heavy plaque buildup may be advised to visit every 3 to 4 months." %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- RELATED SERVICES -->
+<section class="section-py" style="background: #F8FAFC;">
+  <div class="container">
+    {% include 'components/related_services_row.html' %}
+  </div>
+</section>
+
+<!-- 6. CTA STRIP -->
+<div class="nd-cta-strip" id="book">
+  <div class="cta-inner container">
+    <h2>{% trans "Give Your Smile a Fresh Start" %}</h2>
+    <p>{% trans "Experience the incredibly smooth, clean feeling of professionally polished teeth." %}</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="{% url 'main:contact' %}#appointment" class="btn btn-light rounded-pill px-4 py-2.5 fw-bold text-dark shadow-sm d-inline-flex align-items-center gap-2">
+        {% trans "Book Your Cleaning Now" %}
+      </a>
+      <a href="{% url 'main:smile_transformations' %}" class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-bold d-inline-flex align-items-center gap-2">
+        {% trans "View Smile Gallery" %}
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

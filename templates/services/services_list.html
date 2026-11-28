@@ -1,0 +1,570 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}Our Dental Treatments & Services — CareFirst Dental Clinic{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'main/css/services.css' %}?v=4.0">
+<meta name="description" content="Explore comprehensive dental treatments at CareFirst Dental Clinic in Shankhamul, Kathmandu. From routine checkups to root canal, dental implants, braces, and cosmetic dentistry.">
+<style>
+  /* ── Hero Banner with Background Image ─────────────────── */
+  .services-hero-banner {
+    position: relative !important;
+    min-height: 380px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, rgba(5, 18, 36, 0.88) 0%, rgba(11, 37, 69, 0.80) 60%, rgba(3, 85, 135, 0.72) 100%), url('{% static "carefirst-gallery/clinic-gallery3.jpeg" %}') center/cover no-repeat !important;
+    overflow: hidden !important;
+    padding: 85px 0 65px !important;
+  }
+
+  .services-hero-banner h1 {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif) !important;
+    font-size: clamp(2.2rem, 4vw, 3rem) !important;
+    font-weight: 800 !important;
+    color: #FFFFFF !important;
+    margin-bottom: 12px !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .services-hero-banner .hero-sub {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    max-width: 600px !important;
+    margin: 0 auto !important;
+    line-height: 1.7 !important;
+  }
+
+  /* ── Eyebrow Badge ─────────────────────────────────────── */
+  .cf-eyebrow-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: rgba(2, 132, 199, 0.1) !important;
+    color: #0284C7 !important;
+    padding: 6px 16px !important;
+    border-radius: 50px !important;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 0.825rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    border: 1px solid rgba(2, 132, 199, 0.25) !important;
+    margin-bottom: 16px !important;
+  }
+
+  .cf-section-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif) !important;
+    font-size: clamp(2rem, 3.2vw, 2.65rem) !important;
+    font-weight: 800 !important;
+    color: #0B2545 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .cf-gradient-title-accent {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    color: #0284C7 !important;
+    display: inline-block !important;
+  }
+
+  /* ── Filter Buttons ────────────────────────────────────── */
+  .service-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    border-radius: 50px;
+    padding: 9px 20px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    border-color: #0284C7 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35) !important;
+    transform: translateY(-2px);
+  }
+
+  /* ── Service Card Premium (Tinted Description Card) ───── */
+  .service-card-premium {
+    background: #FFFFFF;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
+    border: 1.5px solid #E2E8F0;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .service-card-premium:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px -5px rgba(2, 132, 199, 0.28);
+    border-color: #0284C7;
+  }
+
+  .sc-img-wrap {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sc-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .service-card-premium:hover .sc-img {
+    transform: scale(1.06);
+  }
+
+  .sc-popular-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: linear-gradient(135deg, #0B2545 0%, #0369A1 100%);
+    color: #FFFFFF;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    z-index: 5;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 12px rgba(11, 37, 69, 0.3);
+  }
+
+  .sc-icon {
+    position: absolute;
+    bottom: -20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    z-index: 4;
+    border: 2px solid #FFFFFF;
+  }
+
+  /* Description Body with Soft Medical Azure Tint */
+  .sc-body {
+    padding: 24px 22px 20px;
+    background: linear-gradient(180deg, #F0F7FD 0%, #E8F3FC 100%);
+    border-top: 2px solid rgba(2, 132, 199, 0.15);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sc-category {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #0284C7;
+    background: #FFFFFF;
+    padding: 4px 12px;
+    border-radius: 50px;
+    border: 1px solid rgba(2, 132, 199, 0.25);
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);
+    margin-bottom: 10px;
+  }
+
+  .sc-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0B2545;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .sc-features {
+    font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.925rem;
+    font-weight: 500;
+    color: #1E293B;
+    margin-bottom: 0;
+    margin-top: auto;
+  }
+
+  .sc-features li {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+  }
+
+  .sc-footer {
+    padding: 16px 22px;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .sc-price-box small {
+    font-size: 0.725rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748B;
+  }
+
+  .sc-price-box strong {
+    font-size: 1.05rem;
+    color: #0284C7;
+    font-weight: 800;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  }
+
+  .sc-learn-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #0284C7;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .sc-learn-more:hover {
+    color: #0369A1;
+    transform: translateX(4px);
+  }
+
+  /* ── Recommendation Pathways Section ──────────────────── */
+  .recommend-section {
+    background: #FFFFFF;
+    padding: 90px 0;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .recommend-card {
+    background: linear-gradient(180deg, #F8FAFC 0%, #F0F9FF 100%);
+    border: 1.5px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 32px 26px;
+    height: 100%;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .recommend-card:hover {
+    transform: translateY(-6px);
+    border-color: #0284C7;
+    box-shadow: 0 16px 36px rgba(2, 132, 199, 0.16);
+  }
+
+  .recommend-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+  }
+
+  .recommend-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #0B2545;
+    margin-bottom: 12px;
+  }
+
+  .recommend-desc {
+    font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .recommend-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+    flex-grow: 1;
+  }
+
+  .recommend-list li {
+    font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .recommend-list li i {
+    color: #0284C7;
+    font-size: 1rem;
+  }
+
+  .recommend-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #FFFFFF;
+    color: #0284C7;
+    border: 1.5px solid #0284C7;
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: auto;
+    transition: all 0.25s ease;
+  }
+
+  .recommend-btn:hover {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+    color: #FFFFFF;
+    border-color: #0284C7;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+    transform: translateY(-2px);
+  }
+
+  /* Consultation Doctor Banner */
+  .doctor-consult-banner {
+    background: linear-gradient(135deg, #081C33 0%, #0B2545 60%, #0369A1 100%);
+    border-radius: 24px;
+    padding: 42px 38px;
+    color: #FFFFFF;
+    box-shadow: 0 16px 40px rgba(11, 37, 69, 0.2);
+    margin-top: 60px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- 1. HERO SECTION WITH BACKGROUND IMAGE -->
+<section class="services-hero-banner text-center">
+  <div class="container position-relative z-2">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-white text-decoration-none opacity-75">Home</a></li>
+        <li class="breadcrumb-item active text-info fw-bold">{% trans "Treatments" %}</li>
+      </ol>
+    </nav>
+    <div class="cf-eyebrow-badge">{% trans "COMPREHENSIVE DENTAL CARE" %}
+    </div>
+    <h1>{% blocktrans %}Expert Care for <span class="text-info">Every Smile</span>{% endblocktrans %}</h1>
+    <p class="hero-sub">
+      {% blocktrans %}Advanced technology, gentle clinical techniques, and personalized treatment plans in Shankhamul, Kathmandu.{% endblocktrans %}
+    </p>
+  </div>
+</section>
+
+<!-- 2. SERVICES GRID SECTION -->
+<section class="py-5" style="background: #F8FAFC;">
+  <div class="container-fluid px-4 px-lg-5">
+    
+    <!-- Filters -->
+    <div class="service-filters" id="serviceFilters">
+      <button class="filter-btn active" data-filter="*">{% trans "All Services" %}</button>
+      <button class="filter-btn" data-filter=".general">{% trans "General" %}</button>
+      <button class="filter-btn" data-filter=".preventive">{% trans "Preventive" %}</button>
+      <button class="filter-btn" data-filter=".restorative">{% trans "Restorative" %}</button>
+      <button class="filter-btn" data-filter=".cosmetic">{% trans "Cosmetic" %}</button>
+      <button class="filter-btn" data-filter=".orthodontics">{% trans "Orthodontics" %}</button>
+      <button class="filter-btn" data-filter=".implants">{% trans "Implants" %}</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 g-3" id="servicesGrid">
+      {% for service in services %}
+      <div class="col service-item {{ service.category }}">
+        {% include 'components/service_card.html' with service=service %}
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- 3. TREATMENT RECOMMENDATION PATHWAYS SECTION -->
+<section class="recommend-section">
+  <div class="container">
+    
+    <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+      <div class="cf-eyebrow-badge">{% trans "TREATMENT RECOMMENDATIONS" %}
+      </div>
+      <h2 class="cf-section-title mb-3">{% trans "Not Sure Where to Start?" %}</h2>
+      <p class="fs-5 text-muted mb-0" style="line-height: 1.7; font-weight: 500;">
+        {% trans "We guide you to the exact treatment pathway tailored to your symptoms and oral health goals." %}
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Pathway 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="recommend-card">
+          <div class="recommend-icon-box">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <h3 class="recommend-title">{% trans "Routine & Preventive" %}</h3>
+          <p class="recommend-desc">
+            {% trans "Best for regular checkups, bad breath, mild sensitivity, or plaque buildup before complications develop." %}
+          </p>
+          <ul class="recommend-list">
+            <li><i class="bi bi-check2-circle"></i> {% trans "Scaling & Polishing" %}</li>
+            <li><i class="bi bi-check2-circle"></i> {% trans "Comprehensive Dental Examination" %}</li>
+            <li><i class="bi bi-check2-circle"></i> {% trans "Composite Tooth Fillings" %}</li>
+          </ul>
+          <a href="{% url 'appointments:book' %}?treatment=scaling-and-polishing" class="recommend-btn">
+            <span>{% trans "Book Checkup" %}</span> 
+          </a>
+        </div>
+      </div>
+
+      <!-- Pathway 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="recommend-card">
+          <div class="recommend-icon-box">
+            <i class="bi bi-bandaid-fill"></i>
+          </div>
+          <h3 class="recommend-title">{% trans "Pain Relief & Restorative" %}</h3>
+          <p class="recommend-desc">
+            {% trans "Best for severe toothache, broken/cracked teeth, missing molars, or deep decay requiring immediate relief." %}
+          </p>
+          <ul class="recommend-list">
+            <li><i class="bi bi-check2-circle"></i> {% trans "Root Canal Treatment (RCT)" %}</li>
+            <li><i class="bi bi-check2-circle"></i> {% trans "Crowns & Bridges" %}</li>
+            <li><i class="bi bi-check2-circle"></i> {% trans "Wisdom Tooth Extractions" %}</li>
+          </ul>
+          <a href="{% url 'appointments:book' %}?treatment=root-canal-treatment" class="recommend-btn">
+            <span>{% trans "Relieve Tooth Pain" %}</span> 
+          </a>
+        </div>
+      </div>
+
+      <!-- Pathway 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="recommend-card">
+          <div class="recommend-icon-box">
+            <i class="bi bi-stars"></i>
+          </div>
+          <h3 class="recommend-title">{% trans "Cosmetic & Alignment" %}</h3>
+          <p class="recommend-desc">
+            {% trans "Best for crooked teeth, yellow or stained enamel, gaps, or complete smile aesthetic transformations." %}
+          </p>
+          <ul class="recommend-list">
+            <li><i class="bi bi-check2-circle"></i> {% trans "Orthodontics & Braces" %}</li>
+            <li><i class="bi bi-check2-circle"></i> {% trans "Professional Teeth Whitening" %}</li>
+            <li><i class="bi bi-check2-circle"></i> {% trans "Dental Implants & Dentures" %}</li>
+          </ul>
+          <a href="{% url 'main:smile_transformations' %}" class="recommend-btn">
+            <span>{% trans "Explore Smile Gallery" %}</span> 
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doctor Consultation Banner -->
+    <div class="doctor-consult-banner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <div class="d-flex align-items-center gap-2 text-info fw-bold text-uppercase small mb-2">
+            {% trans "EXPERT CLINICAL ASSESSMENT" %}
+          </div>
+          <h3 class="fw-bold mb-2 text-white">{% trans "Get a Personalized Treatment Plan" %}</h3>
+          <p class="text-white-50 mb-0" style="font-size: 1.02rem; line-height: 1.7;">
+            {% trans "Led by Dr. Subash Banjade and our senior consultant team, we discuss all available options, steps, and exact costs before starting any procedure." %}
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="{% url 'appointments:book' %}" class="btn btn-light btn-lg rounded-pill px-4 py-3 fw-bold text-dark shadow">
+            {% trans "Book Consultation" %}
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 4. FAQ SECTION -->
+{% include 'components/faq.html' with faq_type='services' %}
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Filter logic
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.service-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        items.forEach(item => {
+          if (filterValue === '*' || item.classList.contains(filterValue.substring(1))) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+</script>
+{% endblock %}

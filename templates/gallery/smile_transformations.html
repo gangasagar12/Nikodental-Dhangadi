@@ -1,0 +1,559 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}Smile Transformations — Carefirst Dental Clinic{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'main/css/gallery.css' %}">
+<meta name="description"
+  content="See real patient smile transformations at Carefirst Dental Clinic — before & after results for veneers, braces, whitening, implants, and full smile makeovers.">
+<style>
+  /* CareFirst Global Design System & Typography */
+  .gallery-hero {
+    position: relative !important;
+    min-height: 380px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, rgba(8, 28, 51, 0.60) 0%, rgba(11, 37, 69, 0.50) 60%, rgba(3, 105, 161, 0.40) 100%), url('{% static "images/fill_smile_result.jpg" %}') center/cover no-repeat !important;
+    overflow: hidden !important;
+    padding: 85px 0 65px !important;
+  }
+
+  .gallery-hero::before {
+    display: none !important;
+  }
+
+  .gallery-hero h1 {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif) !important;
+    font-size: clamp(2.2rem, 4vw, 3rem) !important;
+    font-weight: 800 !important;
+    color: #FFFFFF !important;
+    margin-bottom: 12px !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .gallery-hero .hero-sub {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    max-width: 580px !important;
+    margin: 0 auto !important;
+    line-height: 1.7 !important;
+  }
+
+  .nd-eyebrow,
+  .cf-eyebrow-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: rgba(2, 132, 199, 0.1) !important;
+    color: #0284C7 !important;
+    padding: 6px 16px !important;
+    border-radius: 50px !important;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 0.825rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    border: 1px solid rgba(2, 132, 199, 0.25) !important;
+    margin-bottom: 16px !important;
+  }
+
+  .nd-eyebrow::before {
+    display: none !important;
+  }
+
+  .section-heading,
+  .cf-section-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif) !important;
+    font-size: clamp(2rem, 3.2vw, 2.65rem) !important;
+    font-weight: 800 !important;
+    color: #0B2545 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .section-heading .accent,
+  .cf-gradient-title-accent {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    color: #0284C7 !important;
+    display: inline-block !important;
+  }
+
+  .cf-body-text {
+    font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 1.05rem !important;
+    font-weight: 500 !important;
+    color: #1E293B !important;
+    line-height: 1.8 !important;
+  }
+
+  /* Primary & Secondary Pill Buttons */
+  .cf-btn-primary {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    color: #FFFFFF !important;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    padding: 12px 28px !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.25s ease !important;
+  }
+  .cf-btn-primary:hover {
+    background: linear-gradient(135deg, #0369A1 0%, #075985 100%) !important;
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.5) !important;
+    transform: translateY(-2px) !important;
+    color: #FFFFFF !important;
+  }
+
+  .cf-btn-secondary {
+    background: #FFFFFF !important;
+    color: #0B2545 !important;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    padding: 12px 28px !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 4px 14px rgba(11, 37, 69, 0.08) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+    border: 1.5px solid #E2E8F0 !important;
+    transition: all 0.25s ease !important;
+  }
+  .cf-btn-secondary:hover {
+    border-color: #0284C7 !important;
+    color: #0284C7 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.18) !important;
+  }
+
+  /* Treatment Filter Tabs */
+  .tt-tab {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    border: 1.5px solid #E2E8F0 !important;
+    background: #FFFFFF !important;
+    border-radius: 50px !important;
+    padding: 10px 22px !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+  }
+  .tt-tab:hover,
+  .tt-tab.active {
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    border-color: #0284C7 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  /* Page-specific overrides for Before / After Cards */
+  .ba-card {
+    background: #FFFFFF !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 30px rgba(11, 37, 69, 0.08) !important;
+    border: 1.5px solid #E2E8F0 !important;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+  }
+
+  .ba-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 20px 45px -5px rgba(2, 132, 199, 0.28) !important;
+    border-color: #0284C7 !important;
+  }
+
+  .ba-images {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    position: relative !important;
+    height: 230px !important;
+    overflow: hidden !important;
+  }
+
+  .ba-images img {
+    width: 100% !important;
+    height: 230px !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.4s ease !important;
+  }
+
+  .ba-card:hover .ba-images img {
+    transform: scale(1.05) !important;
+  }
+
+  .ba-divider {
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 3px !important;
+    background: #FFFFFF !important;
+    z-index: 2 !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  .ba-divider-icon {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 36px !important;
+    height: 36px !important;
+    background: #FFFFFF !important;
+    border: 2px solid #0284C7 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.9rem !important;
+    color: #0284C7 !important;
+    box-shadow: 0 4px 14px rgba(11, 37, 69, 0.25) !important;
+    z-index: 3 !important;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease !important;
+  }
+
+  .ba-card:hover .ba-divider-icon {
+    transform: translate(-50%, -50%) scale(1.12) !important;
+    background: #0284C7 !important;
+    color: #FFFFFF !important;
+  }
+
+  .ba-label {
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+    padding: 4px 12px !important;
+    position: absolute !important;
+    bottom: 12px !important;
+    border-radius: 50px !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    z-index: 2 !important;
+  }
+
+  .ba-label.before {
+    left: 12px !important;
+    background: rgba(11, 37, 69, 0.88) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+
+  .ba-label.after {
+    right: 12px !important;
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  }
+
+  /* Distinct Description Section (Soft Luxury Azure Tint Background) */
+  .ba-body {
+    padding: 18px 18px 20px !important;
+    background: #F0F7FD !important;
+    background: linear-gradient(180deg, #F0F7FD 0%, #E8F3FC 100%) !important;
+    border-top: 2px solid rgba(2, 132, 199, 0.18) !important;
+    flex-grow: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .ba-body .ba-treatment {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    align-self: flex-start !important;
+    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.2px !important;
+    text-transform: uppercase !important;
+    color: #0284C7 !important;
+    background: #FFFFFF !important;
+    padding: 3px 10px !important;
+    border-radius: 50px !important;
+    border: 1px solid rgba(2, 132, 199, 0.25) !important;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08) !important;
+    margin-bottom: 8px !important;
+  }
+
+  .ba-body .ba-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif) !important;
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    color: #0B2545 !important;
+    line-height: 1.35 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .ba-body .ba-desc {
+    font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 0 !important;
+    margin-top: auto !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="gallery-hero text-center">
+  <div class="hero-inner container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'main:home' %}"
+            class="text-white text-decoration-none opacity-75">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'main:clinic_gallery' %}"
+            class="text-white text-decoration-none opacity-75">{% trans "Gallery" %}</a></li>
+        <li class="breadcrumb-item active text-info fw-bold">{% trans "Smile Transformations" %}</li>
+      </ol>
+    </nav>
+    <h1>{% trans "Smile Transformations" %}</h1>
+    <p class="hero-sub mx-auto">{% trans "Real patients. Real results. Discover what expert dentistry can do for your smile." %}</p>
+  </div>
+</section>
+
+
+
+<!-- INTRO -->
+<section class="section-py bg-white">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Text Left -->
+      <div class="col-lg-7">
+        <div class="nd-eyebrow mb-3">
+          
+          {% trans "BEFORE & AFTER GALLERY" %}
+        </div>
+        <h2 class="section-heading mb-4">
+          {% trans "Every Smile Has a Story Worth Telling" %}
+        </h2>
+        <p class="cf-body-text mb-3">
+          {% blocktrans %}Our gallery of smile transformations showcases the real results achieved for real patients. From subtle whitening to complete smile makeovers, each case reflects our commitment to precision, artistry, and personalized care.{% endblocktrans %}
+        </p>
+        <p class="cf-body-text mb-4">
+          {% blocktrans %}Browse by treatment category and see how our specialists have helped patients across Kathmandu rediscover their confidence, one smile at a time.{% endblocktrans %}
+        </p>
+        <div class="d-flex gap-3 flex-wrap pt-1">
+          <a href="{% url 'main:contact' %}#appointment" class="cf-btn-primary">
+             {% trans "Start Your Smile Journey" %}
+          </a>
+          <a href="{% url 'main:why_choose' %}" class="cf-btn-secondary">
+             {% blocktrans %}Why Choose CareFirst{% endblocktrans %}
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Comparison Slider Right (Reduced Width) -->
+      <div class="col-lg-5">
+        <div class="position-relative mx-auto" style="max-width: 440px;">
+          <!-- COMPARISON SLIDER -->
+          <div class="compare-slider-wrap" id="compareSlider">
+            <div class="compare-before">
+              <img loading="lazy" src="{% static 'images/after_smile.png' %}" alt="After smile">
+              <span class="compare-after-label">{% trans "After" %}</span>
+            </div>
+            <div class="compare-after" id="compareAfter">
+              <img loading="lazy" src="{% static 'images/before_smile.png' %}" alt="Before smile">
+              <span class="compare-before-label">{% trans "Before" %}</span>
+            </div>
+            <div class="compare-handle" id="compareHandle">
+              <div class="compare-handle-btn"><span class="fw-bold" style="font-size: 0.78rem; color: #0284C7; font-family: 'Outfit', sans-serif; letter-spacing: 0.5px;">VS</span></div>
+            </div>
+          </div>
+          <p class="text-center text-muted mt-3 fw-bold small"><i class="bi bi-cursor-fill me-1 text-primary"></i>{% trans "Drag the slider to compare" %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TREATMENT CATEGORY TABS + BEFORE/AFTER CARDS -->
+<section class="section-py" style="background:var(--cf-bg-light, #F8FAFC);">
+  <div class="container">
+        {% include 'gallery/components/smile_grid.html' %}
+  </div>
+</section>
+
+<!-- 2. HOW WE PLAN YOUR SMILE (3-Step Aesthetic Process) -->
+<section class="section-py bg-white" style="border-top: 1px solid #E2E8F0;">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+      <div class="cf-eyebrow-badge">
+       
+
+        {% trans "AESTHETIC WORKFLOW" %}
+      </div>
+      <h2 class="cf-section-title mb-3">{% trans "How We Plan Your Smile" %}</h2>
+      <p class="cf-body-text text-muted mb-0">
+        {% trans "From initial shade mapping to the final polish, our predictable 3-step workflow ensures your dream smile looks natural, balanced, and radiant." %}
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Step 1 -->
+      <div class="col-lg-4">
+        <div class="card border-0 h-100 p-4 rounded-4 shadow-sm position-relative overflow-hidden" style="background: linear-gradient(180deg, #F8FAFC 0%, #F0F9FF 100%); border: 1.5px solid #E2E8F0 !important;">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%); font-size: 1.25rem;">
+              01
+            </div>
+            <span class="badge bg-white text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill fw-bold text-uppercase shadow-sm" style="font-size: 0.72rem; letter-spacing: 1px;">{% trans "Evaluation" %}</span>
+          </div>
+          <h4 class="fw-bold mb-2 text-navy" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); color: #0B2545;">{% trans "Digital Consultation & Scan" %}</h4>
+          <p class="text-muted mb-0" style="font-size: 0.925rem; line-height: 1.7; font-weight: 500;">
+            {% trans "Comprehensive oral evaluation, digital high-definition intraoral photos, shade matching, and full smile symmetry analysis." %}
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="col-lg-4">
+        <div class="card border-0 h-100 p-4 rounded-4 shadow-sm position-relative overflow-hidden" style="background: linear-gradient(180deg, #F8FAFC 0%, #F0F9FF 100%); border: 1.5px solid #E2E8F0 !important;">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%); font-size: 1.25rem;">
+              02
+            </div>
+            <span class="badge bg-white text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill fw-bold text-uppercase shadow-sm" style="font-size: 0.72rem; letter-spacing: 1px;">{% trans "Smile Design" %}</span>
+          </div>
+          <h4 class="fw-bold mb-2 text-navy" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); color: #0B2545;">{% trans "3D Smile Preview & Plan" %}</h4>
+          <p class="text-muted mb-0" style="font-size: 0.925rem; line-height: 1.7; font-weight: 500;">
+            {% trans "Review your customized smile design preview with your dentist. We align tooth proportions, shade, and contours to your facial features before starting." %}
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="col-lg-4">
+        <div class="card border-0 h-100 p-4 rounded-4 shadow-sm position-relative overflow-hidden" style="background: linear-gradient(180deg, #F8FAFC 0%, #F0F9FF 100%); border: 1.5px solid #E2E8F0 !important;">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%); font-size: 1.25rem;">
+              03
+            </div>
+            <span class="badge bg-white text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill fw-bold text-uppercase shadow-sm" style="font-size: 0.72rem; letter-spacing: 1px;">{% trans "Transformation" %}</span>
+          </div>
+          <h4 class="fw-bold mb-2 text-navy" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); color: #0B2545;">{% trans "Gentle Treatment & Delivery" %}</h4>
+          <p class="text-muted mb-0" style="font-size: 0.925rem; line-height: 1.7; font-weight: 500;">
+            {% trans "Pain-free clinical execution with precision bonding, alignment, or veneer placement for durable, natural, and confidence-boosting results." %}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CLINICAL DIRECTOR CONSULTATION BOX -->
+<section class="py-5" style="background: #F8FAFC;">
+  <div class="container">
+    <div class="card border-0 rounded-4 overflow-hidden shadow-lg" style="background: linear-gradient(135deg, #081C33 0%, #0B2545 60%, #0369A1 100%); border: 1.5px solid rgba(255,255,255,0.15) !important;">
+      <div class="card-body p-4 p-md-5 text-white">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <div class="d-flex align-items-center gap-2 text-info fw-bold text-uppercase small mb-2">
+              {% trans "CLINICAL DIRECTOR & LEAD SURGEON" %}
+            </div>
+            <h3 class="fw-bold mb-3 text-white" style="font-family: var(--cf-font-head, 'Outfit', sans-serif);">Dr. Subash Banjade & Specialist Team</h3>
+            <blockquote class="fs-5 text-white-50 fst-italic mb-3" style="line-height: 1.7; border-left: 3px solid #0284C7; padding-left: 16px;">
+              “{% trans "Every smile is unique. We focus on ethical, minimally invasive cosmetic dentistry that preserves your natural tooth structure while achieving optimal aesthetic harmony." %}”
+            </blockquote>
+            <p class="text-white-50 small mb-0">
+           {% trans "Pragatinagar Road, Shankhamul-31, Kathmandu" %}
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="{% url 'main:contact' %}#appointment" class="btn btn-light btn-lg rounded-pill px-4 py-3 fw-bold text-dark shadow d-inline-flex align-items-center gap-2">
+              
+              <span>{% trans "Book Smile Consultation" %}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'components/testimonials.html' %}
+
+{% include 'components/faq.html' with faq_type='gallery' %}
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function () {
+    'use strict';
+
+    /* ── Treatment Filter ────────────────────────────────── */
+    const tabs = document.querySelectorAll('#treatmentTabs .tt-tab');
+    const cards = document.querySelectorAll('#baGrid [data-treatment]');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const treatment = tab.dataset.treatment;
+        cards.forEach(card => {
+          const show = treatment === 'all' || card.dataset.treatment === treatment;
+          card.style.display = show ? 'block' : 'none';
+        });
+      });
+    });
+
+    /* ── Comparison Slider ───────────────────────────────── */
+    const slider = document.getElementById('compareSlider');
+    const handle = document.getElementById('compareHandle');
+    const after = document.getElementById('compareAfter');
+
+    if (slider && handle && after) {
+      let dragging = false;
+
+      function setPosition(x) {
+        const rect = slider.getBoundingClientRect();
+        let pct = ((x - rect.left) / rect.width) * 100;
+        pct = Math.max(5, Math.min(95, pct));
+        after.style.width = pct + '%';
+        handle.style.left = pct + '%';
+      }
+
+      handle.addEventListener('mousedown', (e) => { dragging = true; e.preventDefault(); });
+      document.addEventListener('mouseup', () => { dragging = false; });
+      document.addEventListener('mousemove', (e) => { if (dragging) setPosition(e.clientX); });
+
+      handle.addEventListener('touchstart', (e) => { dragging = true; e.preventDefault(); }, { passive: false });
+      document.addEventListener('touchend', () => { dragging = false; });
+      document.addEventListener('touchmove', (e) => {
+        if (dragging) setPosition(e.touches[0].clientX);
+      }, { passive: true });
+    }
+  })();
+</script>
+{% endblock %}

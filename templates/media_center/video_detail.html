@@ -1,0 +1,313 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load static i18n %}
+
+{% block title %}{% if video.seo_title %}{{ video.seo_title }}{% else %}{{ video.title }} — Carefirst Dental Clinic{% endif %}{% endblock %}
+{% block meta_description %}{{ video.seo_description|default:video.short_description|striptags|truncatewords:25 }}{% endblock %}
+{% block og_title %}{% if video.seo_title %}{{ video.seo_title }}{% else %}{{ video.title }}{% endif %}{% endblock %}
+{% block og_desc %}{{ video.seo_description|default:video.short_description|striptags|truncatewords:25 }}{% endblock %}
+{% block twitter_title %}{% if video.seo_title %}{{ video.seo_title }}{% else %}{{ video.title }}{% endif %}{% endblock %}
+{% block twitter_desc %}{{ video.seo_description|default:video.short_description|striptags|truncatewords:25 }}{% endblock %}
+
+{% block extra_head %}
+<!-- SEO Schema -->
+<script type="application/ld+json">
+{{ video_schema|safe }}
+</script>
+<link rel="stylesheet" href="{% static 'main/css/services.css' %}?v=3.0">
+<style>
+  /* Mobile-first Responsive Video Container */
+  .cf-video-player-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #081C33;
+    box-shadow: 0 16px 40px rgba(8, 28, 51, 0.16);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+  }
+
+  .video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Vertical / Short formats (TikTok & Instagram Reels) */
+  .video-container.tiktok-container,
+  .video-container.instagram-container {
+    aspect-ratio: 9 / 16;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* Legacy fallback for browsers without aspect-ratio support */
+  @supports not (aspect-ratio: 16 / 9) {
+    .video-container {
+      height: 0;
+      padding-bottom: 56.25%;
+    }
+    .video-container.tiktok-container,
+    .video-container.instagram-container {
+      padding-bottom: 177.77%;
+    }
+  }
+
+  .video-container iframe,
+  .video-container object,
+  .video-container embed,
+  .video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+    display: block;
+  }
+
+  /* Mobile Quick Actions Bar */
+  .cf-video-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 18px;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cf-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+
+  .cf-action-btn-primary {
+    background: #0284C7;
+    color: #FFFFFF !important;
+  }
+  .cf-action-btn-primary:hover {
+    background: #0369A1;
+    transform: translateY(-1px);
+  }
+
+  .cf-action-btn-outline {
+    background: #FFFFFF;
+    color: #334155 !important;
+    border-color: #CBD5E1;
+  }
+  .cf-action-btn-outline:hover {
+    background: #F1F5F9;
+    color: #0284C7 !important;
+    border-color: #BAE6FD;
+  }
+
+  .sidebar-video-item {
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+    text-decoration: none !important;
+  }
+  .sidebar-video-item:hover,
+  .sidebar-video-item:active {
+    background-color: #FFFFFF !important;
+    border-color: #BAE6FD !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .cf-video-player-wrap {
+      border-radius: 14px;
+    }
+    .cf-video-action-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cf-action-btn {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="section-py bg-white">
+  <div class="container">
+    
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb mb-0 flex-nowrap overflow-auto py-1" style="-webkit-overflow-scrolling: touch;">
+        <li class="breadcrumb-item text-nowrap"><a href="{% url 'main:home' %}" class="text-muted text-decoration-none"><i class="bi bi-house-door-fill me-1"></i>Home</a></li>
+        <li class="breadcrumb-item text-nowrap"><a href="{% url 'media_center:video_list' %}" class="text-muted text-decoration-none">Video Library</a></li>
+        <li class="breadcrumb-item active text-primary fw-bold text-nowrap" aria-current="page">{{ video.title|truncatewords:4 }}</li>
+      </ol>
+    </nav>
+    
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <h1 class="h2 fw-bold mb-3" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); line-height: 1.3; color: #0E5A4F;">{{ video.title }}</h1>
+        <div class="d-flex align-items-center text-muted small mb-4 gap-2 flex-wrap">
+          <span><i class="bi bi-calendar-event me-1 text-primary"></i> {{ video.published_date|date:"F j, Y" }}</span>
+          {% if video.category %}
+            <span class="badge bg-light text-primary border"><i class="bi bi-tag me-1"></i> {{ video.category.name }}</span>
+          {% endif %}
+          <span class="badge text-capitalize text-white" style="background: #0284C7;"><i class="bi bi-play-btn me-1"></i>{{ video.platform }}</span>
+        </div>
+        
+        <!-- Video Player Wrapper -->
+        <div class="cf-video-player-wrap mb-4">
+          <div class="video-container {% if video.platform == 'tiktok' %}tiktok-container{% elif video.platform == 'instagram' %}instagram-container{% endif %}">
+            {% if video.embed_code %}
+              {{ video.embed_code|safe }}
+            {% elif video.get_embed_url %}
+              <iframe 
+                src="{{ video.get_embed_url }}" 
+                title="{{ video.title }}"
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" 
+                allowfullscreen
+                playsinline
+                webkit-playsinline
+                loading="eager"
+                referrerpolicy="strict-origin-when-cross-origin">
+              </iframe>
+            {% else %}
+              <a href="{{ video.video_url }}" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-center h-100 text-white text-decoration-none p-4">
+                <div class="text-center">
+                  <i class="bi bi-play-circle-fill fs-1 mb-2 d-block text-warning"></i>
+                  <span class="fw-bold fs-5">{% trans "Tap to Watch on" %} {{ video.platform|title }}</span>
+                </div>
+              </a>
+            {% endif %}
+          </div>
+
+          <!-- Video Mobile Action Bar -->
+          <div class="cf-video-action-bar">
+            <div class="d-flex gap-2 flex-wrap">
+              {% if video.video_url %}
+              <a href="{{ video.video_url }}" target="_blank" rel="noopener noreferrer" class="cf-action-btn cf-action-btn-outline">
+                {% if video.platform == 'youtube' %}
+                  <i class="bi bi-youtube text-danger"></i> {% trans "Open in YouTube" %}
+                {% elif video.platform == 'instagram' %}
+                  <i class="bi bi-instagram text-danger"></i> {% trans "Open in Instagram" %}
+                {% elif video.platform == 'tiktok' %}
+                  <i class="bi bi-tiktok text-dark"></i> {% trans "Open in TikTok" %}
+                {% elif video.platform == 'facebook' %}
+                  <i class="bi bi-facebook text-primary"></i> {% trans "Open in Facebook" %}
+                {% else %}
+                  <i class="bi bi-box-arrow-up-right"></i> {% trans "Open External Video" %}
+                {% endif %}
+              </a>
+              {% endif %}
+              <button type="button" class="cf-action-btn cf-action-btn-outline" id="cfShareVideoBtn" onclick="cfShareVideo()">
+                <i class="bi bi-share-fill text-primary"></i> {% trans "Share" %}
+              </button>
+            </div>
+            <div>
+              <a href="{% url 'main:contact' %}#appointment" class="cf-action-btn cf-action-btn-primary">
+                <i class="bi bi-calendar-check-fill"></i> {% trans "Book Consultation" %}
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="video-description p-4 rounded-4 bg-light border mb-4">
+          <h5 class="fw-bold mb-2" style="color: #081C33;"><i class="bi bi-info-circle text-primary me-2"></i>{% trans "About This Video" %}</h5>
+          <p class="mb-0 text-muted" style="line-height: 1.75; font-size: 1rem;">
+            {{ video.short_description|default:_("Comprehensive clinical explanation and patient guide from Carefirst Dental Clinic.") }}
+          </p>
+        </div>
+      </div>
+      
+      <div class="col-lg-4">
+        {% if related_videos %}
+        <div class="card border-0 bg-light p-4 rounded-4 mb-4 border">
+          <h4 class="h5 fw-bold mb-3" style="color: #081C33;">{% trans "Related Videos" %}</h4>
+          <div class="d-flex flex-column gap-3">
+            {% for r_video in related_videos %}
+            <a href="{% url 'media_center:video_detail' r_video.slug %}" class="text-decoration-none text-dark d-flex gap-3 align-items-center sidebar-video-item rounded-3 p-2">
+              <img loading="lazy" src="{{ r_video.get_thumbnail }}" alt="{{ r_video.title }}" class="rounded shadow-sm" width="110" height="62" style="object-fit: cover; aspect-ratio: 16/9; flex-shrink: 0;">
+              <span class="small fw-bold text-dark" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;">{{ r_video.title }}</span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        
+        {% if video.related_service %}
+        <div class="card border-0 p-4 rounded-4 shadow-sm" style="background: linear-gradient(135deg, #081C33 0%, #0B2545 100%); color: #fff;">
+          <h4 class="h5 fw-bold mb-2 text-white">
+            <i class="bi bi-stars text-warning me-2"></i>{% trans "Related Dental Service" %}
+          </h4>
+          <p class="small mb-4 text-white-50" style="line-height: 1.5;">{% trans "Interested in this treatment? Explore detailed pricing, procedure steps, and clinic cases." %}</p>
+          <a href="{% url 'main:service_detail' video.related_service.slug %}" class="cf-btn-primary w-100 text-center py-2 px-3 rounded-pill fw-bold text-white text-decoration-none shadow">
+            {{ video.related_service.title }} <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="nd-cta-strip" id="book">
+  <div class="cta-inner container">
+    <h2>{% trans "Ready for Your Smile Consultation?" %}</h2>
+    <p>{% trans "Experience pain-free dental care with digital diagnostics and custom treatment plans." %}</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="{% url 'main:contact' %}#appointment" class="btn btn-light btn-lg rounded-pill px-4 py-2 fw-bold text-dark shadow">
+        <i class="bi bi-calendar-check-fill me-2 text-primary"></i>{% trans "Book Consultation" %}
+      </a>
+      <a href="tel:+9779807464136" class="btn btn-outline-light btn-lg rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2">
+        <i class="bi bi-telephone-fill"></i>{% trans "Call Now" %}
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function cfShareVideo() {
+    const shareData = {
+      title: "{{ video.title|escapejs }}",
+      text: "{{ video.short_description|default:video.title|escapejs }}",
+      url: window.location.href
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function(err) {
+        console.log("Share dismissed", err);
+      });
+    } else {
+      navigator.clipboard.writeText(window.location.href).then(function() {
+        const btn = document.getElementById('cfShareVideoBtn');
+        if (btn) {
+          const originalHTML = btn.innerHTML;
+          btn.innerHTML = '<i class="bi bi-check2 text-success"></i> {% trans "Link Copied!" %}';
+          setTimeout(function() {
+            btn.innerHTML = originalHTML;
+          }, 2500);
+        }
+      });
+    }
+  }
+</script>
+{% endblock %}
+

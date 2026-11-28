@@ -1,0 +1,181 @@
+
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% load static %}
+
+{% block title %}Clinic Gallery — Carefirst Dental Clinic{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'main/css/gallery.css' %}?v=1.2">
+<meta name="description" content="Take a virtual tour of Carefirst Dental Clinic — our modern treatment rooms, advanced equipment, welcoming reception, and professional team.">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="gallery-hero text-center" style="background: linear-gradient(135deg, rgba(5, 18, 36, 0.88) 0%, rgba(11, 37, 69, 0.80) 60%, rgba(3, 85, 135, 0.72) 100%), url('{% static "carefirst-gallery/clinic-gallery4.jpeg" %}') center/cover no-repeat !important;">
+  <div class="hero-inner container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-white text-decoration-none opacity-75">Home</a></li>
+        <li class="breadcrumb-item active text-warning">{% trans "Clinic Gallery" %}</li>
+      </ol>
+    </nav>
+    <h1>{% trans "Clinic Gallery" %}</h1>
+    <p class="hero-sub mx-auto">{% trans "Step inside Carefirst Dental Clinic — a modern, calming, and world-class dental environment." %}</p>
+  </div>
+</section>
+
+
+
+
+<!-- FULL GALLERY WITH FILTERS -->
+<section class="section-py" style="background:var(--cf-bg-light);">
+  <div class="container">
+    {% include 'gallery/components/clinic_grid.html' %}
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="nd-lightbox" id="ndLightbox" role="dialog" aria-modal="true">
+  <button class="lb-close" id="lbClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+  <button class="lb-next" id="lbNext" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+  <img loading="lazy" id="lbImg" src="" alt="">
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- CLINIC & GALLERY FAQ SECTION -->
+{% include 'components/faq.html' with faq_type='gallery' %}
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+  'use strict';
+
+  /* ── Gallery Load More Expander ───────────────────────── */
+  window.toggleMoreHomeGallery = function() {
+    const extraItems = document.querySelectorAll('#clinicGallery .cf-extra-gallery-item');
+    const btn = document.getElementById('cfBtnLoadMoreGallery');
+    if (!extraItems.length || !btn) return;
+
+    const isHidden = extraItems[0].classList.contains('d-none');
+    extraItems.forEach(item => {
+      if (isHidden) {
+        item.classList.remove('d-none');
+        item.style.display = 'block';
+      } else {
+        item.classList.add('d-none');
+        item.style.display = 'none';
+      }
+    });
+
+    if (isHidden) {
+      btn.innerHTML = '<i class="bi bi-chevron-up me-2"></i> {% trans "Show Less Photos" %}';
+    } else {
+      btn.innerHTML = '<i class="bi bi-images me-2"></i> {% trans "View More Clinic Photos" %} (' + extraItems.length + ' {% trans "more" %})';
+    }
+  };
+
+  /* ── Gallery Filter ──────────────────────────────────── */
+  const filterBtns = document.querySelectorAll('.gf-btn');
+  const galleryItems = document.querySelectorAll('#clinicGallery .g-item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      const loadMoreWrap = document.getElementById('cfGalleryLoadMoreWrap');
+
+      if (filter === 'all') {
+        if (loadMoreWrap) loadMoreWrap.style.display = 'block';
+        galleryItems.forEach(item => {
+          if (item.classList.contains('cf-extra-gallery-item')) {
+            const btn = document.getElementById('cfBtnLoadMoreGallery');
+            const isExpanded = btn && btn.innerHTML.includes('Show Less');
+            item.style.display = isExpanded ? 'block' : 'none';
+          } else {
+            item.style.display = 'block';
+          }
+        });
+      } else {
+        if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+        galleryItems.forEach(item => {
+          const matches = item.dataset.filter === filter;
+          item.style.display = matches ? 'block' : 'none';
+        });
+      }
+    });
+  });
+
+  /* ── Lightbox ─────────────────────────────────────────── */
+  const lightbox  = document.getElementById('ndLightbox');
+  const lbImg     = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  const lbClose   = document.getElementById('lbClose');
+  const lbPrev    = document.getElementById('lbPrev');
+  const lbNext    = document.getElementById('lbNext');
+
+  let currentItems = [];
+  let currentIndex = 0;
+
+  function getVisible() {
+    return [...galleryItems].filter(el => el.style.display !== 'none');
+  }
+
+  function openLightbox(items, index) {
+    currentItems = items;
+    currentIndex = index;
+    showImage();
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function showImage() {
+    const item = currentItems[currentIndex];
+    lbImg.src = item.dataset.src;
+    lbCaption.textContent = item.dataset.caption || '';
+  }
+
+  galleryItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      const visible = getVisible();
+      openLightbox(visible, visible.indexOf(item));
+    });
+  });
+
+  lbClose.addEventListener('click', () => {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  lbPrev.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + currentItems.length) % currentItems.length;
+    showImage();
+  });
+
+  lbNext.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % currentItems.length;
+    showImage();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+    if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + currentItems.length) % currentItems.length; showImage(); }
+    if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % currentItems.length; showImage(); }
+  });
+})();
+</script>
+{% endblock %}
