@@ -1,4 +1,4 @@
-﻿{% extends 'base.html' %}
+{% extends 'base.html' %}
 {% load static i18n %}
 
 
@@ -152,7 +152,7 @@
 {% block content %}
 
 <!-- 1. HERO BANNER -->
-<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static "images/periodontal-hero.jpg" %}') center/cover no-repeat;">
+<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static "niko-gallery/gum-contouring-cosmetic-service-dhangadhi.webp" %}') center/cover no-repeat;">
   <div class="hero-inner container">
     <nav aria-label="breadcrumb" class="mb-3">
       <ol class="breadcrumb justify-content-center mb-0">
@@ -191,7 +191,7 @@
         </div>
       </div>
       <div class="col-lg-6">
-        <img loading="lazy" src="{% static 'images/periodontal.jpg' %}" alt="Healthy vs Unhealthy Gums" class="img-fluid rounded-4 shadow-lg">
+        <img loading="lazy" src="{% static 'niko-gallery/gum-contouring-cosmetic-service-dhangadhi.webp' %}" alt="Healthy vs Unhealthy Gums" class="img-fluid rounded-4 shadow-lg">
       </div>
     </div>
   </div>
@@ -432,24 +432,24 @@
     
     <div class="row g-4">
       <div class="col-md-4">
-        <div class="perio-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'images/perio_before.png' %}'">
-          <img loading="lazy" src="{% static 'images/perio_before.png' %}" alt="Inflamed Gums Before">
+        <div class="perio-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'smile-transformation/before-after-gum-contouring-dental-clinic-dhangadhi.webp' %}'">
+          <img loading="lazy" src="{% static 'smile-transformation/before-after-gum-contouring-dental-clinic-dhangadhi.webp' %}" alt="Laser Gum Contouring Before & After">
           <div class="perio-gallery-overlay"></div>
-          <div class="p-3 bg-white text-center small fw-bold text-dark border-top">{% trans "Before: Severe Inflammation" %}</div>
+          <div class="p-3 bg-white text-center small fw-bold text-dark border-top">{% trans "Gum Contouring (Before & After)" %}</div>
         </div>
       </div>
       <div class="col-md-4">
-        <div class="perio-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'images/perio_during.png' %}'">
-          <img loading="lazy" src="{% static 'images/perio_during.png' %}" alt="Deep Cleaning Treatment">
+        <div class="perio-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'niko-gallery/teeth-cleaning-scaling-service-dhangadhi.webp' %}'">
+          <img loading="lazy" src="{% static 'niko-gallery/teeth-cleaning-scaling-service-dhangadhi.webp' %}" alt="Deep Cleaning Treatment">
           <div class="perio-gallery-overlay"></div>
           <div class="p-3 bg-white text-center small fw-bold text-dark border-top">{% trans "During: Ultrasonic Deep Cleaning" %}</div>
         </div>
       </div>
       <div class="col-md-4">
-        <div class="perio-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'images/perio_after.png' %}'">
-          <img loading="lazy" src="{% static 'images/perio_after.png' %}" alt="Healthy Gums After">
+        <div class="perio-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'smile-transformation/before-after-full-mouth-rehabilitation-dhangadhi.webp' %}'">
+          <img loading="lazy" src="{% static 'smile-transformation/before-after-full-mouth-rehabilitation-dhangadhi.webp' %}" alt="Full Mouth Rehabilitation Before & After">
           <div class="perio-gallery-overlay"></div>
-          <div class="p-3 bg-white text-center small fw-bold text-dark border-top">{% trans "After: Healthy, Firm Gums restored" %}</div>
+          <div class="p-3 bg-white text-center small fw-bold text-dark border-top">{% trans "Rehabilitation (Before & After)" %}</div>
         </div>
       </div>
     </div>

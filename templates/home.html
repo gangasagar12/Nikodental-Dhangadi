@@ -923,39 +923,9 @@
         <h1 class="cf-hero-title">
           {% trans "Expert Dental Care, Beautiful & Confident Smiles." %}
         </h1>
-
         <p class="cf-hero-lead mb-3">
           {% trans "Experience world-class, pain-free dentistry at Campus Chowk, Campus Road, Dhangadhi. From dental implants to cosmetic smile makeovers, our certified specialists deliver gentle and precise treatments." %}
         </p>
-
-        <!-- Hero CTAs -->
-        <div class="d-flex flex-wrap gap-3 align-items-center mb-2">
-          <a href="{% url 'appointments:book' %}" class="cf-btn-primary">
-            {% trans "Book Consultation" %}
-          </a>
-          <a href="https://wa.me/9779812646607" target="_blank" rel="noopener" class="cf-btn-outline">
-             {% trans "WhatsApp: 981-2646607" %}
-          </a>
-        </div>
-
-        <!-- Compact 2-Line Google Review Trust Badge -->
-        <div class="cf-hero-google-trust d-inline-flex align-items-center gap-2 p-2 px-3 rounded-4 mt-3" style="background: rgba(8, 28, 51, 0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);">
-          <div class="d-flex align-items-center gap-1 text-warning" style="font-size: 0.95rem;">
-            <i class="bi bi-star-fill"></i>
-            <i class="bi bi-star-fill"></i>
-            <i class="bi bi-star-fill"></i>
-            <i class="bi bi-star-fill"></i>
-            <i class="bi bi-star-fill"></i>
-          </div>
-          <div class="cf-hero-trust-text text-start">
-            <div class="text-white fw-bold" style="font-size: 0.82rem;">
-              <span class="text-warning">5.0 Rating</span> · <a href="https://maps.google.com/?cid=8403623970546070943" target="_blank" rel="noopener" class="text-white text-decoration-underline fw-bold">{% if google_business %}{{ google_business.review_count|default:34 }}{% else %}34{% endif %} {% trans "Google Reviews" %}</a>
-            </div>
-            <div class="text-white-50" style="font-size: 0.75rem;">
-              {% trans "Verified patient feedback on Google Maps" %}
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- Quick Inquiry / Send a Message Column -->
@@ -1021,25 +991,7 @@
 </section>
 
 
-{% if active_offer %}
-<!-- SPECIAL OFFER BANNER -->
-<section class="py-4 bg-light border-bottom mt-4">
-  <div class="container">
-    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 rounded-4 shadow-sm" style="background: linear-gradient(135deg, #081C33 0%, #0B2545 100%); color: #fff; border-left: 6px solid #F59E0B;">
-      <div class="d-flex align-items-center mb-3 mb-md-0">
-        <i class="bi bi-tags-fill fs-1 me-3 text-warning"></i>
-        <div>
-          <h4 class="fw-bold mb-1 text-warning">{{ active_offer.title }}</h4>
-          <p class="mb-0 fs-6 text-white-50">{{ active_offer.description }}</p>
-        </div>
-      </div>
-      <div>
-        <a href="{{ active_offer.button_link }}" class="btn btn-warning fw-bold px-4 py-2 text-dark rounded-pill">{{ active_offer.button_text }}</a>
-      </div>
-    </div>
-  </div>
-</section>
-{% endif %}
+
 
 <!-- 3. REDESIGNED INTRODUCTION: ABOUT Niko Dental and Health Care -->
 <section class="section-py bg-white" id="about">
@@ -1049,16 +1001,8 @@
       <div class="col-lg-6 d-flex">
         <div class="cf-intro-img-stack pe-lg-2 flex-grow-1">
           <img src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="Niko Dental and Health Care Modern Operatory" class="cf-intro-main-img">
-          
-          <!-- Clinical Director Floating Badge -->
-          <div class="cf-intro-director-card">
-            <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental Specialist Team" class="cf-director-avatar" style="object-fit: cover;">
-            <div class="cf-director-info">
-              <h6>Niko Dental Specialist Team</h6>
-              <small>{% trans "BDS, Senior Dental Surgeon" %}</small>
-              <div class="text-muted" style="font-size: 0.72rem;">{% trans "NMC Reg. #32524 • Clinical Director" %}</div>
-            </div>
-          </div>
+    
+        
         </div>
       </div>
 
@@ -1157,10 +1101,32 @@
             {% trans "Consultation" %}
           </span>
           {% endif %}
-          {% if service.image %}
-          <img src="{{ service.image.url }}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy" onerror="this.onerror=null; this.src='{% static 'images/services1.avif' %}';">
+          {% if service.slug == 'root-canal-treatment' %}
+          <img src="{% static 'niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'dental-implants' %}
+          <img src="{% static 'niko-gallery/dental-implant-service-niko-dental-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'scaling-and-polishing' %}
+          <img src="{% static 'niko-gallery/teeth-cleaning-scaling-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'crowns-and-bridges' %}
+          <img src="{% static 'niko-gallery/zirconia-crown-dental-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'tooth-extraction' %}
+          <img src="{% static 'niko-gallery/tooth-extraction-service-niko-dental-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'general-dentistry' %}
+          <img src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'dental-filling' %}
+          <img src="{% static 'niko-gallery/dental-clinic-waiting-area-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'orthodontic-treatment-braces' %}
+          <img src="{% static 'niko-gallery/braces-orthodontic-treatment-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'digital-dental-x-ray' %}
+          <img src="{% static 'niko-gallery/dental-xray-equipment-niko-dental-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'dentures' %}
+          <img src="{% static 'niko-gallery/dentures-false-teeth-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'periodontal-treatment-gum' %}
+          <img src="{% static 'niko-gallery/gum-contouring-cosmetic-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.image %}
+          <img src="{{ service.image.url }}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy" onerror="this.onerror=null; this.src='{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}';">
           {% else %}
-          <img src="{% static 'images/services1.avif' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          <img src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
           {% endif %}
         </div>
 
@@ -1206,10 +1172,32 @@
             {% trans "Consultation" %}
           </span>
           {% endif %}
-          {% if service.image %}
-          <img src="{{ service.image.url }}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy" onerror="this.onerror=null; this.src='{% static 'images/services1.avif' %}';">
+          {% if service.slug == 'root-canal-treatment' %}
+          <img src="{% static 'niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'dental-implants' %}
+          <img src="{% static 'niko-gallery/dental-implant-service-niko-dental-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'scaling-and-polishing' %}
+          <img src="{% static 'niko-gallery/teeth-cleaning-scaling-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'crowns-and-bridges' %}
+          <img src="{% static 'niko-gallery/zirconia-crown-dental-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'tooth-extraction' %}
+          <img src="{% static 'niko-gallery/tooth-extraction-service-niko-dental-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'general-dentistry' %}
+          <img src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'dental-filling' %}
+          <img src="{% static 'niko-gallery/dental-clinic-waiting-area-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'orthodontic-treatment-braces' %}
+          <img src="{% static 'niko-gallery/braces-orthodontic-treatment-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'digital-dental-x-ray' %}
+          <img src="{% static 'niko-gallery/dental-xray-equipment-niko-dental-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'dentures' %}
+          <img src="{% static 'niko-gallery/dentures-false-teeth-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.slug == 'periodontal-treatment-gum' %}
+          <img src="{% static 'niko-gallery/gum-contouring-cosmetic-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          {% elif service.image %}
+          <img src="{{ service.image.url }}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy" onerror="this.onerror=null; this.src='{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}';">
           {% else %}
-          <img src="{% static 'images/services1.avif' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
+          <img src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
           {% endif %}
         </div>
 
@@ -1291,9 +1279,7 @@
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
           
-          <div class="cf-pillar-icon-box">
-            <span class="cf-std-num" style="font-size:1.1rem; font-weight:800; color:#0284C7;">01</span>
-          </div>
+         
           <h3 class="cf-pillar-title">{% trans "Senior Specialist Team" %}</h3>
           <p class="cf-pillar-text">{% trans "Treatments led by Niko Dental Specialist Team and NMC-certified specialists with extensive clinical experience in endodontics, prosthodontics, and implantology." %}</p>
         </div>
@@ -1301,9 +1287,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-          <div class="cf-pillar-icon-box">
-            <span class="cf-std-num" style="font-size:1.1rem; font-weight:800; color:#0284C7;">02</span>
-          </div>
+          
           <h3 class="cf-pillar-title">{% trans "Modern Digital Technology" %}</h3>
           <p class="cf-pillar-text">{% trans "Equipped with digital RVG sensors, ultrasonic scaling units, apex locators, and rotary endodontic systems for pinpoint treatment accuracy." %}</p>
         </div>
@@ -1311,9 +1295,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-          <div class="cf-pillar-icon-box">
-            <span class="cf-std-num" style="font-size:1.1rem; font-weight:800; color:#0284C7;">03</span>
-          </div>
+         
           <h3 class="cf-pillar-title">{% trans "Zero Dental Anxiety" %}</h3>
           <p class="cf-pillar-text">{% trans "We specialize in gentle, pain-free techniques and clear patient communication to make every visit calm and stress-free." %}</p>
         </div>
@@ -1321,9 +1303,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-          <div class="cf-pillar-icon-box">
-            <span class="cf-std-num" style="font-size:1.1rem; font-weight:800; color:#0284C7;">04</span>
-          </div>
+         
           <h3 class="cf-pillar-title">{% trans "Hospital-Grade Sterilization" %}</h3>
           <p class="cf-pillar-text">{% trans "Strict 6-step infection control using Class-B autoclaves, ultrasonic cleaning, and individual sterile packaging for every patient." %}</p>
         </div>
@@ -1331,9 +1311,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-          <div class="cf-pillar-icon-box">
-            <span class="cf-std-num" style="font-size:1.1rem; font-weight:800; color:#0284C7;">05</span>
-          </div>
+        
           <h3 class="cf-pillar-title">{% trans "100% Transparent Fees" %}</h3>
           <p class="cf-pillar-text">{% trans "No hidden costs. Comprehensive written treatment plans and clear cost estimates in NPR and USD before starting any procedure." %}</p>
         </div>
@@ -1341,9 +1319,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-          <div class="cf-pillar-icon-box">
-            <span class="cf-std-num" style="font-size:1.1rem; font-weight:800; color:#0284C7;">06</span>
-          </div>
+         
           <h3 class="cf-pillar-title">{% trans "Prime Dhangadhi Location" %}</h3>
           <p class="cf-pillar-text">{% trans "Conveniently located at Campus Chowk, Campus Road, Dhangadhi 10900, easily accessible with parking, open 7 days a week from 7:30 AM to 7:30 PM." %}</p>
         </div>
@@ -1572,7 +1548,7 @@
             {% if post.featured_image %}
             <img loading="lazy" src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="w-100" style="height: 220px; object-fit: cover;">
             {% else %}
-            <img loading="lazy" src="{% static 'images/appointment_hero_consultation.jpg' %}" alt="{{ post.title }}" class="w-100" style="height: 220px; object-fit: cover;">
+            <img loading="lazy" src="{% static 'niko-gallery/dental-clinic-waiting-area-dhangadhi.webp' %}" alt="{{ post.title }}" class="w-100" style="height: 220px; object-fit: cover;">
             {% endif %}
           </a>
           <div class="p-4 d-flex flex-column flex-grow-1" style="background: linear-gradient(180deg, #F0F7FF 0%, #EBF4FC 100%); border-top: 1px solid #E2E8F0;">
@@ -1602,28 +1578,6 @@
 <div id="appointment">
   {% include 'components/split_screen_appointment_funnel.html' %}
 
-  <div class="container pb-5">
-
-    <!-- Clinic Quick Info Bar Below Funnel -->
-    <div class="row justify-content-center">
-      <div class="col-lg-10 col-xl-9">
-        <div class="p-4 rounded-4 shadow-sm bg-white border d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
-          <div>
-            <h6 class="fw-bold mb-0 text-dark">{% trans "Niko Dental and Health Care — Dhangadhi" %}</h6>
-            <span class="small text-muted">{% trans "Campus Chowk, Campus Road, Dhangadhi 10900 • Open Daily 7:30 AM – 7:30 PM" %}</span>
-          </div>
-          <div class="d-flex gap-2">
-            <a href="tel:091591181" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-bold text-nowrap">
-               091-591181
-            </a>
-            <a href="https://wa.me/9779812646607" target="_blank" rel="noopener" class="btn btn-success rounded-pill px-3 py-2 fw-bold text-nowrap">
-               WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
 </div>
 

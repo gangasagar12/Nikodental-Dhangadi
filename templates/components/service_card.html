@@ -8,10 +8,32 @@
       <i class="bi bi-star-fill text-warning me-1"></i> {% trans "Most Popular" %}
     </div>
     {% endif %}
-    {% if service.image %}
-    <img loading="lazy" src="{{ service.image.url }}" class="sc-img" alt="{{ service.title }}" onerror="this.onerror=null; this.src='{% static 'images/services1.avif' %}';">
+    {% if service.slug == 'root-canal-treatment' %}
+    <img loading="lazy" src="{% static 'niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'dental-implants' %}
+    <img loading="lazy" src="{% static 'niko-gallery/dental-implant-service-niko-dental-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'scaling-and-polishing' %}
+    <img loading="lazy" src="{% static 'niko-gallery/teeth-cleaning-scaling-service-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'crowns-and-bridges' %}
+    <img loading="lazy" src="{% static 'niko-gallery/zirconia-crown-dental-service-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'tooth-extraction' %}
+    <img loading="lazy" src="{% static 'niko-gallery/tooth-extraction-service-niko-dental-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'general-dentistry' %}
+    <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'dental-filling' %}
+    <img loading="lazy" src="{% static 'niko-gallery/dental-clinic-waiting-area-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'orthodontic-treatment-braces' %}
+    <img loading="lazy" src="{% static 'niko-gallery/braces-orthodontic-treatment-service-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'digital-dental-x-ray' %}
+    <img loading="lazy" src="{% static 'niko-gallery/dental-xray-equipment-niko-dental-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'dentures' %}
+    <img loading="lazy" src="{% static 'niko-gallery/dentures-false-teeth-service-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.slug == 'periodontal-treatment-gum' %}
+    <img loading="lazy" src="{% static 'niko-gallery/gum-contouring-cosmetic-service-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
+    {% elif service.image %}
+    <img loading="lazy" src="{{ service.image.url }}" class="sc-img" alt="{{ service.title }}" onerror="this.onerror=null; this.src='{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}';">
     {% else %}
-    <img loading="lazy" src="{% static 'images/services1.avif' %}" class="sc-img" alt="{{ service.title }}">
+    <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" class="sc-img" alt="{{ service.title }}">
     {% endif %}
     <div class="sc-icon"><i class="bi {{ service.icon|default:'bi-patch-check-fill' }}"></i></div>
   </div>

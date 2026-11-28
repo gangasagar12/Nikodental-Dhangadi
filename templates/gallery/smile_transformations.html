@@ -15,7 +15,7 @@
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: linear-gradient(135deg, rgba(8, 28, 51, 0.60) 0%, rgba(11, 37, 69, 0.50) 60%, rgba(3, 105, 161, 0.40) 100%), url('{% static "images/fill_smile_result.jpg" %}') center/cover no-repeat !important;
+    background: linear-gradient(135deg, rgba(8, 28, 51, 0.60) 0%, rgba(11, 37, 69, 0.50) 60%, rgba(3, 105, 161, 0.40) 100%), url('{% static "niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp" %}') center/cover no-repeat !important;
     overflow: hidden !important;
     padding: 85px 0 65px !important;
   }
@@ -372,24 +372,17 @@
         </div>
       </div>
 
-      <!-- Hero Comparison Slider Right (Reduced Width) -->
+      <!-- Hero Featured Case Right -->
       <div class="col-lg-5">
         <div class="position-relative mx-auto" style="max-width: 440px;">
-          <!-- COMPARISON SLIDER -->
-          <div class="compare-slider-wrap" id="compareSlider">
-            <div class="compare-before">
-              <img loading="lazy" src="{% static 'images/after_smile.png' %}" alt="After smile">
-              <span class="compare-after-label">{% trans "After" %}</span>
-            </div>
-            <div class="compare-after" id="compareAfter">
-              <img loading="lazy" src="{% static 'images/before_smile.png' %}" alt="Before smile">
-              <span class="compare-before-label">{% trans "Before" %}</span>
-            </div>
-            <div class="compare-handle" id="compareHandle">
-              <div class="compare-handle-btn"><span class="fw-bold" style="font-size: 0.78rem; color: #0284C7; font-family: 'Outfit', sans-serif; letter-spacing: 0.5px;">VS</span></div>
+          <div class="card border-0 rounded-4 overflow-hidden shadow-lg" style="border: 2px solid rgba(2, 132, 199, 0.25) !important;">
+            <img loading="lazy" src="{% static 'smile-transformation/before-after-dental-implant-dhangadhi-nepal.webp' %}" alt="{% trans 'Real Patient Smile Transformation - Niko Dental' %}" class="img-fluid w-100" style="aspect-ratio: 1/1; object-fit: contain; background: #fff;">
+            <div class="p-3 text-center" style="background: linear-gradient(180deg, #F8FAFC 0%, #F0F9FF 100%); border-top: 1px solid rgba(2, 132, 199, 0.15);">
+              <span class="badge bg-primary rounded-pill px-3 py-1 mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">{% trans "Real Patient Result" %}</span>
+              <div class="fw-bold text-dark" style="font-size: 0.95rem;">{% trans "Dental Implant & Smile Restoration" %}</div>
+              <small class="text-muted">{% trans "Before & After Outcomes at Niko Dental Dhangadhi" %}</small>
             </div>
           </div>
-          <p class="text-center text-muted mt-3 fw-bold small"><i class="bi bi-cursor-fill me-1 text-primary"></i>{% trans "Drag the slider to compare" %}</p>
         </div>
       </div>
     </div>
@@ -511,49 +504,7 @@
 <script>
   (function () {
     'use strict';
-
-    /* ── Treatment Filter ────────────────────────────────── */
-    const tabs = document.querySelectorAll('#treatmentTabs .tt-tab');
-    const cards = document.querySelectorAll('#baGrid [data-treatment]');
-
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const treatment = tab.dataset.treatment;
-        cards.forEach(card => {
-          const show = treatment === 'all' || card.dataset.treatment === treatment;
-          card.style.display = show ? 'block' : 'none';
-        });
-      });
-    });
-
-    /* ── Comparison Slider ───────────────────────────────── */
-    const slider = document.getElementById('compareSlider');
-    const handle = document.getElementById('compareHandle');
-    const after = document.getElementById('compareAfter');
-
-    if (slider && handle && after) {
-      let dragging = false;
-
-      function setPosition(x) {
-        const rect = slider.getBoundingClientRect();
-        let pct = ((x - rect.left) / rect.width) * 100;
-        pct = Math.max(5, Math.min(95, pct));
-        after.style.width = pct + '%';
-        handle.style.left = pct + '%';
-      }
-
-      handle.addEventListener('mousedown', (e) => { dragging = true; e.preventDefault(); });
-      document.addEventListener('mouseup', () => { dragging = false; });
-      document.addEventListener('mousemove', (e) => { if (dragging) setPosition(e.clientX); });
-
-      handle.addEventListener('touchstart', (e) => { dragging = true; e.preventDefault(); }, { passive: false });
-      document.addEventListener('touchend', () => { dragging = false; });
-      document.addEventListener('touchmove', (e) => {
-        if (dragging) setPosition(e.touches[0].clientX);
-      }, { passive: true });
-    }
+    // Filter handled within smile_grid component
   })();
 </script>
 {% endblock %}

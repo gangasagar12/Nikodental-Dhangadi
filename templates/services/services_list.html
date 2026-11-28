@@ -412,17 +412,7 @@
 <!-- 2. SERVICES GRID SECTION -->
 <section class="py-5" style="background: #F8FAFC;">
   <div class="container-fluid px-4 px-lg-5">
-    
-    <!-- Filters -->
-    <div class="service-filters" id="serviceFilters">
-      <button class="filter-btn active" data-filter="*">{% trans "All Services" %}</button>
-      <button class="filter-btn" data-filter=".general">{% trans "General" %}</button>
-      <button class="filter-btn" data-filter=".preventive">{% trans "Preventive" %}</button>
-      <button class="filter-btn" data-filter=".restorative">{% trans "Restorative" %}</button>
-      <button class="filter-btn" data-filter=".cosmetic">{% trans "Cosmetic" %}</button>
-      <button class="filter-btn" data-filter=".orthodontics">{% trans "Orthodontics" %}</button>
-      <button class="filter-btn" data-filter=".implants">{% trans "Implants" %}</button>
-    </div>
+
 
     <!-- Grid -->
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 g-3" id="servicesGrid">
@@ -453,9 +443,7 @@
       <!-- Pathway 1 -->
       <div class="col-lg-4 col-md-6">
         <div class="recommend-card">
-          <div class="recommend-icon-box">
-            <i class="bi bi-shield-check"></i>
-          </div>
+          
           <h3 class="recommend-title">{% trans "Routine & Preventive" %}</h3>
           <p class="recommend-desc">
             {% trans "Best for regular checkups, bad breath, mild sensitivity, or plaque buildup before complications develop." %}
@@ -474,9 +462,7 @@
       <!-- Pathway 2 -->
       <div class="col-lg-4 col-md-6">
         <div class="recommend-card">
-          <div class="recommend-icon-box">
-            <i class="bi bi-bandaid-fill"></i>
-          </div>
+         
           <h3 class="recommend-title">{% trans "Pain Relief & Restorative" %}</h3>
           <p class="recommend-desc">
             {% trans "Best for severe toothache, broken/cracked teeth, missing molars, or deep decay requiring immediate relief." %}
@@ -495,9 +481,7 @@
       <!-- Pathway 3 -->
       <div class="col-lg-4 col-md-6">
         <div class="recommend-card">
-          <div class="recommend-icon-box">
-            <i class="bi bi-stars"></i>
-          </div>
+          
           <h3 class="recommend-title">{% trans "Cosmetic & Alignment" %}</h3>
           <p class="recommend-desc">
             {% trans "Best for crooked teeth, yellow or stained enamel, gaps, or complete smile aesthetic transformations." %}
@@ -514,24 +498,7 @@
       </div>
     </div>
 
-    <!-- Doctor Consultation Banner -->
-    <div class="doctor-consult-banner">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-8">
-          <div class="d-flex align-items-center gap-2 text-info fw-bold text-uppercase small mb-2">
-            {% trans "EXPERT CLINICAL ASSESSMENT" %}
-          </div>
-          <h3 class="fw-bold mb-2 text-white">{% trans "Get a Personalized Treatment Plan" %}</h3>
-          <p class="text-white-50 mb-0" style="font-size: 1.02rem; line-height: 1.7;">
-            {% trans "Led by Niko Dental Specialist Team and our senior consultant team, we discuss all available options, steps, and exact costs before starting any procedure." %}
-          </p>
-        </div>
-        <div class="col-lg-4 text-lg-end">
-          <a href="{% url 'appointments:book' %}" class="btn btn-light btn-lg rounded-pill px-4 py-3 fw-bold text-dark shadow">
-            {% trans "Book Consultation" %}
-          </a>
-        </div>
-      </div>
+    
     </div>
 
   </div>

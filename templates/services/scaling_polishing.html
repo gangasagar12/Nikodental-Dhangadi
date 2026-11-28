@@ -1,4 +1,4 @@
-﻿{% extends 'base.html' %}
+{% extends 'base.html' %}
 {% load static i18n %}
 
 
@@ -112,7 +112,7 @@
 {% block content %}
 
 <!-- 1. HERO BANNER -->
-<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static 'images/scalling_hero.jpg' %}') center/cover no-repeat;">
+<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static "niko-gallery/teeth-cleaning-scaling-service-dhangadhi.webp" %}') center/cover no-repeat;">
   <div class="hero-inner container position-relative z-2">
     <nav aria-label="breadcrumb" class="mb-3">
       <ol class="breadcrumb justify-content-center mb-0">
@@ -152,7 +152,7 @@
         </div>
       </div>
       <div class="col-lg-6">
-        <img loading="lazy" src="{% static 'images/scalling_intro.jpg' %}" alt="Professional Teeth Cleaning" class="img-fluid rounded-4 shadow-lg">
+        <img loading="lazy" src="{% static 'niko-gallery/teeth-cleaning-scaling-service-dhangadhi.webp' %}" alt="Professional Teeth Cleaning Dhangadhi" class="img-fluid rounded-4 shadow-lg">
       </div>
     </div>
   </div>
@@ -324,13 +324,9 @@
           <div class="cf-eyebrow-badge">{% trans "Results" %}</div>
           <h3 class="cf-section-title mb-4">{% trans "Before & After Treatment" %}</h3>
           <div class="d-flex flex-column gap-3">
-            <div class="sp-gallery-img">
-              <img loading="lazy" src="{% static 'images/scaling_before.png' %}" alt="Teeth Before Scaling">
-              <div class="position-absolute bottom-0 start-0 w-100 p-2 bg-dark bg-opacity-75 text-white text-center small fw-bold">{% trans "Before: Tartar & Stains" %}</div>
-            </div>
-            <div class="sp-gallery-img">
-              <img loading="lazy" src="{% static 'images/scaling_after.png' %}" alt="Teeth After Polishing">
-              <div class="position-absolute bottom-0 start-0 w-100 p-2 bg-success bg-opacity-75 text-white text-center small fw-bold">{% trans "After: Clean & Polished" %}</div>
+            <div class="sp-gallery-img position-relative overflow-hidden rounded-4 shadow-sm" style="background:#fff;">
+              <img loading="lazy" src="{% static 'smile-transformation/before-after-tooth-whitening-dhangadhi-nepal.webp' %}" alt="Teeth Whitening and Polishing Before & After" class="img-fluid w-100" style="object-fit: contain;">
+              <div class="position-absolute bottom-0 start-0 w-100 p-2 bg-dark bg-opacity-75 text-white text-center small fw-bold">{% trans "Before & After Results" %}</div>
             </div>
           </div>
         </div>

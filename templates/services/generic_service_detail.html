@@ -1,4 +1,4 @@
-﻿{% extends 'base.html' %}
+{% extends 'base.html' %}
 {% load i18n %}
 {% load static i18n %}
 
@@ -31,7 +31,7 @@
     {% elif service.image %}
     background: linear-gradient(135deg, rgba(8,28,51,0.60) 0%, rgba(11,37,69,0.50) 60%, rgba(3,105,161,0.40) 100%), url('{{ service.image.url }}');
     {% else %}
-    background: linear-gradient(135deg, rgba(8,28,51,0.60) 0%, rgba(11,37,69,0.50) 60%, rgba(3,105,161,0.40) 100%), url('{% static "images/services1.avif" %}');
+    background: linear-gradient(135deg, rgba(8,28,51,0.60) 0%, rgba(11,37,69,0.50) 60%, rgba(3,105,161,0.40) 100%), url('{% static "niko-gallery/dental-clinic-waiting-area-dhangadhi.webp" %}');
     {% endif %}
     background-size: cover;
     background-position: center;

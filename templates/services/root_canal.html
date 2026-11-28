@@ -1,4 +1,4 @@
-﻿{% extends 'base.html' %}
+{% extends 'base.html' %}
 {% load static i18n seo_tags %}
 
 
@@ -212,7 +212,7 @@
 {% block content %}
 
 <!-- 1. HERO BANNER -->
-<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static "images/rct_hero.avif" %}') center/cover no-repeat;">
+<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static "niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp" %}') center/cover no-repeat;">
   <div class="hero-inner container position-relative z-2">
     <nav aria-label="breadcrumb" class="mb-3">
       <ol class="breadcrumb justify-content-center mb-0">
@@ -248,7 +248,7 @@
         </div>
       </div>
       <div class="col-lg-6">
-        <img loading="lazy" src="{% static 'images/rct_gallery_microscope.jpg' %}" alt="Root Canal Procedure Microscope" class="img-fluid rounded-4 shadow-lg">
+        <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="Root Canal Procedure Operatory Suite" class="img-fluid rounded-4 shadow-lg">
       </div>
     </div>
   </div>
@@ -571,24 +571,24 @@
     <div class="row g-4">
       <!-- 1. Digital X-Ray Mapping -->
       <div class="col-md-4">
-        <div class="rct-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static "images/rct_gallery_xray.jpg" %}'">
-          <img loading="lazy" src="{% static "images/rct_gallery_xray.jpg" %}" alt="Digital X-Ray Diagnosis">
+        <div class="rct-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static "niko-gallery/dental-xray-equipment-niko-dental-dhangadhi.webp" %}'">
+          <img loading="lazy" src="{% static "niko-gallery/dental-xray-equipment-niko-dental-dhangadhi.webp" %}" alt="Digital X-Ray Diagnosis Dhangadhi">
           <div class="rct-gallery-overlay"></div>
           <div class="p-3 bg-white text-center small fw-bold text-dark border-top">{% trans "3D Root Mapping" %}</div>
         </div>
       </div>
       <!-- 2. Microscope -->
       <div class="col-md-4">
-        <div class="rct-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static "images/rct_gallery_microscope.jpg" %}'">
-          <img loading="lazy" src="{% static "images/rct_gallery_microscope.jpg" %}" alt="Dental Microscope">
+        <div class="rct-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static "niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp" %}'">
+          <img loading="lazy" src="{% static "niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp" %}" alt="Root Canal Treatment Service Dhangadhi">
           <div class="rct-gallery-overlay"></div>
           <div class="p-3 bg-white text-center small fw-bold text-dark border-top">{% trans "Microscopic Precision" %}</div>
         </div>
       </div>
       <!-- 3. Dental Isolation -->
       <div class="col-md-4">
-        <div class="rct-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static "images/rct_gallery_isolation.jpg" %}'">
-          <img loading="lazy" src="{% static "images/rct_gallery_isolation.jpg" %}" alt="Rubber Dam Isolation">
+        <div class="rct-gallery-item shadow-sm" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static "niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp" %}'">
+          <img loading="lazy" src="{% static "niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp" %}" alt="Sterile Clinical Treatment Room">
           <div class="rct-gallery-overlay"></div>
           <div class="p-3 bg-white text-center small fw-bold text-dark border-top">{% trans "Sterile Isolation" %}</div>
         </div>

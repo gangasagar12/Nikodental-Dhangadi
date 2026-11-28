@@ -1,4 +1,4 @@
-﻿{% extends 'base.html' %}
+{% extends 'base.html' %}
 {% load static %}
 
 {% block title %}Dentures — Niko Dental and Health Care{% endblock %}
@@ -156,7 +156,7 @@
 
 {% load i18n %}
 <!-- 1. HERO BANNER -->
-<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static "images/dentures-hero.jpeg" %}') center/cover no-repeat;">
+<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(8,28,51,0.50) 0%, rgba(11,37,69,0.40) 60%, rgba(3,105,161,0.35) 100%), url('{% static "niko-gallery/dentures-false-teeth-service-dhangadhi.webp" %}') center/cover no-repeat;">
   <div class="hero-inner container">
     <nav aria-label="breadcrumb" class="mb-4">
       <ol class="breadcrumb justify-content-center mb-0">
@@ -195,7 +195,7 @@
         </ul>
       </div>
       <div class="col-lg-6">
-        <img loading="lazy" src="{% static 'images/dentures-hero.jpeg' %}" alt="Denture Prosthetics" class="img-fluid rounded-4 shadow-lg">
+        <img loading="lazy" src="{% static 'niko-gallery/dentures-false-teeth-service-dhangadhi.webp' %}" alt="Denture Prosthetics Dhangadhi" class="img-fluid rounded-4 shadow-lg">
       </div>
     </div>
   </div>
@@ -421,25 +421,11 @@
     </div>
     
     <div class="row g-4">
-      <div class="col-md-4">
-        <div class="den-gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'images/denture_before.png' %}'">
-          <img loading="lazy" src="{% static 'images/denture_before.png' %}" alt="Missing Teeth Before">
+      <div class="col-md-6 col-lg-4 mx-auto">
+        <div class="den-gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'smile-transformation/before-after-dentures-treatment-niko-dental-dhangadhi.webp' %}'">
+          <img loading="lazy" src="{% static 'smile-transformation/before-after-dentures-treatment-niko-dental-dhangadhi.webp' %}" alt="Dentures Before and After Dhangadhi">
           <div class="den-gallery-overlay"></div>
-          <div class="p-3 bg-light text-center small fw-bold text-dark border-top">{% trans "Before: Missing Teeth" %}</div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="den-gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'images/denture_during.png' %}'">
-          <img loading="lazy" src="{% static 'images/denture_during.png' %}" alt="Denture Wax Try In">
-          <div class="den-gallery-overlay"></div>
-          <div class="p-3 bg-light text-center small fw-bold text-dark border-top">{% trans "During: Denture Wax Try-in" %}</div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="den-gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" onclick="document.getElementById('modalImg').src='{% static 'images/denture_after.png' %}'">
-          <img loading="lazy" src="{% static 'images/denture_after.png' %}" alt="Smile After Dentures">
-          <div class="den-gallery-overlay"></div>
-          <div class="p-3 bg-light text-center small fw-bold text-dark border-top">{% trans "After: Complete Smile Restoration" %}</div>
+          <div class="p-3 bg-light text-center small fw-bold text-dark border-top">{% trans "Before & After: Dentures Transformation" %}</div>
         </div>
       </div>
     </div>
