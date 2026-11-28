@@ -1,7 +1,7 @@
 {% load static i18n seo_tags %}
 
 <!-- =========================================================================
-     ROW 1: Top Utility Bar (Clean Deep Navy, No Icons)
+     ROW 1: Top Utility Bar (Black / Deep Navy Part)
      ========================================================================= -->
 <div class="nd-topbar">
   <div class="container-fluid px-3 px-lg-5">
@@ -30,19 +30,10 @@
         </a>
       </div>
 
-      <!-- Right: Social Links, Staff Portal & Language -->
+      <!-- Right: Book Appointment Button & Language Selector (In Black Part) -->
       <div class="nd-topbar-right d-flex align-items-center gap-2 gap-md-3">
-        <!-- Quick Social Text Links (Desktop) -->
-        <div class="nd-topbar-socials d-none d-xl-flex align-items-center gap-2">
-          <a href="https://wa.me/9779812646607" target="_blank" rel="noopener noreferrer" class="nd-topbar-soc-link">WhatsApp</a>
-          <span class="nd-topbar-sep">•</span>
-          <a href="{{ site_settings.facebook_url|default:'https://www.facebook.com' }}" target="_blank" rel="noopener noreferrer" class="nd-topbar-soc-link">Facebook</a>
-          <span class="nd-topbar-sep">•</span>
-          <a href="{{ site_settings.instagram_url|default:'https://instagram.com' }}" target="_blank" rel="noopener noreferrer" class="nd-topbar-soc-link">Instagram</a>
-        </div>
-
-        <a href="{% url 'dashboard:home' %}" class="nd-topbar-portal d-none d-sm-inline-flex" target="_blank" rel="noopener noreferrer">
-          {% trans "Staff Portal" %}
+        <a href="{% url 'appointments:book' %}" class="nd-topbar-btn-book">
+          {% trans "Book Appointment" %}
         </a>
 
         <!-- Language Selector -->
@@ -60,7 +51,7 @@
 </div>
 
 <!-- =========================================================================
-     ROW 2: Main Navigation Bar (Clean White, No Icons)
+     ROW 2: Main Navigation Bar (White Part - Navbar Only)
      ========================================================================= -->
 <header class="nd-navbar-header" id="cfHeaderNav">
   <div class="container-fluid px-3 px-lg-5">
@@ -77,7 +68,7 @@
         </div>
       </a>
 
-      <!-- Desktop Navigation Menu (No Icons) -->
+      <!-- Desktop Navigation Menu (White Part - Navbar Only) -->
       <ul class="nd-nav-list d-none d-lg-flex align-items-center list-unstyled mb-0">
         <li>
           <a href="{% url 'main:home' %}" class="nd-nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
@@ -175,19 +166,12 @@
         </li>
       </ul>
 
-      <!-- Right Action CTA (Book Appointment Pill, No Icons) -->
-      <div class="d-flex align-items-center gap-3">
-        <a href="{% url 'appointments:book' %}" class="nd-btn-book d-none d-sm-inline-flex">
-          {% trans "Book Appointment" %}
-        </a>
-
-        <!-- Mobile Hamburger Button (CSS 3-bars, No Icon) -->
-        <button class="nd-mobile-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#cfMobileMenu" aria-controls="cfMobileMenu" aria-label="Toggle navigation">
-          <span class="nd-hamburger-bar"></span>
-          <span class="nd-hamburger-bar"></span>
-          <span class="nd-hamburger-bar"></span>
-        </button>
-      </div>
+      <!-- Mobile Hamburger Button (CSS 3-bars, No Icon) -->
+      <button class="nd-mobile-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#cfMobileMenu" aria-controls="cfMobileMenu" aria-label="Toggle navigation">
+        <span class="nd-hamburger-bar"></span>
+        <span class="nd-hamburger-bar"></span>
+        <span class="nd-hamburger-bar"></span>
+      </button>
 
     </nav>
   </div>
@@ -311,7 +295,7 @@
     
     <!-- Mobile Bottom CTA -->
     <div class="nd-mobile-footer mt-auto p-3">
-      <a href="{% url 'appointments:book' %}" class="nd-btn-book w-100 text-center mb-2 d-block py-2">
+      <a href="{% url 'appointments:book' %}" class="nd-topbar-btn-book w-100 text-center mb-2 d-block py-2">
         {% trans "Book Appointment" %}
       </a>
       <div class="d-flex gap-2">
