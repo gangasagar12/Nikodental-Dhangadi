@@ -24,16 +24,16 @@ class IntentService:
             r'(कहिले खुल्छ|समय|खुल्ने समय|खुला|बन्द|शनिबार|आइतबार)'
         ],
         'LOCATION': [
-            r'\b(location|address|where are you|where clinic|directions|map|shankhamul|baneshwor|how to reach|where is carefirst|place)\b',
-            r'(ठेगाना|कहाँ छ|स्थान|शंखमूल|बानेश्वर|पुग्ने बाटो|लोकेसन)'
+            r'\b(location|address|where are you|where clinic|directions|map|dhangadhi|campus road|campus chowk|kailali|how to reach|where is niko|place)\b',
+            r'(ठेगाना|कहाँ छ|स्थान|धनगढी|क्याम्पस चोक|क्याम्पस रोड|कैलाली|पुग्ने बाटो|लोकेसन)'
         ],
         'CONTACT': [
             r'\b(phone|call|mobile|telephone|contact number|email|whatsapp|how to contact|get in touch|viber)\b',
             r'(फोन|सम्पर्क|मोबाइल|इमेल|ह्वाट्सएप|नम्बर)'
         ],
         'DOCTOR_INFORMATION': [
-            r'\b(doctor|dentist|surgeon|dr|subash|banjade|qualification|experience|specialist|who operates|team|doctors)\b',
-            r'(डाक्टर|चिकित्सक|सुवास|बन्जाडे|योग्यता|अनुभव|विशेषज्ञ)'
+            r'\b(doctor|dentist|surgeon|dr|qualification|experience|specialist|who operates|team|doctors|specialists)\b',
+            r'(डाक्टर|चिकित्सक|योग्यता|अनुभव|विशेषज्ञ|टोली)'
         ],
         'SERVICES_LIST': [
             r'\b(what services|treatments available|all services|what do you do|service list|treatments list|all treatments)\b',

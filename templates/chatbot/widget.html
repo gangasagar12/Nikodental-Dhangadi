@@ -5,7 +5,7 @@
   
   <!-- Proactive Context Speech Bubble (Optional) -->
   <div class="cf-chat-callout" id="cfChatCallout" style="display: none;">
-    <div class="cf-chat-callout-content" onclick="window.careFirstChat && window.careFirstChat.open ? window.careFirstChat.open() : document.getElementById('cfChatPanel').classList.add('active')">
+    <div class="cf-chat-callout-content" onclick="window.Niko DentalChat && window.Niko DentalChat.open ? window.Niko DentalChat.open() : document.getElementById('cfChatPanel').classList.add('active')">
       <span class="cf-callout-wave" id="cfCalloutIcon">👋</span>
       <span id="cfCalloutMsg">{% trans "Have questions about dental care or pricing?" %} <strong>{% trans "Ask here!" %}</strong></span>
     </div>
@@ -101,8 +101,8 @@
           if (willOpen) {
             panel.classList.add('active');
             launcher.classList.add('is-open');
-            if (window.careFirstChat && typeof window.careFirstChat.open === 'function') {
-              window.careFirstChat.open();
+            if (window.Niko DentalChat && typeof window.Niko DentalChat.open === 'function') {
+              window.Niko DentalChat.open();
             }
           } else {
             panel.classList.remove('active');

@@ -22,7 +22,7 @@ class AppointmentConfirmationAndManagementTestCase(TestCase):
             is_active=True
         )
         self.doctor = Doctor.objects.create(
-            name="Subash Banjade",
+            name="Niko Dental Specialist Team",
             specialty="Dental Surgeon",
             is_active=True
         )
@@ -200,7 +200,7 @@ class WhatsAppAndAutomatedReminderTestCase(TestCase):
             is_active=True
         )
         self.doctor = Doctor.objects.create(
-            name="Dr. Subash Banjade",
+            name="Niko Dental Specialist Team",
             specialty="Dental Surgeon",
             is_active=True
         )

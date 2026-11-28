@@ -25,7 +25,7 @@ def get_treatment(treatment_identifier: str) -> Optional[Dict[str, Any]]:
         'category': service.get_category_display(),
         'starting_price': f"NPR {service.get_dynamic_price()}",
         'features': service.get_features_list(),
-        'detail_content': service.detail_content or f"{service.title} at CareFirst Dental Clinic Kathmandu.",
+        'detail_content': service.detail_content or f"{service.title} at Niko Dental and Health Care Dhangadhi.",
         'url': detail_url,
         'is_popular': service.is_popular,
     }

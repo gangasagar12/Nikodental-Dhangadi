@@ -13,7 +13,7 @@ testimonials = [
     {
         "patient_name": "Sunita Karki",
         "treatment": "Clear Aligners",
-        "review": "I had severe crowding for years and always hid my smile. After clear aligners at Carefirst Dental Clinic, I smile in every photo now. The team was so supportive.",
+        "review": "I had severe crowding for years and always hid my smile. After clear aligners at Niko Dental and Health Care, I smile in every photo now. The team was so supportive.",
         "rating": 5,
         "is_active": True
     },

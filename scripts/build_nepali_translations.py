@@ -10,18 +10,18 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 CURATED_NEPALI_DICTIONARY = {
     # Core Clinic Info & Navigation
-    "CareFirst Dental Clinic": "केयरफर्स्ट डेन्टल क्लिनिक",
-    "Carefirst Dental Clinic": "केयरफर्स्ट डेन्टल क्लिनिक",
-    "CareFirst Dental": "केयरफर्स्ट डेन्टल",
-    "Carefirst Dental": "केयरफर्स्ट डेन्टल",
-    "CareFirst": "केयरफर्स्ट",
-    "Carefirst": "केयरफर्स्ट",
+    "Niko Dental and Health Care": "निको डेन्टल एण्ड हेल्थ केयर",
+    "Niko Dental and Health Care": "निको डेन्टल एण्ड हेल्थ केयर",
+    "Niko Dental and Health Care": "निको डेन्टल एण्ड हेल्थ केयर",
+    "Niko Dental and Health Care": "निको डेन्टल एण्ड हेल्थ केयर",
+    "Niko Dental": "निको डेन्टल",
+    "Niko Dental": "निको डेन्टल",
     "Home": "गृहपृष्ठ",
     "About": "हाम्रो बारेमा",
     "About Us": "हाम्रो बारेमा",
     "Our Clinic": "हाम्रो क्लिनिक",
     "Why Choose Us": "हामीलाई किन रोज्ने?",
-    "Why Choose CareFirst": "केयरफर्स्ट किन रोज्ने?",
+    "Why Choose Niko Dental": "निको डेन्टल किन रोज्ने?",
     "Services": "दन्त सेवाहरू",
     "Treatments": "उपचारहरू",
     "Our Doctors": "हाम्रा चिकित्सकहरू",
@@ -42,9 +42,9 @@ CURATED_NEPALI_DICTIONARY = {
     "Schedule Your Smile Visit": "तपाईंको दाँत परीक्षणको लागि समय तय गर्नुहोस्",
     "APPOINTMENT DESK": "अपोइन्टमेन्ट डेस्क",
     "Appointment Desk": "अपोइन्टमेन्ट डेस्क",
-    "CAREFIRST CONTACT DESK": "केयरफर्स्ट सम्पर्क डेस्क",
-    "CONTACT CAREFIRST": "सम्पर्क केयरफर्स्ट",
-    "Contact CareFirst": "सम्पर्क केयरफर्स्ट",
+    "Niko Dental CONTACT DESK": "निको डेन्टल सम्पर्क डेस्क",
+    "CONTACT Niko Dental": "सम्पर्क निको डेन्टल",
+    "Contact Niko Dental": "सम्पर्क निको डेन्टल",
     "ALL 11 SPECIALIZED PROCEDURES": "सबै ११ विशेष दन्त उपचारहरू",
     "Explore All Clinical Treatments": "सबै क्लिनिकल उपचार सेवाहरू हेर्नुहोस्",
     "Click any treatment to review detailed procedure steps, transparent pricing, recovery timelines, and specialist doctors.": "विस्तृत उपचार विधि, पारदर्शी शुल्क र विशेषज्ञ डाक्टरहरूको जानकारीका लागि उपचारमा क्लिक गर्नुहोस्।",
@@ -78,7 +78,7 @@ CURATED_NEPALI_DICTIONARY = {
     "Need an appointment? Open Booking Desk →": "अपोइन्टमेन्ट चाहिन्छ? बुकिङ डेस्क खोल्नुहोस् →",
 
     # Key Headings
-    "Why Patients Trust CareFirst Dental": "बिरामीहरूले CareFirst Dental लाई किन विश्वास गर्छन्?",
+    "Why Patients Trust Niko Dental and Health Care": "बिरामीहरूले Niko Dental and Health Care लाई किन विश्वास गर्छन्?",
     "A Trusted Dental Experience in the Heart of Kathmandu": "काठमाडौँको मुटुमा एक भरपर्दो दन्त सेवा अनुभव",
     "Expert Dental Care, Beautiful & Confident Smiles.": "विशेषज्ञ दन्त सेवा, सुन्दर तथा आत्मविश्वासी मुस्कान।",
     "We Create Healthy, Long-Lasting Smiles With Modern Gentle Care.": "हामी आधुनिक र कोमल सेवाका साथ स्वस्थ र दीर्घकालीन मुस्कान निर्माण गर्दछौं।",
@@ -193,8 +193,8 @@ CURATED_NEPALI_DICTIONARY = {
     "Prevents Shifting": "दाँत हल्लिन वा सर्नबाट रोक्छ",
     "Restores Chewing": "चपाउने शक्ति पुनर्स्थापना गर्दछ",
     "Allows you to eat your favorite foods without pain or hesitation.": "बिना कुनै दुखाइ आफ्नो मनपर्ने खाना मज्जाले खान मद्दत गर्दछ।",
-    "Why Choose Carefirst Dental Clinic?": "केयरफर्स्ट डेन्टल क्लिनिक किन रोज्ने?",
-    "Why Choose CareFirst Dental Clinic?": "केयरफर्स्ट डेन्टल क्लिनिक किन रोज्ने?",
+    "Why Choose Niko Dental and Health Care?": "निको डेन्टल एण्ड हेल्थ केयर किन रोज्ने?",
+    "Why Choose Niko Dental and Health Care?": "निको डेन्टल एण्ड हेल्थ केयर किन रोज्ने?",
     "Digital Impressions:": "डिजिटल ३D स्क्यान:",
     "We use precise 3D scanners instead of messy, uncomfortable putty to mold your teeth.": "हामी परम्परागत फोहोर पेस्टको साटो सटीक ३D डिजिटल स्क्यानर प्रयोग गर्दछौं।",
     "Top-tier Labs:": "अन्तर्राष्ट्रिय स्तरका ल्याब:",
@@ -230,7 +230,7 @@ CURATED_NEPALI_DICTIONARY = {
     # Review and Patient Stories Section
     "Exceptional care, in our patients' own words.": "उत्कृष्ट दन्त सेवा, हाम्रा बिरामीहरूको आफ्नै शब्दमा।",
     "PATIENT STORIES & REVIEWS": "बिरामी कथाहरू र समीक्षाहरू",
-    "From independent Google ratings to real patient experiences, discover why thousands of patients trust CareFirst Dental Clinic in Kathmandu.": "स्वतन्त्र गुगल मूल्याङ्कनदेखि वास्तविक बिरामी अनुभवहरूसम्म, थाहा पाउनुहोस् किन हजारौं बिरामीहरूले काठमाडौँको केयरफर्स्ट डेन्टल क्लिनिकमा विश्वास गर्छन्।",
+    "From independent Google ratings to real patient experiences, discover why thousands of patients trust Niko Dental and Health Care in Kathmandu.": "स्वतन्त्र गुगल मूल्याङ्कनदेखि वास्तविक बिरामी अनुभवहरूसम्म, थाहा पाउनुहोस् किन हजारौं बिरामीहरूले काठमाडौँको निको डेन्टल एण्ड हेल्थ केयरमा विश्वास गर्छन्।",
     "Google Business Rating": "गुगल व्यापार मूल्याङ्कन",
     "100% Verified": "१००% प्रमाणित",
     "Google Reviews": "गुगल समीक्षाहरू",
@@ -242,8 +242,8 @@ CURATED_NEPALI_DICTIONARY = {
 
     # Services Page FAQs
     "How do I know which dental treatment is right for me?": "मेरो लागि कुन दन्त उपचार उपयुक्त छ भनेर कसरी थाहा पाउने?",
-    "If you are unsure of your exact dental needs, we begin with a comprehensive clinical examination and high-definition digital X-rays. Dr. Subash Banjade and our specialist team will evaluate your teeth and gums, show you the scan findings, and outline all viable treatment pathways (preventive, restorative, or cosmetic) along with exact costs before you make any decision.": "यदि तपाईंलाई कुन उपचार आवश्यक छ भन्ने यकिन छैन भने, हामी विस्तृत दन्त परीक्षण र डिजिटल एक्स-रेबाट सुरु गर्छौं। डा. सुवास बन्जाडे र हाम्रो विशेषज्ञ टोलीले तपाईंको दाँत तथा गिजाको अवस्था हेरेर सबै सम्भावित उपचार विकल्पहरू र स्पष्ट शुल्क जानकारी गराउनुहुनेछ।",
-    "Are clinical treatments at CareFirst really pain-free?": "के केयरफर्स्टमा गरिने दन्त उपचारहरू साँच्चिकै दुखाइरहित हुन्छन्?",
+    "If you are unsure of your exact dental needs, we begin with a comprehensive clinical examination and high-definition digital X-rays. Niko Dental Specialist Team and our specialist team will evaluate your teeth and gums, show you the scan findings, and outline all viable treatment pathways (preventive, restorative, or cosmetic) along with exact costs before you make any decision.": "यदि तपाईंलाई कुन उपचार आवश्यक छ भन्ने यकिन छैन भने, हामी विस्तृत दन्त परीक्षण र डिजिटल एक्स-रेबाट सुरु गर्छौं। डा. सुवास बन्जाडे र हाम्रो विशेषज्ञ टोलीले तपाईंको दाँत तथा गिजाको अवस्था हेरेर सबै सम्भावित उपचार विकल्पहरू र स्पष्ट शुल्क जानकारी गराउनुहुनेछ।",
+    "Are clinical treatments at Niko Dental really pain-free?": "के निको डेन्टलमा गरिने दन्त उपचारहरू साँच्चिकै दुखाइरहित हुन्छन्?",
     "Yes! We specialize in gentle, pain-free dentistry. We use topical numbing gels prior to local anesthesia, ultra-fine micro-needles, and rotary endodontic equipment. Most patients report feeling zero discomfort even during major procedures like root canal therapy, tooth extractions, and dental implant placements.": "हो! हामी दुखाइरहित र कोमल दन्त उपचारमा विशेषज्ञता राख्छौं। हामी आधुनिक एनेस्थेसिया, लठ्ठ्याउने जेल र उन्नत प्रविधि प्रयोग गर्छौं, जसले गर्दा आरसिटी, दाँत निकाल्ने वा इम्प्लान्ट जस्ता उपचारमा पनि बिरामीलाई कुनै दुखाइ महसुस हुँदैन।",
     "How many visits are required for root canals, crowns, and implants?": "आरसिटी (रुट क्यानाल), क्राउन र इम्प्लान्टको लागि कति पटक आउनुपर्छ?",
     "Routine procedures like cleanings (scaling) and composite tooth fillings are completed in a single 30–60 minute session. Root canal treatments are typically performed in 1 to 2 sessions. Dental crowns and bridges require 2 visits (preparation and final placement within 3–5 days). Dental implants involve precision placement followed by 2–3 months of osseointegration before securing the permanent lifelike crown.": "दाँत सफा गर्ने (स्केलिङ) र फिलिङ सामान्यतया एकै पटकमा (३०–६० मिनेट) सम्पन्न हुन्छ। रुट क्यानाल (RCT) १ देखि २ पटकमा सकिन्छ। क्राउन र ब्रिजका लागि २ पटक (३–५ दिन भित्र) आउनुपर्छ भने इम्प्लान्टका लागि आवश्यक समय अवधिपछि स्थायी दाँत राखिन्छ।",
@@ -259,8 +259,8 @@ CURATED_NEPALI_DICTIONARY = {
     "We accept Cash, Fonepay QR, eSewa, Khalti, and all major Credit/Debit Cards. For extensive procedures like dental implants, full-mouth reconstructions, and orthodontic braces, we provide flexible multi-stage installment payment schedules.": "हामी नगद, फोनपे QR, इसेवा, खल्ती र सबै प्रमुख कार्डहरू स्वीकार गर्छौं। साथै इम्प्लान्ट र ब्रेसिज जस्ता प्रमुख उपचारका लागि सहज किस्ताबन्दी सुविधा पनि उपलब्ध छ।",
     "Everything you need to know about our treatments, safety protocols, and appointments.": "हाम्रा उपचार, सुरक्षा मापदण्ड र अपोइन्टमेन्ट सम्बन्धी सम्पूर्ण जानकारी।",
 
-    # CareFirst Smile Rewards System
-    "CareFirst Smile Rewards": "केयरफर्स्ट स्माइल रिवार्ड्स",
+    # Niko Smile Rewards System
+    "Niko Smile Rewards": "निको डेन्टल स्माइल रिवार्ड्स",
     "Your care deserves a little extra.": "तपाईंको नियमित दन्त स्याहार थप सम्मान र बचतको हकदार छ।",
     "Your Care Deserves a Little Extra.": "तपाईंको नियमित दन्त स्याहार थप सम्मान र बचतको हकदार छ।",
     "Receive exclusive savings on your ongoing oral health. Complete 3 eligible paid dental treatments and automatically unlock 10% OFF on your next visit.": "आफ्नो दन्त स्वास्थ्यमा विशेष बचत प्राप्त गर्नुहोस्। ३ पटक योग्य उपचार पूरा गर्नुहोस् र अर्को उपचारमा स्वतः १०% छुट प्राप्त गर्नुहोस्।",
@@ -456,12 +456,12 @@ def build_and_compile():
 
     po = polib.POFile(encoding='utf-8')
     po.metadata = {
-        'Project-Id-Version': 'CareFirst Dental 1.0',
-        'Report-Msgid-Bugs-To': 'info@carefirst.com',
+        'Project-Id-Version': 'Niko Dental and Health Care 1.0',
+        'Report-Msgid-Bugs-To': 'info@Niko Dental.com',
         'POT-Creation-Date': '2026-08-30 10:00+0545',
         'PO-Revision-Date': '2026-08-30 10:00+0545',
-        'Last-Translator': 'CareFirst Dental Clinic <info@carefirst.com>',
-        'Language-Team': 'Nepali <ne@carefirst.com>',
+        'Last-Translator': 'Niko Dental and Health Care <info@Niko Dental.com>',
+        'Language-Team': 'Nepali <ne@Niko Dental.com>',
         'Language': 'ne',
         'MIME-Version': '1.0',
         'Content-Type': 'text/plain; charset=UTF-8',

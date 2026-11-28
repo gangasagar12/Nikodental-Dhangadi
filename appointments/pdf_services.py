@@ -142,8 +142,8 @@ def generate_appointment_confirmation_pdf(appointment, request=None) -> bytes:
 
     # 3. DETAILS & QR CODE SPLIT GRID
     service_title = appointment.service.title if appointment.service else (appointment.get_treatment_display() or "General Consultation")
-    doctor_name = f"Dr. {appointment.doctor.name}" if appointment.doctor else "CareFirst Clinical Specialist Team"
-    branch_name = appointment.branch.name if appointment.branch else "CareFirst Main Clinic (Shankhamul, Kathmandu)"
+    doctor_name = f"Dr. {appointment.doctor.name}" if appointment.doctor else "NIKO DENTAL CLINICal Specialist Team"
+    branch_name = appointment.branch.name if appointment.branch else "Niko Dental Main Clinic (Campus Chowk, Dhangadhi)"
     pref_date_str = appointment.preferred_date.strftime("%B %d, %Y (%A)") if appointment.preferred_date else "To be scheduled"
     pref_time_str = appointment.get_preferred_time_display() or "Flexible Slot"
 

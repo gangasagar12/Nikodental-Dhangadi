@@ -41,7 +41,7 @@ class Migration(migrations.Migration):
                 ('content', models.TextField()),
                 ('content_en', models.TextField(null=True)),
                 ('content_ne', models.TextField(null=True)),
-                ('author', models.CharField(default='Carefirst Dental Clinic Team', max_length=100)),
+                ('author', models.CharField(default='Niko Dental and Health Care Team', max_length=100)),
                 ('published_date', models.DateTimeField(default=django.utils.timezone.now)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
                 ('reading_time', models.CharField(default='5 min read', max_length=50)),

@@ -65,13 +65,13 @@ def fix_locations():
             ans = faq.answer or ''
             ans_ne = getattr(faq, 'answer_ne', '') or ''
             
-            for term in ['shankhamul', 'koteshwor', 'baneshwor']:
+            for term in ['Campus Chowk, Dhangadhi', 'koteshwor', 'baneshwor']:
                 if term in ans.lower() or term in (faq.question or '').lower():
                     faq.answer = dhangadhi_en
                     changed = True
                     break
 
-            for term in ['शंखमूल', 'कोटेश्वर', 'बानेश्वर']:
+            for term in ['क्याम्पस चोक, धनगढी', 'कोटेश्वर', 'बानेश्वर']:
                 if term in ans_ne.lower() or term in (getattr(faq, 'question_ne', '') or '').lower():
                     faq.answer_ne = dhangadhi_ne
                     changed = True
@@ -95,7 +95,7 @@ def fix_locations():
         )
         for faq in FAQ.objects.all():
             changed = False
-            for term in ['shankhamul', 'koteshwor', 'baneshwor']:
+            for term in ['Campus Chowk, Dhangadhi', 'koteshwor', 'baneshwor']:
                 if term in (faq.answer or '').lower():
                     faq.answer = dhangadhi_en
                     changed = True

@@ -1,14 +1,15 @@
 /* ==========================================================================
-   CareFirst Dental Clinic — Smart Appointment & Patient Conversion Funnel
+   Niko Dental and Health Care — Smart Appointment & Patient Conversion Funnel
    High-Conversion Multi-Step Workflow CSS
    ========================================================================== */
 
 :root {
-  --cf-primary: #0284C7;
+  --cf-primary: #0583C2;
   --cf-primary-dark: #0369A1;
-  --cf-navy: #0B2545;
-  --cf-navy-dark: #081C33;
-  --cf-accent: #0EA5E9;
+  --cf-teal: #0D9488;
+  --cf-navy: #0D1A31;
+  --cf-navy-dark: #081426;
+  --cf-accent: #0D9488;
   --cf-success: #10B981;
   --cf-warning: #F59E0B;
   --cf-bg-light: #F8FAFC;
@@ -27,7 +28,7 @@
 
 /* ── Hero Section ── */
 .cf-funnel-hero {
-  background: linear-gradient(135deg, #0B2545 0%, #081C33 60%, #0284C7 100%);
+  background: linear-gradient(135deg, #081426 0%, #0D1A31 60%, #0583C2 100%);
   color: #FFFFFF;
   padding: 48px 0 64px 0;
   position: relative;
@@ -108,7 +109,10 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
-.cf-funnel-stepper::-webkit-scrollbar { display: none; }
+
+.cf-funnel-stepper::-webkit-scrollbar {
+  display: none;
+}
 
 .cf-step-item {
   flex: 1;
@@ -357,7 +361,9 @@
 }
 
 @media (max-width: 768px) {
-  .cf-time-grid { grid-template-columns: 1fr; }
+  .cf-time-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .cf-time-card {
@@ -569,6 +575,7 @@
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -680,8 +687,17 @@
 }
 
 @keyframes cfHotspotGlow {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.3); opacity: 0.6; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 0.6;
+  }
 }
 
 .cf-split-trust-card {
@@ -820,17 +836,21 @@
   .cf-split-right-panel {
     padding: 30px 20px;
   }
+
   .cf-split-heading {
     font-size: 1.85rem;
   }
+
   .cf-split-left-visual {
     min-height: 320px;
     height: 320px;
   }
+
   .cf-split-trust-card {
     margin: 0 16px 16px 16px;
     padding: 16px;
   }
+
   .cf-split-pills {
     grid-template-columns: 1fr;
   }
@@ -919,7 +939,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
 }
 
 .cf-hero-img-card-bottom {
@@ -1036,12 +1056,13 @@
     height: 270px;
     margin-bottom: 24px;
   }
+
   .cf-hero-title {
     font-size: 1.95rem;
   }
+
   .cf-trust-grid {
     grid-template-columns: 1fr;
     gap: 8px;
   }
 }
-

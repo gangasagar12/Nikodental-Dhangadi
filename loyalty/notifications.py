@@ -8,7 +8,7 @@ from .models import LoyaltyNotificationLog
 
 def generate_loyalty_html_email(patient, event_type, reward=None):
     """
-    Generates a high-converting, responsive HTML email with CareFirst Dental branding.
+    Generates a high-converting, responsive HTML email with Niko Dental and Health Care branding.
     """
     contact = get_clinic_contact_info()
     program = patient.program
@@ -30,16 +30,16 @@ def generate_loyalty_html_email(patient, event_type, reward=None):
 
     # Subject & Hero Content determination
     if event_type == 'reward_unlocked':
-        subject = f"🎉 You've Unlocked Your CareFirst Smile Reward! ({reward.get_reward_display() if reward else '10% OFF'})"
+        subject = f"🎉 You've Unlocked Your Niko Dental Smile Reward! ({reward.get_reward_display() if reward else '10% OFF'})"
         headline = "Congratulations! You've Unlocked Your Reward"
-        tagline = "Thank you for trusting CareFirst Dental with your smile."
+        tagline = "Thank you for trusting Niko Dental and Health Care with your smile."
         reward_label = reward.get_reward_display() if reward else "10% OFF"
         expiry_str = reward.expires_at.strftime('%d %B %Y') if reward else "Valid for 60 Days"
         ref_code = reward.reward_reference if reward else "CF-RWD-ACTIVE"
 
         card_content = f"""
         <div style="background: linear-gradient(135deg, #07192F 0%, #0B2545 100%); border-radius: 16px; padding: 28px; text-align: center; color: #ffffff; margin: 24px 0; border: 1px solid #1E3A5F; box-shadow: 0 10px 25px rgba(2,132,199,0.15);">
-          <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #38BDF8; margin-bottom: 8px;">CareFirst Smile Reward Unlocked</div>
+          <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #38BDF8; margin-bottom: 8px;">Niko Dental Smile Reward Unlocked</div>
           <div style="font-size: 38px; font-weight: 800; color: #ffffff; margin: 4px 0; font-family: 'Outfit', sans-serif;">{reward_label}</div>
           <p style="color: #94A3B8; font-size: 14px; margin-top: 4px; margin-bottom: 20px;">On your next eligible dental procedure or checkup</p>
           
@@ -59,7 +59,7 @@ def generate_loyalty_html_email(patient, event_type, reward=None):
         """
 
     elif event_type == 'reward_applied':
-        subject = "✓ CareFirst Smile Reward Applied to Your Visit"
+        subject = "✓ Niko Dental Smile Reward Applied to Your Visit"
         headline = "Reward Successfully Redeemed!"
         tagline = "We're delighted to reward your continuous care."
         reward_label = reward.get_reward_display() if reward else "10% Discount"
@@ -80,11 +80,11 @@ def generate_loyalty_html_email(patient, event_type, reward=None):
         # Progress Update (1/3 or 2/3)
         remaining = req_treatments - curr_prog
         if curr_prog == 1:
-            subject = "Your CareFirst Smile Rewards Progress 🦷"
-            headline = "Thank You for Choosing CareFirst Dental!"
+            subject = "Your Niko Smile Rewards Progress 🦷"
+            headline = "Thank You for Choosing Niko Dental and Health Care!"
             tagline = "Your loyalty progress has just been updated."
         else:
-            subject = "You're One Step Closer to Your CareFirst Smile Reward 🎁"
+            subject = "You're One Step Closer to Your Niko Dental Smile Reward 🎁"
             headline = "Great Progress on Your Smile Journey!"
             tagline = f"Complete just {remaining} more eligible visit to unlock your 10% discount."
 
@@ -119,8 +119,8 @@ def generate_loyalty_html_email(patient, event_type, reward=None):
           <!-- BRAND HEADER -->
           <tr>
             <td style="background: linear-gradient(135deg, #07192F 0%, #0B2545 100%); padding: 28px 30px; text-align: center;">
-              <div style="font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: 0.5px;">CAREFIRST DENTAL CLINIC</div>
-              <div style="font-size: 13px; color: #38BDF8; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px;">CareFirst Smile Rewards</div>
+              <div style="font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: 0.5px;">Niko Dental and Health Care</div>
+              <div style="font-size: 13px; color: #38BDF8; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px;">Niko Smile Rewards</div>
             </td>
           </tr>
 
@@ -137,7 +137,7 @@ def generate_loyalty_html_email(patient, event_type, reward=None):
               {card_content}
 
               <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #E2E8F0; font-size: 13px; color: #64748B; line-height: 1.6;">
-                <strong>CareFirst Dental Clinic</strong><br>
+                <strong>Niko Dental and Health Care</strong><br>
                 📍 {contact['address']}<br>
                 📞 Phone: {contact['phone']} | 💬 WhatsApp: +{contact['whatsapp']}<br>
                 🕒 Open 7 Days: {contact['hours']}
@@ -149,7 +149,7 @@ def generate_loyalty_html_email(patient, event_type, reward=None):
           <tr>
             <td style="background-color: #F8FAFC; padding: 20px 30px; text-align: center; border-top: 1px solid #E2E8F0; font-size: 12px; color: #94A3B8;">
               <p style="margin: 0 0 6px 0;"><em>Your care deserves a little extra.</em></p>
-              <p style="margin: 0;">© {timezone.now().year} CareFirst Dental Clinic. All rights reserved.</p>
+              <p style="margin: 0;">© {timezone.now().year} Niko Dental and Health Care. All rights reserved.</p>
             </td>
           </tr>
 
@@ -180,7 +180,7 @@ def generate_whatsapp_message(patient, event_type, reward=None):
         
         return f"""🎉 *Congratulations {name}!*
 
-You've completed {req_treatments} eligible treatments and unlocked your *CareFirst Smile Reward*! 🎁
+You've completed {req_treatments} eligible treatments and unlocked your *Niko Dental Smile Reward*! 🎁
 
 ✨ *REWARD: {reward_label}*
 🏷️ Ref Code: {ref_code}
@@ -188,20 +188,20 @@ You've completed {req_treatments} eligible treatments and unlocked your *CareFir
 
 💡 *No card or login needed:* Your reward is securely linked to your phone number ({patient.phone}). Simply mention your phone number during your next visit to redeem!
 
-📍 CareFirst Dental Clinic, Shankhamul-31, Kathmandu
+📍 Niko Dental and Health Care, Campus Chowk, Dhangadhi
 📞 {contact['phone']}"""
 
     elif event_type == 'reward_applied':
         reward_label = reward.get_reward_display() if reward else "10% Discount"
         return f"""✓ *Reward Redeemed!*
 
-Hi {name}, your CareFirst Smile Reward (*{reward_label}*) has been successfully applied to your visit today!
+Hi {name}, your Niko Dental Smile Reward (*{reward_label}*) has been successfully applied to your visit today!
 
-Thank you for choosing CareFirst Dental Clinic for your oral care. Your next reward cycle is already active! 🦷✨"""
+Thank you for choosing Niko Dental and Health Care for your oral care. Your next reward cycle is already active! 🦷✨"""
 
     else:
         dots = " ".join(["●" if i < curr_prog else "○" for i in range(req_treatments)])
-        return f"""🦷 *CareFirst Smile Rewards*
+        return f"""🦷 *Niko Smile Rewards*
 
 Hi {name}! Your loyalty progress has been updated:
 
@@ -210,7 +210,7 @@ Hi {name}! Your loyalty progress has been updated:
 
 {'Just 1 more eligible treatment to unlock your 10% OFF reward! 🎁' if remaining == 1 else f'Complete {remaining} more treatments to unlock your exclusive reward.'}
 
-Thank you for trusting CareFirst Dental Clinic!
+Thank you for trusting Niko Dental and Health Care!
 📞 {contact['phone']}"""
 
 
@@ -242,7 +242,7 @@ def dispatch_loyalty_notifications(patient, event_type, reward=None, channels=('
     # 1. EMAIL CHANNEL
     if 'email' in channels and patient.email:
         try:
-            from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'CareFirst Dental Clinic <carefirstdentalclinic@gmail.com>')
+            from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Niko Dental and Health Care <nikodentalclinic@gmail.com>')
             msg = EmailMultiAlternatives(
                 subject=subject,
                 body=sms_text,

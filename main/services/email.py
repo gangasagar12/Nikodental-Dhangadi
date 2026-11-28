@@ -51,7 +51,7 @@ def get_email_plain_text(patient_name, inquiry_type='contact', details=None):
     pref_date = details.get('preferred_date', 'To be scheduled')
     pref_time = details.get('preferred_time', 'Flexible')
     treatment = details.get('treatment', 'General Dental Care')
-    doctor = details.get('doctor', 'CareFirst Specialist Team')
+    doctor = details.get('doctor', 'Niko Dental Specialist Team')
 
     app_info_en = ""
     if inquiry_type == 'appointment':
@@ -67,7 +67,7 @@ Doctor/Specialist:{doctor}
 
     return f"""Hello {name},
 
-Thank you for choosing CareFirst Dental Clinic!
+Thank you for choosing Niko Dental and Health Care!
 
 We have successfully received your {('appointment booking request' if inquiry_type == 'appointment' else 'inquiry message')}. Our clinical desk team is reviewing your preferred schedule and will contact you shortly via Phone / WhatsApp to confirm your visit.
 {app_info_en}
@@ -84,7 +84,7 @@ PLEASE KEEP CONTACT ON (OUR DIRECT DETAILS)
 
 🇳🇵 नेपालीमा जानकारी (NEPALI SUMMARY):
 नमस्ते {name},
-CareFirst Dental Clinic मा अपोइन्टमेन्ट अनुरोध गर्नुभएकोमा धन्यवाद! तपाईंको अनुरोध (Ref: {app_num}) प्राप्त भएको छ। हाम्रो क्लिनिक प्रतिनिधिले छिट्टै फोन वा ह्वाट्सएप मार्फत सम्पर्क गरी समय निश्चित गर्नेछ।
+Niko Dental and Health Care मा अपोइन्टमेन्ट अनुरोध गर्नुभएकोमा धन्यवाद! तपाईंको अनुरोध (Ref: {app_num}) प्राप्त भएको छ। हाम्रो क्लिनिक प्रतिनिधिले छिट्टै फोन वा ह्वाट्सएप मार्फत सम्पर्क गरी समय निश्चित गर्नेछ।
 
 क्लिनिक सम्पर्क:
 - फोन / ह्वाट्सएप: {contact['phone']}
@@ -95,9 +95,9 @@ CareFirst Dental Clinic मा अपोइन्टमेन्ट अनुर
 If you are experiencing severe tooth pain, bleeding, or require emergency dental care, please call or WhatsApp us directly at {contact['phone']} for priority attention.
 
 Warm regards,
-Dr. Subash Banjade & The Clinical Team
-CareFirst Dental Clinic
-https://carefirstdental.com.np
+Niko Dental Specialist Team & The Clinical Team
+Niko Dental and Health Care
+https://nikodental.com.np
 """
 
 def get_email_html_template(patient_name, inquiry_type='contact', details=None):
@@ -111,7 +111,7 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
     pref_date = details.get('preferred_date', 'To be confirmed')
     pref_time = details.get('preferred_time', 'Flexible')
     treatment = details.get('treatment', 'General Consultation')
-    doctor = details.get('doctor', 'CareFirst Specialist Team')
+    doctor = details.get('doctor', 'Niko Dental Specialist Team')
     
     app_details_html = ""
     if inquiry_type == 'appointment':
@@ -119,7 +119,7 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
         token = details.get('access_token', '')
         manage_btn = ""
         if token:
-            manage_url = f"https://carefirstdental.com/appointment/manage/{token}/"
+            manage_url = f"https://nikodental.com.np/appointment/manage/{token}/"
             manage_btn = f"""
             <div style="text-align: center; margin-top: 16px;">
               <a href="{manage_url}" style="display: inline-block; background: #0284C7; color: #FFFFFF; text-decoration: none; font-weight: bold; font-size: 13px; padding: 10px 24px; border-radius: 50px; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);">
@@ -156,22 +156,22 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareFirst Dental Clinic</title>
+  <title>Niko Dental and Health Care</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #334155; line-height: 1.6;">
   <div style="max-width: 600px; margin: 25px auto; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(8, 28, 51, 0.08); border: 1px solid #E2E8F0;">
     
     <!-- Header Banner -->
     <div style="background: linear-gradient(135deg, #081C33 0%, #0B2545 60%, #0284C7 100%); padding: 30px 24px; text-align: center; color: #FFFFFF;">
-      <h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">CareFirst Dental Clinic</h1>
-      <p style="margin: 6px 0 0 0; font-size: 13px; color: #93C5FD; text-transform: uppercase; letter-spacing: 1px;">Advanced Dental Care • Shankhamul-31, Kathmandu</p>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">Niko Dental and Health Care</h1>
+      <p style="margin: 6px 0 0 0; font-size: 13px; color: #93C5FD; text-transform: uppercase; letter-spacing: 1px;">Advanced Dental Care • Campus Chowk, Dhangadhi</p>
     </div>
 
     <!-- Body Content -->
     <div style="padding: 30px 24px;">
       <h2 style="color: #081C33; font-size: 20px; margin-top: 0; font-weight: 700;">Hello {name},</h2>
       <p style="font-size: 15px; color: #475569; margin-bottom: 18px;">
-        Thank you for contacting <strong>CareFirst Dental Clinic</strong>! We have successfully received your {('appointment booking request' if inquiry_type == 'appointment' else 'message')}. Our clinical desk team is reviewing your schedule and will reach out to you shortly to confirm.
+        Thank you for contacting <strong>Niko Dental and Health Care</strong>! We have successfully received your {('appointment booking request' if inquiry_type == 'appointment' else 'message')}. Our clinical desk team is reviewing your schedule and will reach out to you shortly to confirm.
       </p>
 
       {app_details_html}
@@ -223,7 +223,7 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
       <div style="background: #F0FDF4; border: 1.5px solid #BBF7D0; border-radius: 12px; padding: 16px 20px; margin: 20px 0;">
         <h4 style="margin: 0 0 6px 0; color: #166534; font-size: 15px; font-weight: 800;">🇳🇵 नेपालीमा जानकारी (Nepali Information)</h4>
         <p style="margin: 0 0 8px 0; font-size: 14px; color: #15803D; line-height: 1.5;">
-          नमस्ते <strong>{name}</strong>, CareFirst Dental Clinic मा अपोइन्टमेन्ट अनुरोध गर्नुभएकोमा धन्यवाद! तपाईंको अनुरोध (Ref: <strong>{app_num}</strong>) प्राप्त भएको छ। हाम्रो क्लिनिक प्रतिनिधिले फोन वा ह्वाट्सएप मार्फत छिट्टै सम्पर्क गरी समय निश्चित गर्नेछ।
+          नमस्ते <strong>{name}</strong>, Niko Dental and Health Care मा अपोइन्टमेन्ट अनुरोध गर्नुभएकोमा धन्यवाद! तपाईंको अनुरोध (Ref: <strong>{app_num}</strong>) प्राप्त भएको छ। हाम्रो क्लिनिक प्रतिनिधिले फोन वा ह्वाट्सएप मार्फत छिट्टै सम्पर्क गरी समय निश्चित गर्नेछ।
         </p>
         <p style="margin: 0; font-size: 13px; color: #166534;">
           <strong>सम्पर्क:</strong> 📞 {contact['phone']} | 📍 {contact['address']} | ⏰ {contact['hours']}
@@ -242,9 +242,9 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
 
     <!-- Footer -->
     <div style="background: #F1F5F9; padding: 20px 24px; text-align: center; font-size: 12px; color: #64748B; border-top: 1px solid #E2E8F0;">
-      <p style="margin: 0 0 4px 0; font-weight: 700; color: #081C33;">CareFirst Dental Clinic</p>
+      <p style="margin: 0 0 4px 0; font-weight: 700; color: #081C33;">Niko Dental and Health Care</p>
       <p style="margin: 0 0 6px 0;">{contact['address']} • NMC Reg. #32524</p>
-      <p style="margin: 0;"><a href="https://carefirstdental.com.np" style="color: #0284C7; text-decoration: none;">www.carefirstdental.com.np</a></p>
+      <p style="margin: 0;"><a href="https://nikodental.com.np" style="color: #0284C7; text-decoration: none;">www.nikodental.com.np</a></p>
     </div>
 
   </div>
@@ -275,12 +275,12 @@ def send_clinic_admin_alert(instance, inquiry_type='appointment'):
             wa_phone = re.sub(r'[^0-9]', '', patient_phone)
             pref_time = instance.get_preferred_time_display() if hasattr(instance, 'get_preferred_time_display') else str(getattr(instance, 'preferred_time', 'Flexible'))
             treatment = instance.service.title if getattr(instance, 'service', None) else (instance.get_treatment_display() if hasattr(instance, 'get_treatment_display') else 'General Dental Care')
-            doctor_name = f"Dr. {instance.doctor.name}" if getattr(instance, 'doctor', None) else 'CareFirst Clinical Team'
+            doctor_name = f"Dr. {instance.doctor.name}" if getattr(instance, 'doctor', None) else 'NIKO DENTAL CLINICal Team'
             patient_notes = instance.message or 'No additional notes provided by patient.'
             
             subject = f"🚨 [New Booking Alert] {instance.full_name} | Ref: {ref_num} | {patient_phone}"
             
-            plain_body = f"""CAREFIRST CLINIC - NEW APPOINTMENT BOOKING ALERT
+            plain_body = f"""NIKO DENTAL CLINIC - NEW APPOINTMENT BOOKING ALERT
 ============================================================
 REFERENCE ID:        {ref_num}
 PATIENT NAME:        {instance.full_name}
@@ -295,7 +295,7 @@ PATIENT NOTES & CONCERNS:
 "{patient_notes}"
 ============================================================
 Direct WhatsApp Patient: https://wa.me/{wa_phone}
-Manage in Staff Dashboard: https://carefirstdental.com.np/dashboard/appointments/{instance.id}/
+Manage in Staff Dashboard: https://nikodental.com.np/dashboard/appointments/{instance.id}/
 """
             html_body = f"""<!DOCTYPE html>
 <html>
@@ -325,7 +325,7 @@ Manage in Staff Dashboard: https://carefirstdental.com.np/dashboard/appointments
       </div>
 
       <div style="text-align: center; padding-top: 10px;">
-        <a href="https://wa.me/{wa_phone}?text=Hello%20{instance.full_name}%2C%20greeting%20from%20CareFirst%20Dental%20Clinic%20regarding%20your%20appointment%20request%20({ref_num})." target="_blank" style="display: inline-block; background: #25D366; color: #FFFFFF; font-weight: bold; font-size: 13px; text-decoration: none; padding: 11px 22px; border-radius: 50px; margin: 4px;">
+        <a href="https://wa.me/{wa_phone}?text=Hello%20{instance.full_name}%2C%20greeting%20from%20Niko Dental%20Dental%20Clinic%20regarding%20your%20appointment%20request%20({ref_num})." target="_blank" style="display: inline-block; background: #25D366; color: #FFFFFF; font-weight: bold; font-size: 13px; text-decoration: none; padding: 11px 22px; border-radius: 50px; margin: 4px;">
           💬 WhatsApp Patient Instantly
         </a>
         <a href="tel:{patient_phone}" style="display: inline-block; background: #0284C7; color: #FFFFFF; font-weight: bold; font-size: 13px; text-decoration: none; padding: 11px 22px; border-radius: 50px; margin: 4px;">
@@ -335,7 +335,7 @@ Manage in Staff Dashboard: https://carefirstdental.com.np/dashboard/appointments
     </div>
 
     <div style="background: #F8FAFC; padding: 14px 24px; font-size: 12px; color: #64748B; border-top: 1px solid #E2E8F0; text-align: center;">
-      CareFirst Dental Clinic Automated Command Notification
+      Niko Dental and Health Care Automated Command Notification
     </div>
   </div>
 </body>
@@ -343,7 +343,7 @@ Manage in Staff Dashboard: https://carefirstdental.com.np/dashboard/appointments
 """
         else:
             subject = f"📬 [New Contact Inquiry] From: {instance.name} – {instance.subject}"
-            plain_body = f"""CAREFIRST CLINIC - NEW CONTACT MESSAGE INQUIRY
+            plain_body = f"""NIKO DENTAL CLINIC - NEW CONTACT MESSAGE INQUIRY
 ============================================================
 SENDER NAME:   {instance.name}
 EMAIL ADDRESS: {instance.email}
@@ -404,28 +404,28 @@ def send_appointment_status_update_email(appointment, old_status: str, new_statu
     service_title = appointment.service.title if appointment.service else (appointment.get_treatment_display() or "Dental Treatment")
     date_str = appointment.preferred_date.strftime("%B %d, %Y (%A)") if appointment.preferred_date else "Flexible"
     time_str = appointment.get_preferred_time_display() or "Flexible Slot"
-    manage_url = f"https://carefirstdental.com{appointment.get_manage_url()}"
+    manage_url = f"https://nikodental.com.np{appointment.get_manage_url()}"
 
     if new_status == 'confirmed':
-        subject = f"🟢 Appointment Confirmed – CareFirst Dental Clinic [{booking_id}]"
+        subject = f"🟢 Appointment Confirmed – Niko Dental and Health Care [{booking_id}]"
         badge_color = "#059669"
         status_heading = "Your Appointment Has Been Confirmed!"
         status_msg = f"Great news! Your dental visit for <strong>{service_title}</strong> on <strong>{date_str}</strong> at <strong>{time_str}</strong> has been officially confirmed by our reception desk. Please arrive 10 minutes before your slot."
     elif new_status == 'rescheduled':
-        subject = f"🔵 Appointment Schedule Updated – CareFirst Dental Clinic [{booking_id}]"
+        subject = f"🔵 Appointment Schedule Updated – Niko Dental and Health Care [{booking_id}]"
         badge_color = "#0284C7"
         status_heading = "Your Appointment Schedule Was Updated"
         status_msg = f"Your appointment schedule for <strong>{service_title}</strong> has been updated to <strong>{date_str}</strong> at <strong>{time_str}</strong>."
     elif new_status == 'cancelled':
-        subject = f"🔴 Appointment Request Cancelled – CareFirst Dental Clinic [{booking_id}]"
+        subject = f"🔴 Appointment Request Cancelled – Niko Dental and Health Care [{booking_id}]"
         badge_color = "#DC2626"
         status_heading = "Appointment Request Cancelled"
         status_msg = f"Your appointment request ({booking_id}) has been cancelled. If you still require dental consultation, you are always welcome to rebook online."
     elif new_status == 'completed':
-        subject = f"✨ Thank You for Visiting CareFirst Dental Clinic [{booking_id}]"
+        subject = f"✨ Thank You for Visiting Niko Dental and Health Care [{booking_id}]"
         badge_color = "#07192F"
         status_heading = "Treatment Completed – Thank You!"
-        status_msg = f"Thank you for visiting CareFirst Dental Clinic today for your <strong>{service_title}</strong>. We hope you had a gentle and comfortable experience."
+        status_msg = f"Thank you for visiting Niko Dental and Health Care today for your <strong>{service_title}</strong>. We hope you had a gentle and comfortable experience."
     else:
         return False
 
@@ -449,7 +449,7 @@ Phone: {contact['phone']}
 WhatsApp: https://wa.me/{contact['whatsapp']}
 Location: {contact['address']}
 
-CareFirst Dental Clinic Kathmandu
+Niko Dental and Health Care Dhangadhi
 """
 
     html_body = f"""<!DOCTYPE html>
@@ -460,7 +460,7 @@ CareFirst Dental Clinic Kathmandu
     
     <!-- HEADER -->
     <div style="background: linear-gradient(135deg, #07192F 0%, #0284C7 100%); padding: 32px 24px; text-align: center; color: #FFFFFF;">
-      <h2 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: -0.5px;">CareFirst Dental Clinic</h2>
+      <h2 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: -0.5px;">Niko Dental and Health Care</h2>
       <p style="margin: 6px 0 0 0; font-size: 13px; color: #BAE6FD;">Excellence in Gentle & Modern Dentistry • Kathmandu</p>
     </div>
 
@@ -510,7 +510,7 @@ CareFirst Dental Clinic Kathmandu
       <!-- CLINIC ASSISTANCE -->
       <div style="border-top: 1px solid #E2E8F0; padding-top: 20px; font-size: 12px; color: #64748B; text-align: center;">
         <p style="margin: 0 0 6px 0;"><strong>Need assistance?</strong> Call <strong>{contact['phone']}</strong> or WhatsApp us directly.</p>
-        <p style="margin: 0;">CareFirst Dental Clinic • Pragatinagar Road, Shankhamul-31, Kathmandu</p>
+        <p style="margin: 0;">Niko Dental and Health Care • Campus Chowk, Campus Road, Dhangadhi 10900</p>
       </div>
     </div>
   </div>

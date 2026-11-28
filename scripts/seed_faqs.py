@@ -42,7 +42,7 @@ def seed_faqs():
         {
             "category_slug": "dental-implants",
             "question": "What is the cost of dental implants in Nepal?",
-            "answer": "The cost of dental implants in Nepal depends on the brand of the implant, the material of the crown, and whether additional procedures like bone grafting are required. At Carefirst Dental Clinic in Kathmandu, we offer highly competitive and transparent pricing for premium titanium implants. Contact us for a precise estimate based on your specific clinical needs.",
+            "answer": "The cost of dental implants in Nepal depends on the brand of the implant, the material of the crown, and whether additional procedures like bone grafting are required. At Niko Dental and Health Care in Kathmandu, we offer highly competitive and transparent pricing for premium titanium implants. Contact us for a precise estimate based on your specific clinical needs.",
             "primary_keyword": "dental implant cost in Nepal",
             "search_intent": "Commercial",
             "order": 1
@@ -66,7 +66,7 @@ def seed_faqs():
         {
             "category_slug": "dental-implants",
             "question": "Am I a good candidate for dental implants?",
-            "answer": "Most adults with missing teeth are excellent candidates for implants. Ideal candidates have healthy gums and sufficient jawbone density to support the implant. If you lack bone density, our experienced oral surgeons at Carefirst Dental Clinic can perform a bone grafting procedure to prepare your jaw for successful implantation.",
+            "answer": "Most adults with missing teeth are excellent candidates for implants. Ideal candidates have healthy gums and sufficient jawbone density to support the implant. If you lack bone density, our experienced oral surgeons at Niko Dental and Health Care can perform a bone grafting procedure to prepare your jaw for successful implantation.",
             "primary_keyword": "candidate for dental implants",
             "search_intent": "Informational",
             "order": 4
@@ -84,7 +84,7 @@ def seed_faqs():
         {
             "category_slug": "root-canal",
             "question": "What is the root canal cost in Nepal?",
-            "answer": "Root canal cost in Nepal varies based on the tooth affected and the complexity of the treatment. Front teeth generally cost less than molars. At Carefirst Dental Clinic in Kathmandu, we use advanced rotary endodontics for painless and highly successful root canals at an affordable price.",
+            "answer": "Root canal cost in Nepal varies based on the tooth affected and the complexity of the treatment. Front teeth generally cost less than molars. At Niko Dental and Health Care in Kathmandu, we use advanced rotary endodontics for painless and highly successful root canals at an affordable price.",
             "primary_keyword": "root canal cost in Nepal",
             "search_intent": "Local",
             "order": 2
@@ -102,7 +102,7 @@ def seed_faqs():
         {
             "category_slug": "orthodontics",
             "question": "What is the braces price in Nepal?",
-            "answer": "The braces price in Nepal depends on the type of braces you choose (traditional metal, ceramic, or clear aligners) and the complexity of your orthodontic case. At Carefirst Dental Clinic, we offer flexible installment plans for high-quality braces. Schedule a consultation for a personalized cost breakdown.",
+            "answer": "The braces price in Nepal depends on the type of braces you choose (traditional metal, ceramic, or clear aligners) and the complexity of your orthodontic case. At Niko Dental and Health Care, we offer flexible installment plans for high-quality braces. Schedule a consultation for a personalized cost breakdown.",
             "primary_keyword": "braces price in Nepal",
             "search_intent": "Commercial",
             "order": 1
@@ -127,16 +127,16 @@ def seed_faqs():
         # LOCAL SEO
         {
             "category_slug": "local-seo",
-            "question": "Where is CareFirst Dental Clinic located in Kathmandu?",
-            "answer": "CareFirst Dental Clinic is conveniently located at Pragatinagar Road, Shankhamul-31, Kathmandu (in the peaceful Shankhamul / New Baneshwor area, near Shankhamul Bridge). We offer ample parking, wheelchair accessibility, and a modern, hygienic clinical environment.",
+            "question": "Where is Niko Dental and Health Care located in Kathmandu?",
+            "answer": "Niko Dental and Health Care is conveniently located at Campus Chowk, Campus Road, Dhangadhi 10900 (in the peaceful Campus Chowk, Dhangadhi / New Baneshwor area, near Campus Chowk, Dhangadhi Bridge). We offer ample parking, wheelchair accessibility, and a modern, hygienic clinical environment.",
             "primary_keyword": "best dental clinic in Kathmandu",
             "search_intent": "Local",
             "order": 1
         },
         {
             "category_slug": "local-seo",
-            "question": "Who is the lead dental surgeon at CareFirst Dental Clinic?",
-            "answer": "CareFirst Dental Clinic is led by Dr. Subash Banjade (BDS, Senior Dental Surgeon, Nepal Medical Council Registration #32524) alongside a dedicated team of certified specialists in orthodontics, oral surgery, and endodontics.",
+            "question": "Who is the lead dental surgeon at Niko Dental and Health Care?",
+            "answer": "Niko Dental and Health Care is led by Niko Dental Specialist Team (BDS, Senior Dental Surgeon, Nepal Medical Council Registration #32524) alongside a dedicated team of certified specialists in orthodontics, oral surgery, and endodontics.",
             "primary_keyword": "best dentist in Kathmandu",
             "search_intent": "Local",
             "order": 2
@@ -159,7 +159,7 @@ def seed_faqs():
         },
         {
             "category_slug": "local-seo",
-            "question": "Are treatments at CareFirst Dental Clinic really painless?",
+            "question": "Are treatments at Niko Dental and Health Care really painless?",
             "answer": "Yes! We specialize in pain-free dentistry using advanced local anesthesia techniques, computerized delivery systems, and gentle clinical methods to ensure maximum comfort even for patients with dental anxiety.",
             "primary_keyword": "painless dentistry Kathmandu",
             "search_intent": "Informational",

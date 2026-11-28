@@ -1,5 +1,5 @@
 /**
- * CareFirst Dental Clinic - AI Patient Assistant ("Ask CareFirst")
+ * Niko Dental and Health Care - AI Patient Assistant ("Ask Niko Dental")
  * Vanilla JS Client Engine
  */
 
@@ -8,13 +8,13 @@
 
   // State
   // State & Persistent Storage
-  let sessionId = localStorage.getItem('carefirst_chat_session');
+  let sessionId = localStorage.getItem('Niko Dental_chat_session');
   if (!sessionId) {
     sessionId = generateUUID();
-    localStorage.setItem('carefirst_chat_session', sessionId);
+    localStorage.setItem('Niko Dental_chat_session', sessionId);
   }
 
-  let isOpen = localStorage.getItem('carefirst_chat_open') === 'true';
+  let isOpen = localStorage.getItem('Niko Dental_chat_open') === 'true';
   let isSending = false;
 
   // DOM Elements
@@ -217,12 +217,12 @@
             <div class="cf-chat-card-title">${card.treatment} Price List</div>
             <ul class="list-unstyled mb-2 small text-muted">${itemsHtml}</ul>
             <small class="text-muted d-block mb-2">${card.note || ''}</small>
-            <button class="cf-chat-card-btn w-100 border-0" onclick="window.careFirstChat.startAppointment('${card.treatment}')">Book Consultation</button>
+            <button class="cf-chat-card-btn w-100 border-0" onclick="window.Niko DentalChat.startAppointment('${card.treatment}')">Book Consultation</button>
           `;
         } else if (card.type === 'contact_card' || card.type === 'emergency_contact') {
           cardEl.innerHTML = `
-            <div class="cf-chat-card-title text-danger">${card.title || 'Contact CareFirst'}</div>
-            <p class="small mb-2 text-muted">${card.address || 'Shankhamul-31, Kathmandu'}</p>
+            <div class="cf-chat-card-title text-danger">${card.title || 'Contact Niko Dental'}</div>
+            <p class="small mb-2 text-muted">${card.address || 'Campus Chowk, Dhangadhi'}</p>
             <div class="d-flex gap-2">
               <a href="tel:${card.phone}" class="cf-chat-card-btn flex-fill">📞 Call ${card.phone}</a>
               <a href="${card.whatsapp_url}" target="_blank" class="cf-chat-card-btn whatsapp flex-fill">WhatsApp</a>
@@ -231,7 +231,7 @@
         } else if (card.type === 'appointment_launcher') {
           cardEl.innerHTML = `
             <div class="cf-chat-card-title">${card.title}</div>
-            <button class="cf-chat-card-btn w-100 border-0" onclick="window.careFirstChat.startAppointment('${card.treatment}')">Open Appointment Form</button>
+            <button class="cf-chat-card-btn w-100 border-0" onclick="window.Niko DentalChat.startAppointment('${card.treatment}')">Open Appointment Form</button>
           `;
         }
         bubble.appendChild(cardEl);
@@ -246,8 +246,8 @@
       feedbackWrap.innerHTML = `
         <span style="font-size:0.7rem; color:#94A3B8;">Was this helpful?</span>
         <div class="d-flex gap-2">
-          <button class="btn btn-sm p-0 border-0 shadow-none text-muted" style="font-size:0.75rem;" onclick="window.careFirstChat.sendFeedback(${msgId}, 'positive', this)">👍 Yes</button>
-          <button class="btn btn-sm p-0 border-0 shadow-none text-muted" style="font-size:0.75rem;" onclick="window.careFirstChat.sendFeedback(${msgId}, 'negative', this)">👎 No</button>
+          <button class="btn btn-sm p-0 border-0 shadow-none text-muted" style="font-size:0.75rem;" onclick="window.Niko DentalChat.sendFeedback(${msgId}, 'positive', this)">👍 Yes</button>
+          <button class="btn btn-sm p-0 border-0 shadow-none text-muted" style="font-size:0.75rem;" onclick="window.Niko DentalChat.sendFeedback(${msgId}, 'negative', this)">👎 No</button>
         </div>
       `;
       bubble.appendChild(feedbackWrap);
@@ -313,7 +313,7 @@
       const label = document.getElementById('cfTypingLabel');
       if (label && show) {
         const isNe = window.location.pathname.includes('/ne');
-        label.textContent = isNe ? 'केयरफर्स्ट टाइप गर्दैछ...' : 'CareFirst is typing...';
+        label.textContent = isNe ? 'निको डेन्टल टाइप गर्दैछ...' : 'Niko Dental is typing...';
       }
       if (show) scrollToBottom();
     }
@@ -364,21 +364,21 @@
       } else {
         appendMessage(
           'assistant',
-          res.error || "I'm having a little trouble connecting right now. You can call CareFirst directly at **+977 980-7464136** or chat with us on WhatsApp.",
+          res.error || "I'm having a little trouble connecting right now. You can call Niko Dental directly at **+977 980-7464136** or chat with us on WhatsApp.",
           null,
           [{
             type: 'contact_card',
             phone: '+977 980-7464136',
             whatsapp_url: 'https://wa.me/9779807464136'
           }],
-          ["Call Clinic", "WhatsApp CareFirst", "Try Again"]
+          ["Call Clinic", "WhatsApp Niko Dental", "Try Again"]
         );
       }
     } catch (err) {
       showTyping(false);
       appendMessage(
         'assistant',
-        "Our connection had a momentary hiccup. Please call CareFirst directly at **+977 980-7464136** or message us on WhatsApp.",
+        "Our connection had a momentary hiccup. Please call Niko Dental directly at **+977 980-7464136** or message us on WhatsApp.",
         null,
         [{
           type: 'contact_card',
@@ -418,7 +418,7 @@
       } else if (localMsgs.length === 0) {
         // Only show initial welcome if no history exists anywhere
         const currentTreatment = document.body.getAttribute('data-treatment-slug') || '';
-        let welcome = "Namaste! I'm **Ask CareFirst**, your dental assistant.\n\nI can help you explore our treatments, check current prices, estimate costs, or book an appointment.";
+        let welcome = "Namaste! I'm **Ask Niko Dental**, your dental assistant.\n\nI can help you explore our treatments, check current prices, estimate costs, or book an appointment.";
         let actions = ["Our Treatments", "Treatment Prices", "Book Appointment", "Opening Hours & Location"];
 
         if (currentTreatment) {
@@ -435,7 +435,7 @@
 
   function toggleChat(openState) {
     isOpen = typeof openState === 'boolean' ? openState : !isOpen;
-    localStorage.setItem('carefirst_chat_open', isOpen ? 'true' : 'false');
+    localStorage.setItem('Niko Dental_chat_open', isOpen ? 'true' : 'false');
     if (panel) {
       if (isOpen) {
         panel.classList.add('active');
@@ -469,7 +469,7 @@
         <div class="mb-2">
           <input type="date" id="cfQuickDate" class="form-control form-control-sm" value="${new Date(Date.now() + 86400000).toISOString().split('T')[0]}">
         </div>
-        <button class="btn btn-primary btn-sm w-100 fw-bold" onclick="window.careFirstChat.submitAppointmentForm('${defaultTreatment}')">${isNe ? 'अपोइन्टमेन्ट अनुरोध पठाउनुहोस्' : 'Submit Appointment Request'}</button>
+        <button class="btn btn-primary btn-sm w-100 fw-bold" onclick="window.Niko DentalChat.submitAppointmentForm('${defaultTreatment}')">${isNe ? 'अपोइन्टमेन्ट अनुरोध पठाउनुहोस्' : 'Submit Appointment Request'}</button>
         <div class="text-center mt-2">
           <a href="${isNe ? '/ne/appointment/' : '/appointment/'}?treatment=${encodeURIComponent(defaultTreatment)}&source=chatbot" class="small text-decoration-none text-primary fw-bold" style="font-size:0.75rem;">
             ${isNe ? 'सम्पूर्ण बुकिङ फारम खोल्नुहोस् →' : 'Open Full Interactive Booking Funnel →'}
@@ -493,7 +493,7 @@
   const callout = document.getElementById('cfChatCallout');
   const calloutClose = document.getElementById('cfCalloutClose');
 
-  if (callout && !localStorage.getItem('carefirst_callout_dismissed')) {
+  if (callout && !localStorage.getItem('Niko Dental_callout_dismissed')) {
     setTimeout(() => {
       if (!isOpen && callout) {
         callout.classList.add('show');
@@ -505,7 +505,7 @@
     calloutClose.addEventListener('click', (e) => {
       e.stopPropagation();
       if (callout) callout.classList.remove('show');
-      localStorage.setItem('carefirst_callout_dismissed', 'true');
+      localStorage.setItem('Niko Dental_callout_dismissed', 'true');
     });
   }
 
@@ -517,7 +517,7 @@
   function getPageContextMessage() {
     const path = window.location.pathname.toLowerCase();
     const isNe = isNepali();
-    const subText = isNe ? 'केयरफर्स्ट AI • अनलाइन' : 'CareFirst AI • Online';
+    const subText = isNe ? 'निको डेन्टल AI • अनलाइन' : 'Niko Dental AI • Online';
 
     // Treatment Pages (e.g. /en/services/root-canal/, /services/, /treatments/)
     if (path.includes('/services') || path.includes('/treatments')) {
@@ -548,7 +548,7 @@
     return { 
       emoji: '💬', 
       title: isNe ? 'केही जिज्ञासा वा प्रश्न छ?' : 'Have a question?', 
-      sub: isNe ? 'केयरफर्स्ट AI • अनलाइन' : 'CareFirst AI • Online' 
+      sub: isNe ? 'निको डेन्टल AI • अनलाइन' : 'Niko Dental AI • Online' 
     };
   }
 
@@ -666,7 +666,7 @@
   }
 
   // Global window API for buttons
-  window.careFirstChat = {
+  window.Niko DentalChat = {
     open: (treatmentSlug) => {
       toggleChat(true);
       if (treatmentSlug) {

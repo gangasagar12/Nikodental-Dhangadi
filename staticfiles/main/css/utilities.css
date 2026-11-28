@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CareFirst Dental Clinic - Utilities & Micro-Interactions
+   Niko Dental and Health Care - Utilities & Micro-Interactions
    ========================================================================== */
 
 .py-6 { padding-top: 5rem; padding-bottom: 5rem; }
@@ -37,11 +37,10 @@
   border-color: rgba(2, 132, 199, 0.3);
 }
 
-/* Primary & Outline Button Styling */
+/* Primary & Outline Button Styling (Dual-Tone Cyan-Blue & Ocean Teal from Niko Logo) */
 .cf-btn-primary,
 .nd-btn-primary {
-  background: var(--cf-primary, #0284C7) !important;
-  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+  background: var(--cf-gradient-btn, linear-gradient(135deg, #0583C2 0%, #0D9488 100%)) !important;
   color: #FFFFFF !important;
   font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
   font-weight: 700 !important;
@@ -49,7 +48,7 @@
   padding: 12px 28px !important;
   border-radius: 50px !important;
   border: none !important;
-  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35) !important;
+  box-shadow: 0 4px 16px rgba(13, 148, 136, 0.35) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -62,10 +61,10 @@
 
 .cf-btn-primary:hover,
 .nd-btn-primary:hover {
-  background: linear-gradient(135deg, #0369A1 0%, #075985 100%) !important;
+  background: var(--cf-gradient-btn-hover, linear-gradient(135deg, #0369A1 0%, #0F766E 100%)) !important;
   color: #FFFFFF !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(13, 148, 136, 0.45) !important;
 }
 
 .cf-btn-outline {

@@ -16,10 +16,10 @@
 <script type="application/ld+json">{{ google_reviews_schema|safe }}</script>
 {% endif %}
 <style>
-  /* ── CareFirst Global Utilities & Buttons ── */
+  /* ── Niko Dental Brand Buttons & Accents (Matched to Logo) ── */
   .cf-btn-primary,
   .nd-btn-primary {
-    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+    background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
     border-radius: 50px !important;
@@ -27,7 +27,7 @@
     font-weight: 700 !important;
     font-size: 0.95rem !important;
     font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
-    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35) !important;
+    box-shadow: 0 4px 16px rgba(13, 148, 136, 0.35) !important;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -38,10 +38,10 @@
   }
   .cf-btn-primary:hover,
   .nd-btn-primary:hover {
-    background: linear-gradient(135deg, #0369A1 0%, #075985 100%) !important;
+    background: linear-gradient(135deg, #0369A1 0%, #0F766E 100%) !important;
     color: #FFFFFF !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45) !important;
+    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.45) !important;
   }
 
   .cf-btn-outline {
@@ -179,7 +179,7 @@
   .cf-hero-bg-img {
     position: absolute;
     inset: 0;
-    background: url('{% static "images/carefirst_clinic_operatory_treatment.jpg" %}') center/cover no-repeat;
+    background: url('{% static "niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp" %}') center/cover no-repeat;
     z-index: 0;
   }
   .cf-hero-overlay {
@@ -906,9 +906,9 @@
 
 {% block content %}
 
-<!-- 1. HERO BANNER WITH SINGLE AUTHENTIC CAREFIRST CLINIC IMAGE -->
+<!-- 1. HERO BANNER WITH SINGLE AUTHENTIC NIKO DENTAL CLINIC IMAGE -->
 <section class="cf-hero-wrapper">
-  <!-- Single Static CareFirst Image Background -->
+  <!-- Single Static Niko Dental Image Background -->
   <div class="cf-hero-bg-img"></div>
   <div class="cf-hero-overlay"></div>
 
@@ -1041,20 +1041,20 @@
 </section>
 {% endif %}
 
-<!-- 3. REDESIGNED INTRODUCTION: ABOUT CAREFIRST DENTAL CLINIC -->
+<!-- 3. REDESIGNED INTRODUCTION: ABOUT Niko Dental and Health Care -->
 <section class="section-py bg-white" id="about">
   <div class="container">
     <div class="row g-4 g-lg-5 align-items-stretch">
       <!-- Left: High-Impact Visual Stack with Director Badge -->
       <div class="col-lg-6 d-flex">
         <div class="cf-intro-img-stack pe-lg-2 flex-grow-1">
-          <img src="{% static 'images/carefirst_clinic_operatory_treatment.jpg' %}" alt="CareFirst Dental Clinic Modern Operatory" class="cf-intro-main-img">
+          <img src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="Niko Dental and Health Care Modern Operatory" class="cf-intro-main-img">
           
           <!-- Clinical Director Floating Badge -->
           <div class="cf-intro-director-card">
-            <img src="{% static 'main/img/subash.jpeg' %}" alt="Dr. Subash Banjade" class="cf-director-avatar" style="object-fit: cover;">
+            <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental Specialist Team" class="cf-director-avatar" style="object-fit: cover;">
             <div class="cf-director-info">
-              <h6>Dr. Subash Banjade</h6>
+              <h6>Niko Dental Specialist Team</h6>
               <small>{% trans "BDS, Senior Dental Surgeon" %}</small>
               <div class="text-muted" style="font-size: 0.72rem;">{% trans "NMC Reg. #32524 • Clinical Director" %}</div>
             </div>
@@ -1271,7 +1271,7 @@
   </div>
 </section>
 
-<!-- 5. WHY PATIENTS CHOOSE CAREFIRST -->
+<!-- 5. WHY PATIENTS CHOOSE Niko Dental -->
 <section class="section-py bg-white">
   <div class="container">
     <div class="text-center mb-5">
@@ -1295,7 +1295,7 @@
             <span class="cf-std-num" style="font-size:1.1rem; font-weight:800; color:#0284C7;">01</span>
           </div>
           <h3 class="cf-pillar-title">{% trans "Senior Specialist Team" %}</h3>
-          <p class="cf-pillar-text">{% trans "Treatments led by Dr. Subash Banjade and NMC-certified specialists with extensive clinical experience in endodontics, prosthodontics, and implantology." %}</p>
+          <p class="cf-pillar-text">{% trans "Treatments led by Niko Dental Specialist Team and NMC-certified specialists with extensive clinical experience in endodontics, prosthodontics, and implantology." %}</p>
         </div>
       </div>
 
@@ -1491,7 +1491,7 @@
           </div>
           <div class="cf-video-content">
             <h3 class="cf-video-title">{{ video.title }}</h3>
-            <p class="cf-video-desc">{{ video.short_description|default:"Patient educational video guide from CareFirst." }}</p>
+            <p class="cf-video-desc">{{ video.short_description|default:"Patient educational video guide from Niko Dental." }}</p>
             <div class="cf-video-footer">
               <span class="cf-watch-link"><i class="bi bi-play-circle-fill"></i> {% trans "Watch Video" %}</span>
               <span class="cf-video-date">{{ video.published_date|date:"M d, Y" }}</span>
@@ -1626,7 +1626,7 @@
   </div>
 
 </div>
-<!-- 14. CAREFIRST SMILE REWARDS (NO-PORTAL PROMOTIONAL SECTION) -->
+<!-- 14. Niko Smile Rewards (NO-PORTAL PROMOTIONAL SECTION) -->
 {% include 'components/loyalty_promo_banner.html' %}
 <!-- 13. DYNAMIC LOCAL SEO FAQS -->
  

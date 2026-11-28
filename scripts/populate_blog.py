@@ -105,13 +105,13 @@ posts_data = [
         "reading_time_ne": "३ मिनेट पढाइ",
     },
     {
-        "title": "What to Expect During Your First Visit to Carefirst Dental Clinic",
-        "title_ne": "केयरफर्स्ट डेन्टल क्लिनिकमा पहिलो भ्रमणको क्रममा के अपेक्षा गर्ने?",
+        "title": "What to Expect During Your First Visit to Niko Dental and Health Care",
+        "title_ne": "निको डेन्टल एण्ड हेल्थ केयरमा पहिलो भ्रमणको क्रममा के अपेक्षा गर्ने?",
         "category": cats["General Dentistry"],
         "excerpt": "Nervous about your upcoming dental appointment? Here is a step-by-step breakdown of what happens during your first comprehensive exam.",
         "excerpt_ne": "दन्त परीक्षणका लागि आउँदै हुनुहुन्छ? पहिलो परामर्श र डिजिटल एक्स-रे परीक्षणको चरणबद्ध विवरण।",
-        "content": "<p>From digital RVG imaging to personalized treatment discussions with Dr. Subash Banjade, your comfort is always our first priority...</p>",
-        "content_ne": "<p>डिजिटल आरभीजी एक्स-रे स्क्यानदेखि डा. सुभाष बन्जाडेसँगको व्यक्तिगत परामर्शसम्म, तपाईंको आराम र सुरक्षा हाम्रो पहिलो प्राथमिकता हो...</p>",
+        "content": "<p>From digital RVG imaging to personalized treatment discussions with Niko Dental Specialist Team, your comfort is always our first priority...</p>",
+        "content_ne": "<p>डिजिटल आरभीजी एक्स-रे स्क्यानदेखि निको डेन्टल विशेषज्ञ टोलीसँगको व्यक्तिगत परामर्शसम्म, तपाईंको आराम र सुरक्षा हाम्रो पहिलो प्राथमिकता हो...</p>",
         "is_featured": False,
         "is_popular": True,
         "reading_time": "5 min read",
@@ -137,7 +137,7 @@ for p in posts_data:
             'reading_time': p['reading_time'],
             'reading_time_en': p['reading_time'],
             'reading_time_ne': p['reading_time_ne'],
-            'author': "CareFirst Specialist Dental Team",
+            'author': "Niko Dental Specialist Dental Team",
             'is_published': True,
         }
     )

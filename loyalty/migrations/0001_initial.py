@@ -21,9 +21,9 @@ class Migration(migrations.Migration):
             name='LoyaltyProgram',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(default='CareFirst Smile Rewards', max_length=150, verbose_name='Program Name')),
-                ('name_en', models.CharField(default='CareFirst Smile Rewards', max_length=150, null=True, verbose_name='Program Name')),
-                ('name_ne', models.CharField(default='CareFirst Smile Rewards', max_length=150, null=True, verbose_name='Program Name')),
+                ('name', models.CharField(default='Niko Smile Rewards', max_length=150, verbose_name='Program Name')),
+                ('name_en', models.CharField(default='Niko Smile Rewards', max_length=150, null=True, verbose_name='Program Name')),
+                ('name_ne', models.CharField(default='Niko Smile Rewards', max_length=150, null=True, verbose_name='Program Name')),
                 ('tagline', models.CharField(default='Your care deserves a little extra.', max_length=255, verbose_name='Program Tagline')),
                 ('tagline_en', models.CharField(default='Your care deserves a little extra.', max_length=255, null=True, verbose_name='Program Tagline')),
                 ('tagline_ne', models.CharField(default='Your care deserves a little extra.', max_length=255, null=True, verbose_name='Program Tagline')),

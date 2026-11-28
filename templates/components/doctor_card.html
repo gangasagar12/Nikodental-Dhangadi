@@ -1,7 +1,7 @@
 {% load static i18n %}
 
 <style>
-  /* ── CareFirst Doctor Card ── */
+  /* ── Niko Dental Doctor Card ── */
   .cf-doctor-card {
     background: #FFFFFF;
     border-radius: 20px;
@@ -138,8 +138,6 @@
   <div class="cf-doc-photo-box">
     {% if doc.photo %}
       <img loading="lazy" src="{{ doc.photo.url }}" alt="{{ doc.display_name|default:doc.name }}">
-    {% elif "subash" in doc.name.lower %}
-      <img loading="lazy" src="{% static 'main/img/subash.jpeg' %}" alt="{{ doc.display_name|default:doc.name }}">
     {% else %}
       <div class="cf-doc-avatar-empty">
         <i class="bi bi-person-fill"></i>

@@ -5,9 +5,9 @@ def get_whatsapp_template(patient_name):
     """
     Returns the bilingual message template with the patient name inserted.
     """
-    return f"""Hello {patient_name}, thank you for contacting *Carefirst Dental Clinic*. We have received your appointment/request successfully. Our team will contact you shortly.
+    return f"""Hello {patient_name}, thank you for contacting *Niko Dental and Health Care*. We have received your appointment/request successfully. Our team will contact you shortly.
 
-नमस्ते {patient_name}, *Carefirst Dental Clinic* मा सम्पर्क गर्नु भएकोमा धन्यवाद। तपाईंको अपोइन्टमेन्ट/अनुरोध सफलतापूर्वक प्राप्त भएको छ। हाम्रो टोलीले चाँडै तपाईंलाई सम्पर्क गर्नेछ।"""
+नमस्ते {patient_name}, *Niko Dental and Health Care* मा सम्पर्क गर्नु भएकोमा धन्यवाद। तपाईंको अपोइन्टमेन्ट/अनुरोध सफलतापूर्वक प्राप्त भएको छ। हाम्रो टोलीले चाँडै तपाईंलाई सम्पर्क गर्नेछ।"""
 
 def is_valid_phone(phone_number):
     """

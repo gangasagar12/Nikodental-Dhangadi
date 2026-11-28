@@ -32,7 +32,7 @@ def generate_reward_reference():
 class LoyaltyProgram(models.Model):
     """
     Configurable Loyalty & Rewards Program rules.
-    Default: CareFirst Smile Rewards (3 completed treatments -> 10% OFF reward valid for 60 days).
+    Default: Niko Smile Rewards (3 completed treatments -> 10% OFF reward valid for 60 days).
     """
     REWARD_TYPE_CHOICES = [
         ('percentage', _('Percentage Discount (e.g. 10% OFF)')),
@@ -40,7 +40,7 @@ class LoyaltyProgram(models.Model):
         ('free_service', _('Free Preventive Service / Checkup')),
     ]
 
-    name = models.CharField(max_length=150, default="CareFirst Smile Rewards", verbose_name=_("Program Name"))
+    name = models.CharField(max_length=150, default="Niko Smile Rewards", verbose_name=_("Program Name"))
     tagline = models.CharField(max_length=255, default="Your care deserves a little extra.", verbose_name=_("Program Tagline"))
     description = models.TextField(
         blank=True,
@@ -142,7 +142,7 @@ class LoyaltyProgram(models.Model):
         program = cls.objects.filter(is_active=True).first()
         if not program:
             program = cls.objects.create(
-                name="CareFirst Smile Rewards",
+                name="Niko Smile Rewards",
                 tagline="Your care deserves a little extra.",
                 required_completed_treatments=3,
                 reward_type='percentage',

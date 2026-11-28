@@ -30,7 +30,7 @@ def get_treatment_reviews(treatment_name: Optional[str] = None) -> List[Dict[str
         reviews.append({
             'author': g.author_name,
             'rating': f"{g.rating}★",
-            'treatment': "CareFirst Patient Review",
+            'treatment': "Niko Dental Patient Review",
             'text': g.review_text,
             'source': 'Google Verified Review'
         })

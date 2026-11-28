@@ -70,7 +70,7 @@ def generate_whatsapp_templates(appointment, request=None) -> dict:
     date_str = appointment.preferred_date.strftime("%A, %B %d, %Y") if appointment.preferred_date else "Scheduled Date"
     time_str = appointment.get_preferred_time_display() if hasattr(appointment, 'get_preferred_time_display') else appointment.preferred_time or "Flexible"
     service_name = appointment.service.title if appointment.service else (appointment.get_treatment_display() if hasattr(appointment, 'get_treatment_display') else "Dental Consultation")
-    doctor_name = f"Dr. {appointment.doctor.name}" if appointment.doctor else "CareFirst Senior Consultant"
+    doctor_name = f"Dr. {appointment.doctor.name}" if appointment.doctor else "Niko Dental Senior Consultant"
 
     # 1. BOOKING CONFIRMATION TEMPLATE
     confirmation_msg = (
@@ -123,7 +123,7 @@ def generate_whatsapp_templates(appointment, request=None) -> dict:
     inquiry_msg = (
         f"👋 *Greeting from {CLINIC_NAME}*\n\n"
         f"Hello *{patient_name}*,\n"
-        f"Thank you for contacting CareFirst Dental Clinic in Shankhamul, Kathmandu regarding *{service_name}*.\n\n"
+        f"Thank you for contacting Niko Dental and Health Care in Campus Chowk, Dhangadhi regarding *{service_name}*.\n\n"
         f"How can our clinical reception team assist you today?\n"
         f"📞 Phone: {CLINIC_PHONE} | {CLINIC_LANDLINE}\n"
         f"📍 Location: {GOOGLE_MAPS_URL}\n\n"

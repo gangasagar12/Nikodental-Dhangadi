@@ -13,12 +13,12 @@ def compile_all():
 
     po = polib.pofile(str(po_path), encoding='utf-8')
     po.metadata = {
-        'Project-Id-Version': 'CareFirst Dental 1.0',
-        'Report-Msgid-Bugs-To': 'info@carefirst.com',
+        'Project-Id-Version': 'Niko Dental and Health Care 1.0',
+        'Report-Msgid-Bugs-To': 'info@Niko Dental.com',
         'POT-Creation-Date': '2026-08-19 10:20+0545',
         'PO-Revision-Date': '2026-08-19 10:20+0545',
-        'Last-Translator': 'CareFirst AI Translator <info@carefirst.com>',
-        'Language-Team': 'Nepali <ne@carefirst.com>',
+        'Last-Translator': 'Niko Dental AI Translator <info@Niko Dental.com>',
+        'Language-Team': 'Nepali <ne@Niko Dental.com>',
         'Language': 'ne',
         'MIME-Version': '1.0',
         'Content-Type': 'text/plain; charset=UTF-8',

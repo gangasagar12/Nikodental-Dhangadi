@@ -6,16 +6,16 @@ import ssl
 sys.stdout.reconfigure(encoding='utf-8')
 
 urls = [
-    'https://carefirstdental.org/en/',
-    'https://carefirstdental.org/ne/',
-    'https://carefirstdental.org/en/about/',
-    'https://carefirstdental.org/ne/about/',
-    'https://carefirstdental.org/en/about/doctors/',
-    'https://carefirstdental.org/ne/about/doctors/',
-    'https://carefirstdental.org/en/services/',
-    'https://carefirstdental.org/ne/services/',
-    'https://carefirstdental.org/en/contact/',
-    'https://carefirstdental.org/ne/contact/',
+    'https://nikodental.org/en/',
+    'https://nikodental.org/ne/',
+    'https://nikodental.org/en/about/',
+    'https://nikodental.org/ne/about/',
+    'https://nikodental.org/en/about/doctors/',
+    'https://nikodental.org/ne/about/doctors/',
+    'https://nikodental.org/en/services/',
+    'https://nikodental.org/ne/services/',
+    'https://nikodental.org/en/contact/',
+    'https://nikodental.org/ne/contact/',
 ]
 
 ctx = ssl._create_unverified_context()

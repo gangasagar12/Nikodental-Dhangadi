@@ -35,7 +35,7 @@
     referrer: document.referrer || '',
     chatUsed: false,
     estimatorUsed: false,
-    sessionId: localStorage.getItem('carefirst_chat_session') || ('cf-sess-' + Math.random().toString(36).substring(2, 12))
+    sessionId: localStorage.getItem('Niko Dental_chat_session') || ('cf-sess-' + Math.random().toString(36).substring(2, 12))
   };
 
   // Helper: Cookie getter

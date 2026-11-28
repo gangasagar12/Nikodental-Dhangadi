@@ -14,8 +14,7 @@ from main.models import Doctor, SEOFAQ, Testimonial, SiteSettings, AboutPageSett
 
 print("=== DOCTORS ===")
 for d in Doctor.objects.all():
-    if "subash" in d.name.lower():
-        print(">>> FOUND SUBASH BANJADE:")
+    print(f"ID: {d.id}, Name: {d.name}")
         print(f"ID: {d.id}, Name: {d.name}")
         print(f"NMC: {d.nmc_number}")
         print(f"Qualifications: {d.qualifications}")

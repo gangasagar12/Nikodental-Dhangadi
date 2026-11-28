@@ -44,7 +44,7 @@ class Migration(migrations.Migration):
             name='ChatMessage',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('role', models.CharField(choices=[('user', 'Patient / Visitor'), ('assistant', 'CareFirst Assistant'), ('system', 'System Safety / Notification')], default='user', max_length=20)),
+                ('role', models.CharField(choices=[('user', 'Patient / Visitor'), ('assistant', 'Niko Dental Assistant'), ('system', 'System Safety / Notification')], default='user', max_length=20)),
                 ('content', models.TextField(help_text='Message body (safe sanitized markdown or text)')),
                 ('intent', models.CharField(blank=True, db_index=True, help_text='Detected intent category', max_length=100)),
                 ('quick_actions', models.JSONField(blank=True, default=list, help_text='List of quick suggestion action buttons')),

@@ -33,7 +33,7 @@ class HumanVerifiedLoyaltyWorkflowTestCase(TestCase):
             is_staff=True
         )
         self.program = LoyaltyProgram.objects.create(
-            name="CareFirst Smile Rewards",
+            name="Niko Smile Rewards",
             tagline="Your care deserves a little extra.",
             required_completed_treatments=3,
             reward_type='percentage',

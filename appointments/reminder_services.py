@@ -34,7 +34,7 @@ def send_24h_appointment_reminder_email(appointment, request=None) -> bool:
     date_str = appointment.preferred_date.strftime("%A, %B %d, %Y") if appointment.preferred_date else "Tomorrow"
     time_str = appointment.get_preferred_time_display() if hasattr(appointment, 'get_preferred_time_display') else appointment.preferred_time or "Flexible"
     service_name = appointment.service.title if appointment.service else (appointment.get_treatment_display() if hasattr(appointment, 'get_treatment_display') else "Dental Treatment")
-    doctor_name = f"Dr. {appointment.doctor.name}" if appointment.doctor else "CareFirst Specialist"
+    doctor_name = f"Dr. {appointment.doctor.name}" if appointment.doctor else "Niko Dental Specialist"
 
     subject = f"⏰ 24-Hour Reminder: Your Dental Visit Tomorrow at {CLINIC_NAME} (ID: {booking_id})"
     from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Info@nikodental.com.np')

@@ -30,7 +30,7 @@ class OllamaProvider(BaseAIProvider):
         
         context_str = ""
         if context:
-            context_str = f"\n[VERIFIED CAREFIRST DATABASE CONTEXT]:\n{json.dumps(context, indent=2)}\n"
+            context_str = f"\n[VERIFIED Niko Dental DATABASE CONTEXT]:\n{json.dumps(context, indent=2)}\n"
 
         messages.append({
             "role": "user",

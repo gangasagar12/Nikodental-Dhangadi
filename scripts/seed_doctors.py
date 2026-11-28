@@ -14,13 +14,13 @@ def seed_doctors():
 
     doctors_data = [
         {
-            "name": "Subash Banjade",
+            "name": "Niko Dental Specialist Team",
             "designation": "Clinical Director & Senior Dental Surgeon",
             "specialty": "general",
             "qualifications": "BDS (KU), NMC #32524, Advanced Endodontics Fellow",
             "nmc_number": "32524",
             "experience_years": 6,
-            "bio": "Dr. Subash Banjade is the Clinical Director at Niko Dental and Health Care. Dedicated to ethical, patient-centric oral healthcare, he specializes in painless microscopic root canal therapy, aesthetic restorations, and comprehensive dental surgery with hospital-grade sterilization protocols.",
+            "bio": "Niko Dental Specialist Team is the Clinical Director at Niko Dental and Health Care. Dedicated to ethical, patient-centric oral healthcare, he specializes in painless microscopic root canal therapy, aesthetic restorations, and comprehensive dental surgery with hospital-grade sterilization protocols.",
             "certifications": "Certified in Advanced Rotary Endodontics\nCertified in Aesthetic Restorative Dentistry\nMember of Nepal Dental Association (NDA)",
             "languages": "English, Nepali, Hindi",
             "order": 1,

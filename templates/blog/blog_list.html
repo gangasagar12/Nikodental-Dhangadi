@@ -269,7 +269,7 @@
 {% block content %}
 
 <!-- 1. HERO BANNER -->
-<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(5, 18, 36, 0.88) 0%, rgba(11, 37, 69, 0.80) 60%, rgba(3, 85, 135, 0.72) 100%), url('{% static "carefirst-gallery/clinic-gallery1.jpeg" %}') center/cover no-repeat;">
+<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(5, 18, 36, 0.88) 0%, rgba(11, 37, 69, 0.80) 60%, rgba(3, 85, 135, 0.72) 100%), url('{% static "niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp" %}') center/cover no-repeat;">
   <div class="hero-inner container">
     <nav aria-label="breadcrumb" class="mb-3">
       <ol class="breadcrumb justify-content-center mb-0">
@@ -313,7 +313,7 @@
           {% if featured_post.featured_image %}
           <img loading="lazy" src="{{ featured_post.featured_image.url }}" alt="{{ featured_post.title }}" class="cf-featured-img">
           {% else %}
-          <img loading="lazy" src="{% static 'images/carefirst_clinic_operatory_treatment.jpg' %}" alt="{{ featured_post.title }}" class="cf-featured-img">
+          <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="{{ featured_post.title }}" class="cf-featured-img">
           {% endif %}
         </div>
         <div class="col-lg-5">
@@ -356,7 +356,7 @@
                   {% if post.featured_image %}
                   <img loading="lazy" src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="cf-blog-thumb">
                   {% else %}
-                  <img loading="lazy" src="{% static 'images/carefirst_clinic_operatory_treatment.jpg' %}" alt="{{ post.title }}" class="cf-blog-thumb">
+                  <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="{{ post.title }}" class="cf-blog-thumb">
                   {% endif %}
                 </a>
               </div>
@@ -419,7 +419,7 @@
               {% if pop.featured_image %}
               <img loading="lazy" src="{{ pop.featured_image.url }}" alt="{{ pop.title }}" class="cf-pop-thumb">
               {% else %}
-              <img loading="lazy" src="{% static 'images/carefirst_clinic_operatory_treatment.jpg' %}" alt="{{ pop.title }}" class="cf-pop-thumb">
+              <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="{{ pop.title }}" class="cf-pop-thumb">
               {% endif %}
             </a>
             <div>
@@ -452,7 +452,7 @@
   <div class="cta-inner container text-center py-5">
     <h2 class="mb-3 text-white fw-bold">{% trans "Have Questions About Your Dental Health?" %}</h2>
     <p class="text-white-50 mb-4 mx-auto" style="max-width: 680px; font-size: 1.1rem;">
-      {% trans "Schedule a personalized consultation with Dr. Subash Banjade and our certified specialist team." %}
+      {% trans "Schedule a personalized consultation with Niko Dental Specialist Team and our certified specialist team." %}
     </p>
     <div class="d-flex gap-3 justify-content-center flex-wrap">
       <a href="{% url 'main:contact' %}#appointment" class="btn btn-light btn-lg rounded-pill px-5 fw-bold text-dark shadow">

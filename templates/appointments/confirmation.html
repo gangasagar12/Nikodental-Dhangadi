@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
-{% block title %}{% trans "Appointment Confirmation" %} — {{ appointment.display_booking_id }} | CareFirst Dental Clinic{% endblock %}
+{% block title %}{% trans "Appointment Confirmation" %} — {{ appointment.display_booking_id }} | Niko Dental and Health Care{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main/css/appointment_funnel.css' %}?v=2.0">
@@ -264,7 +264,7 @@
           <div class="cf-qr-box shadow-sm sticky-top" style="top: 2rem;">
             <span class="text-muted small text-uppercase fw-bold d-block mb-2">{% trans "Digital Verification Pass" %}</span>
             <div class="p-2 bg-white rounded-3 d-inline-block shadow-sm mb-3">
-              <img src="{{ qr_code_base64 }}" alt="CareFirst Appointment QR Code" class="img-fluid" style="width: 160px; height: 160px;">
+              <img src="{{ qr_code_base64 }}" alt="Niko Dental Appointment QR Code" class="img-fluid" style="width: 160px; height: 160px;">
             </div>
             <p class="small text-muted mb-3" style="line-height: 1.4;">
               {% trans "Please keep this confirmation and show the Booking ID or QR code when visiting the clinic." %}

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="{% static 'main/css/about.css' %}?v=5">
 <style>
   /* ==========================================================================
-     CareFirst Dental Clinic - Premium Modern About Page Stylesheet
+     Niko Dental and Health Care - Premium Modern About Page Stylesheet
      ========================================================================== */
   
   :root {
@@ -426,7 +426,7 @@
     pointer-events: none;
   }
 
-  /* 6. WHY CHOOSE CAREFIRST */
+  /* 6. WHY CHOOSE Niko Dental */
   .why-choose-card {
     background: #FFFFFF;
     border-radius: 18px;
@@ -504,7 +504,7 @@
     left: 0;
     bottom: 0;
     width: 52%;
-    background: url('{% static "main/img/subash.jpeg" %}') top center/cover no-repeat;
+    background: url('{% static "main/img/niko-logo-emblem.png" %}') top center/cover no-repeat;
     z-index: 1;
   }
   .cf-leadership-overlay {
@@ -618,7 +618,7 @@
         <!-- Hero Image Right -->
         <div class="col-lg-6">
           <div class="position-relative rounded-4 overflow-hidden shadow-lg border" style="border-color: rgba(56, 189, 248, 0.4) !important; min-height: 420px; max-height: 480px;">
-            <img src="{% static 'images/carefirst_clinic_operatory_treatment.jpg' %}" alt="CareFirst Dental Clinic Shankhamul" class="w-100 h-100 object-fit-cover">
+            <img src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="Niko Dental and Health Care Campus Chowk, Dhangadhi" class="w-100 h-100 object-fit-cover">
           </div>
         </div>
 
@@ -647,7 +647,7 @@
               {% trans "Niko Dental and Health Care was founded with a simple belief: every patient deserves respectful, ethical, and personalized dental care. What began as a vision to create a patient-first dental practice has grown into a trusted multispecialty clinic serving families across Dhangadhi and surrounding areas." %}
             </p>
             <p class="cf-body-text mb-0">
-              {% trans "Led by Dr. Subash Banjade and supported by senior consultant doctors, CareFirst combines professional expertise with compassionate care, helping patients feel informed, comfortable, and confident throughout their dental journey." %}
+              {% trans "Led by Niko Dental Specialist Team and supported by senior consultant doctors, Niko Dental combines professional expertise with compassionate care, helping patients feel informed, comfortable, and confident throughout their dental journey." %}
             </p>
           </div>
         </div>
@@ -673,7 +673,7 @@
           <div class="clinic-info-pill">
             <div class="clinic-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
             <div>
-              <strong class="d-block text-dark" style="font-size: 0.95rem;">{% trans "Shankhamul-31" %}</strong>
+              <strong class="d-block text-dark" style="font-size: 0.95rem;">{% trans "Campus Chowk, Dhangadhi" %}</strong>
               <small class="text-muted">{% trans "Kathmandu 44600" %}</small>
             </div>
           </div>
@@ -888,7 +888,7 @@
 
 
   <!-- =========================================================================
-       6. WHY CHOOSE CAREFIRST? (Trust Feature Grid)
+       6. WHY CHOOSE Niko Dental? (Trust Feature Grid)
        ========================================================================= -->
   <section class="about-section-py bg-light">
     <div class="container">
@@ -897,7 +897,7 @@
         <div class="cf-eyebrow-badge">
           {% trans "PATIENT ADVANTAGES" %}
         </div>
-        <h2 class="cf-section-title">{% trans "Why Choose CareFirst?" %}</h2>
+        <h2 class="cf-section-title">{% trans "Why Choose Niko Dental?" %}</h2>
       </div>
 
       <div class="row g-4">
@@ -933,7 +933,7 @@
           <div class="why-choose-card h-100 d-flex flex-column">
             <div class="why-icon-circle" style="font-size:1.1rem; font-weight:800; color:#0284C7;">04</div>
             <h4 class="cf-card-title mb-2">{% trans "Convenient Kathmandu Location" %}</h4>
-            <p class="cf-card-desc mb-0">{% trans "Easily accessible at Pragatinagar Road, Shankhamul (near New Baneshwor)." %}</p>
+            <p class="cf-card-desc mb-0">{% trans "Easily accessible at Pragatinagar Road, Campus Chowk, Dhangadhi (near New Baneshwor)." %}</p>
           </div>
         </div>
 
@@ -1026,7 +1026,7 @@
 
 
   <!-- =========================================================================
-       8. MEET OUR LEAD DENTIST (Dr. Subash Banjade)
+       8. MEET OUR LEAD DENTIST (Niko Dental Specialist Team)
        ========================================================================= -->
   <section class="about-section-py bg-light">
     <div class="container">
@@ -1045,19 +1045,19 @@
               {% trans "CLINICAL LEADERSHIP" %}
             </div>
             
-            <h2 class="cf-section-title mb-1">{% trans "Dr. Subash Banjade" %}</h2>
+            <h2 class="cf-section-title mb-1">{% trans "Niko Dental Specialist Team" %}</h2>
             <p class="fw-bold text-primary mb-3" style="font-size: 1.15rem;">
-              {% trans "Dental Surgeon & Clinical Director" %}
-              <span class="badge bg-success ms-2 small">{% if request.LANGUAGE_CODE == 'ne' %}BDS, NMC #३२५२४{% else %}BDS, NMC #32524{% endif %}</span>
+              {% trans "Senior Dental Surgeons & Clinical Specialists" %}
+              <span class="badge bg-success ms-2 small">{% if request.LANGUAGE_CODE == 'ne' %}एनएमसी प्रमाणित विशेषज्ञहरू{% else %}NMC Certified Specialists{% endif %}</span>
             </p>
             
             <p class="cf-body-text mb-4" style="color: #334155; line-height: 1.8;">
-              {% trans "Dr. Subash Banjade leads CareFirst Dental Clinic with a deep commitment to ethical dentistry, patient education, and clinical precision. Supported by a team of senior consultant doctors across different dental specialties, Dr. Subash ensures every patient receives attentive, comfortable, and personalized care." %}
+              {% trans "Niko Dental Specialist Team leads Niko Dental and Health Care with a deep commitment to ethical dentistry, patient education, and clinical precision. Supported by experienced consultant doctors across different dental specialties, our team ensures every patient receives attentive, comfortable, and personalized care." %}
             </p>
 
             <div class="d-flex flex-wrap gap-3">
               <a href="{% url 'main:contact' %}#appointment" class="cf-btn-primary">
-                </i> {% trans "Book Consultation with Dr. Subash" %}
+                </i> {% trans "Book Consultation with Specialist Team" %}
               </a>
               <a href="{% url 'main:doctors' %}" class="cf-btn-secondary">
                 {% trans "Meet Our Dental Team" %} 
@@ -1120,12 +1120,12 @@
         <div class="accordion-item">
           <h3 class="accordion-header" id="headingOne">
             <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-              {% trans "Where is CareFirst Dental Clinic located?" %}
+              {% trans "Where is Niko Dental and Health Care located?" %}
             </button>
           </h3>
           <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#aboutFaqAccordion">
             <div class="accordion-body">
-              {% trans "CareFirst Dental Clinic is located at Pragatinagar Road, Shankhamul-31, Kathmandu 44600 (easily accessible from New Baneshwor and surrounding Kathmandu areas)." %}
+              {% trans "Niko Dental and Health Care is located at Campus Chowk, Campus Road, Dhangadhi 10900 44600 (easily accessible from New Baneshwor and surrounding Kathmandu areas)." %}
             </div>
           </div>
         </div>

@@ -313,8 +313,8 @@ class AboutPageSettings(models.Model):
         return "About Page Settings"
 
 class Branch(models.Model):
-    name = models.CharField(max_length=150, help_text="e.g. Shankhamul Central Clinic")
-    location = models.CharField(max_length=200, help_text="e.g. Shankhamul-31, Kathmandu")
+    name = models.CharField(max_length=150, help_text="e.g. Campus Chowk, Dhangadhi Central Clinic")
+    location = models.CharField(max_length=200, help_text="e.g. Campus Chowk, Dhangadhi")
     image = models.ImageField(upload_to='branches/', blank=True, null=True)
     short_description = models.TextField(blank=True)
     map_url = models.URLField(blank=True)
@@ -373,7 +373,7 @@ class Testimonial(models.Model):
     photo = models.ImageField(upload_to='testimonials/', blank=True, null=True, help_text="Patient portrait or clinical transformation image")
     review = models.TextField(help_text="Patient quote or story excerpt")
     initial_concern = models.TextField(blank=True, help_text="Patient's initial dental concern/problem")
-    clinical_journey = models.TextField(blank=True, help_text="Procedure performed by Dr. Subash Banjade and clinical team")
+    clinical_journey = models.TextField(blank=True, help_text="Procedure performed by Niko Dental Specialist Team and clinical team")
     outcome = models.TextField(blank=True, help_text="Final aesthetic and clinical outcome")
     tag_color = models.CharField(max_length=50, choices=TAG_COLOR_CHOICES, default='default', help_text="Badge color styling")
     rating = models.PositiveSmallIntegerField(default=5)
@@ -410,7 +410,7 @@ class Testimonial(models.Model):
             return "विस्तृत डिजिटल परीक्षण पश्चात् डा. सुवास बन्जाडे (BDS, NMC #३२५२४) र स्वास्थ्य टोलीद्वारा आधुनिक तथा दुखाइरहित उपचार सम्पन्न गरियो।"
         if self.clinical_journey:
             return self.clinical_journey
-        return f"Comprehensive digital evaluation followed by painless, state-of-the-art procedure performed by Dr. Subash Banjade (BDS, NMC #32524)."
+        return f"Comprehensive digital evaluation followed by painless, state-of-the-art procedure performed by Niko Dental Specialist Team (BDS, NMC #32524)."
 
     def get_outcome(self):
         from django.utils.translation import get_language
@@ -434,7 +434,7 @@ class Testimonial(models.Model):
             return '/static/main/img/clinic/whitening_story.jpg'
         elif 'veneer' in t_lower or 'makeover' in t_lower or 'rehab' in t_lower:
             return '/static/main/img/clinic/smile_makeover_story.jpg'
-        return '/static/images/carefirst_clinic_operatory_treatment.jpg'
+        return '/static/niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp'
 
 
 class ClinicGallery(models.Model):

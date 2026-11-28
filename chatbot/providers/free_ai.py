@@ -31,7 +31,7 @@ class FreeAIProvider(BaseAIProvider):
 
         context_str = ""
         if context:
-            context_str = f"\n[CAREFIRST CLINIC & DATABASE CONTEXT]:\n{json.dumps(context, indent=2)}\n"
+            context_str = f"\n[NIKO DENTAL CLINIC & DATABASE CONTEXT]:\n{json.dumps(context, indent=2)}\n"
 
         messages.append({
             "role": "user",
@@ -51,7 +51,7 @@ class FreeAIProvider(BaseAIProvider):
                 data=json.dumps(payload).encode('utf-8'),
                 headers={
                     'Content-Type': 'application/json',
-                    'User-Agent': 'CareFirstDentalAI/1.0'
+                    'User-Agent': 'nikodentalAI/1.0'
                 },
                 method='POST'
             )
@@ -70,7 +70,7 @@ class FreeAIProvider(BaseAIProvider):
             simple_endpoint = f"https://text.pollinations.ai/{urllib.parse.quote(prompt)}?system={urllib.parse.quote(system_prompt[:500])}"
             req = urllib.request.Request(
                 simple_endpoint,
-                headers={'User-Agent': 'CareFirstDentalAI/1.0'},
+                headers={'User-Agent': 'nikodentalAI/1.0'},
                 method='GET'
             )
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:

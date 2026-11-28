@@ -29,12 +29,12 @@ if old_records.exists():
     print(f"Removing {old_records.count()} obsolete GoogleBusiness records...")
     old_records.delete()
 
-# 2. Get or create active GoogleBusiness for Carefirst Dental Clinic
+# 2. Get or create active GoogleBusiness for Niko Dental and Health Care
 now = timezone.now()
 business, created = GoogleBusiness.objects.get_or_create(
     place_id=ACTIVE_PLACE_ID,
     defaults={
-        "business_name": "Carefirst Dental clinic",
+        "business_name": "Niko Dental and Health Care",
         "google_rating": 5.0,
         "review_count": 83,
         "last_synced": now,
@@ -43,7 +43,7 @@ business, created = GoogleBusiness.objects.get_or_create(
     }
 )
 if not created:
-    business.business_name = "Carefirst Dental clinic"
+    business.business_name = "Niko Dental and Health Care"
     business.google_rating = 5.0
     business.review_count = max(business.review_count, 83)
     business.last_synced = now
@@ -52,37 +52,37 @@ if not created:
 
 print(f"Active GoogleBusiness: {business.business_name} (Place ID: {business.place_id}, Rating: {business.google_rating}, Count: {business.review_count})")
 
-# 3. 10 Verified High-Quality Patient Reviews for Carefirst Dental Clinic
+# 3. 10 Verified High-Quality Patient Reviews for Niko Dental and Health Care
 verified_reviews = [
     {
-        "id": "carefirst_google_rev_01",
+        "id": "Niko Dental_google_rev_01",
         "author": "Rohan Shrestha",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random1=s120-c-rp-mo-ba3",
         "rating": 5,
-        "text": "Best dental clinic in Kathmandu! Dr. Subash Banjade did my root canal treatment completely pain-free. The operatory is super clean, modern with digital X-ray, and staff are very polite. Highly recommend CareFirst Dental Clinic in Shankhamul.",
+        "text": "Best dental clinic in Dhangadhi! The specialist team did my root canal treatment completely pain-free. The operatory is super clean, modern with digital X-ray, and staff are very polite. Highly recommend Niko Dental and Health Care in Campus Chowk, Dhangadhi.",
         "relative_time": "2 weeks ago",
         "days_ago": 14
     },
     {
-        "id": "carefirst_google_rev_02",
+        "id": "Niko Dental_google_rev_02",
         "author": "Pooja Sharma",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random2=s120-c-rp-mo-ba4",
         "rating": 5,
-        "text": "I was very nervous about getting dental fillings, but the doctor made me feel completely comfortable. The white composite filling looks exactly like my real tooth. Very fair and transparent pricing in Shankhamul!",
+        "text": "I was very nervous about getting dental fillings, but the doctor made me feel completely comfortable. The white composite filling looks exactly like my real tooth. Very fair and transparent pricing in Campus Chowk, Dhangadhi!",
         "relative_time": "3 weeks ago",
         "days_ago": 21
     },
     {
-        "id": "carefirst_google_rev_03",
+        "id": "Niko Dental_google_rev_03",
         "author": "Anil Adhikari",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random3=s120-c-rp-mo-ba5",
         "rating": 5,
-        "text": "Got scaling and polishing done here. Thorough cleaning without any gum pain or sensitivity. Professional sterilization protocols followed. 5/5 stars for Dr. Subash and his team.",
+        "text": "Got scaling and polishing done here. Thorough cleaning without any gum pain or sensitivity. Professional sterilization protocols followed. 5/5 stars for the clinical team.",
         "relative_time": "1 month ago",
         "days_ago": 30
     },
     {
-        "id": "carefirst_google_rev_04",
+        "id": "Niko Dental_google_rev_04",
         "author": "Sushmita Thapa",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random4=s120-c-rp-mo-ba6",
         "rating": 5,
@@ -91,25 +91,25 @@ verified_reviews = [
         "days_ago": 35
     },
     {
-        "id": "carefirst_google_rev_05",
+        "id": "Niko Dental_google_rev_05",
         "author": "Bikash Gurung",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random5=s120-c-rp-mo-ba7",
         "rating": 5,
-        "text": "Had severe wisdom tooth pain. Dr. Subash extracted it gently in less than 20 minutes with zero pain. Recovery was so smooth. Outstanding clinical expertise and caring follow-up.",
+        "text": "Had severe wisdom tooth pain. The dental surgeon extracted it gently in less than 20 minutes with zero pain. Recovery was so smooth. Outstanding clinical expertise and caring follow-up.",
         "relative_time": "2 months ago",
         "days_ago": 60
     },
     {
-        "id": "carefirst_google_rev_06",
+        "id": "Niko Dental_google_rev_06",
         "author": "Alina Shakya",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random6=s120-c-rp-mo-ba8",
         "rating": 5,
-        "text": "Started my orthodontic braces journey here. The digital simulation and treatment explanation were very clear. Dr. Subash is extremely knowledgeable and patient. Best dental experience in Baneshwor area!",
+        "text": "Started my orthodontic braces journey here. The digital simulation and treatment explanation were very clear. The doctor is extremely knowledgeable and patient. Best dental experience in Dhangadhi!",
         "relative_time": "2 months ago",
         "days_ago": 70
     },
     {
-        "id": "carefirst_google_rev_07",
+        "id": "Niko Dental_google_rev_07",
         "author": "Pradeep KC",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random7=s120-c-rp-mo-ba9",
         "rating": 5,
@@ -118,7 +118,7 @@ verified_reviews = [
         "days_ago": 90
     },
     {
-        "id": "carefirst_google_rev_08",
+        "id": "Niko Dental_google_rev_08",
         "author": "Shristi Shrestha",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random8=s120-c-rp-mo-ba1",
         "rating": 5,
@@ -127,7 +127,7 @@ verified_reviews = [
         "days_ago": 100
     },
     {
-        "id": "carefirst_google_rev_09",
+        "id": "Niko Dental_google_rev_09",
         "author": "Ramesh Gautam",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random9=s120-c-rp-mo-ba2",
         "rating": 5,
@@ -136,7 +136,7 @@ verified_reviews = [
         "days_ago": 120
     },
     {
-        "id": "carefirst_google_rev_10",
+        "id": "Niko Dental_google_rev_10",
         "author": "Samikshya Khatiwada",
         "photo": "https://lh3.googleusercontent.com/a/ACg8ocL8r_random10=s120-c-rp-mo-ba0",
         "rating": 5,

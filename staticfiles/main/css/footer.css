@@ -1,11 +1,11 @@
 /* ==========================================================================
-   CareFirst Dental Clinic - Footer Styling
+   Niko Dental and Health Care - Footer Styling
    ========================================================================== */
 
 .nd-footer {
-  background-color: var(--cf-navy, #0B2545);
-  background: linear-gradient(180deg, #0B2545 0%, #081C33 100%);
-  border-top: 4px solid var(--cf-primary, #0284C7);
+  background-color: var(--cf-navy, #0D1A31);
+  background: linear-gradient(180deg, #0D1A31 0%, #081426 100%);
+  border-top: 4px solid var(--cf-teal, #0D9488);
   color: #FFFFFF;
 }
 

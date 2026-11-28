@@ -29,7 +29,7 @@ def get_doctor_information(name_or_specialty: Optional[str] = None) -> List[Dict
             'experience_years': f"{doc.experience_years}+ years" if doc.experience_years else "Experienced",
             'certifications': doc.get_certifications_list(),
             'languages': doc.languages or "English, Nepali",
-            'bio': doc.bio or f"Dr. {doc.name} provides advanced, patient-first dental care at CareFirst Dental Clinic Kathmandu."
+            'bio': doc.bio or f"Dr. {doc.name} provides advanced, patient-first dental care at Niko Dental and Health Care Dhangadhi."
         })
 
     return doctors

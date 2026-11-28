@@ -10,7 +10,7 @@ from chatbot.services.intent_service import IntentService
 from chatbot.services.context_service import ContextService
 from chatbot.services.tool_service import ToolService
 from chatbot.providers import get_ai_provider
-from chatbot.prompts.system_prompt import CAREFIRST_SYSTEM_PROMPT
+from chatbot.prompts.system_prompt import NIKO_DENTAL_SYSTEM_PROMPT
 from chatbot.tools.appointment_tools import generate_whatsapp_link
 from main.models import Service, PricingCategory, PricingItem, Doctor, FAQ, SiteSettings
 
@@ -69,7 +69,7 @@ def sanitize_ai_response(content: str) -> str:
 
 class ChatService:
     """
-    CareFirst Dental AI Patient Assistant.
+    Niko Dental and Health Care AI Patient Assistant.
     Calls the live AI LLM model dynamically for all questions with real-time clinic database context.
     """
 
@@ -162,7 +162,7 @@ class ChatService:
         try:
             ai_resp = provider.generate_response(
                 prompt=cleaned_msg,
-                system_prompt=CAREFIRST_SYSTEM_PROMPT,
+                system_prompt=NIKO_DENTAL_SYSTEM_PROMPT,
                 context=tool_data,
                 history=history
             )
@@ -176,7 +176,7 @@ class ChatService:
                 fallback_prov = get_fallback_ai_provider()
                 ai_resp = fallback_prov.generate_response(
                     prompt=cleaned_msg,
-                    system_prompt=CAREFIRST_SYSTEM_PROMPT,
+                    system_prompt=NIKO_DENTAL_SYSTEM_PROMPT,
                     context=tool_data,
                     history=history
                 )
@@ -245,7 +245,7 @@ class ChatService:
                 'items': pricing.get('items', [])[:4],
                 'note': pricing.get('note')
             })
-            quick_actions = ["अपोइन्टमेन्ट लिनुहोस्", "ह्वाट्सएपमा बुझ्नुहोस्", "अन्य उपचारहरू"] if is_ne else ["Book Consultation", "WhatsApp CareFirst", "Other Treatments"]
+            quick_actions = ["अपोइन्टमेन्ट लिनुहोस्", "ह्वाट्सएपमा बुझ्नुहोस्", "अन्य उपचारहरू"] if is_ne else ["Book Consultation", "WhatsApp Niko Dental", "Other Treatments"]
 
         elif tool_data.get('current_treatment_details'):
             details = tool_data['current_treatment_details']

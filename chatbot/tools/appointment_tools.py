@@ -74,7 +74,7 @@ def validate_and_create_appointment(data: Dict[str, Any]) -> Dict[str, Any]:
             service=service_obj,
             treatment=service_obj.slug if service_obj else treatment_code,
             appointment_type='consultation',
-            message=f"[Booked via Ask CareFirst AI Assistant] {message}".strip(),
+            message=f"[Booked via Ask Niko Dental AI Assistant] {message}".strip(),
             status='new',
             chat_used=True,
             utm_source='ai_chatbot'
@@ -101,7 +101,7 @@ def validate_and_create_appointment(data: Dict[str, Any]) -> Dict[str, Any]:
             'preferred_date': preferred_date.strftime('%B %d, %Y'),
             'preferred_time': preferred_time or 'Flexible / Clinic To Confirm',
             'treatment': treatment or 'General Check-up',
-            'message': 'Your appointment request has been submitted. The CareFirst clinic team will contact you shortly to confirm your scheduled slot.'
+            'message': 'Your appointment request has been submitted. The NIKO DENTAL CLINIC team will contact you shortly to confirm your scheduled slot.'
         }
     except Exception as e:
         return {

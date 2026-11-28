@@ -43,7 +43,7 @@ class SafetyService:
                     is_safe=False,
                     category='security_prompt_injection',
                     response_override=(
-                        "Hello! I am Ask CareFirst, your AI Patient Assistant for CareFirst Dental Clinic. "
+                        "Hello! I am Ask Niko Dental, your AI Patient Assistant for Niko Dental and Health Care. "
                         "How can I assist you with your dental health, treatments, appointments, or questions today?"
                     ),
                     quick_actions=["Our Treatments", "Treatment Pricing", "Book Appointment", "Contact Clinic"]

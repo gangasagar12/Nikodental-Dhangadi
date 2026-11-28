@@ -42,7 +42,7 @@ class Conversation(models.Model):
 class ChatMessage(models.Model):
     ROLE_CHOICES = [
         ('user', _('Patient / Visitor')),
-        ('assistant', _('CareFirst Assistant')),
+        ('assistant', _('Niko Dental Assistant')),
         ('system', _('System Safety / Notification')),
     ]
 

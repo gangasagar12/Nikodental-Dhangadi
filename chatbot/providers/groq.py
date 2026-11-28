@@ -48,7 +48,7 @@ class GroqProvider(BaseAIProvider):
 
         context_str = ""
         if context:
-            context_str = f"\n[VERIFIED CAREFIRST CLINIC CONTEXT & REAL-TIME PRICING]:\n{json.dumps(context, indent=2, ensure_ascii=False)}\n"
+            context_str = f"\n[VERIFIED NIKO DENTAL CLINIC CONTEXT & REAL-TIME PRICING]:\n{json.dumps(context, indent=2, ensure_ascii=False)}\n"
 
         messages.append({
             "role": "user",
@@ -59,7 +59,7 @@ class GroqProvider(BaseAIProvider):
         headers = {
             'Authorization': f'Bearer {self.api_key}',
             'Content-Type': 'application/json',
-            'User-Agent': 'CareFirstDentalAI/1.0'
+            'User-Agent': 'nikodentalAI/1.0'
         }
 
         last_error = ""

@@ -134,13 +134,13 @@ def populate_all():
 
     print("\n--- 2. Updating Doctors ---")
     doctors_translations = {
-        "subash": {
-            "designation_en": "Clinical Director & Senior Dental Surgeon",
-            "designation_ne": "क्लिनिकल निर्देशक तथा वरिष्ठ दन्त शल्यचिकित्सक",
-            "qualifications_en": "BDS (KU), NMC #32524, Fellow in Advanced Endodontics",
-            "qualifications_ne": "बीडीएस (केयू), एनएमसी #३२५२४, एडभान्स्ड इन्डोडोन्टिक्स फेलो",
-            "bio_en": "Dr. Subash Banjade is a senior dental surgeon with extensive clinical expertise in painless root canal therapy, digital cosmetic smile design, and modern oral surgery. He leads CareFirst Dental Clinic with strict adherence to hospital-grade sterilization and patient-centric care.",
-            "bio_ne": "डा. सुभाष बन्जाडे दुखाइरहित रूट क्यानल उपचार, डिजिटल कस्मेटिक स्माइल डिजाइन र आधुनिक दन्त शल्यक्रियामा विशेष दक्षता हासिल गर्नुभएका वरिष्ठ दन्त चिकित्सक हुनुहुन्छ। उहाँले उच्च अस्पताल मापदण्डको स्टेरिलाइजेसन र बिरामीमैत्री सेवाका साथ केयरफर्स्ट डेन्टल क्लिनिकको नेतृत्व गरिरहनुभएको छ।"
+        "niko": {
+            "designation_en": "Senior Dental Surgeon & Specialist Team",
+            "designation_ne": "वरिष्ठ दन्त शल्यचिकित्सक तथा विशेषज्ञ टोली",
+            "qualifications_en": "BDS, NMC Certified, Advanced Clinical Care",
+            "qualifications_ne": "बीडीएस, एनएमसी प्रमाणित, उच्चस्तरीय क्लिनिकल सेवा",
+            "bio_en": "Niko Dental Specialist Team provides comprehensive dental care with extensive clinical expertise in painless root canal therapy, digital cosmetic smile design, and modern oral surgery in Campus Chowk, Dhangadhi.",
+            "bio_ne": "निको डेन्टल विशेषज्ञ टोली दुखाइरहित रूट क्यानल उपचार, डिजिटल कस्मेटिक स्माइल डिजाइन र आधुनिक दन्त शल्यक्रियामा विशेष दक्षताका साथ क्याम्पस चोक, धनगढीमा उत्कृष्ट सेवा प्रदान गर्दछ।"
         },
         "bijaya": {
             "designation_en": "Dental Surgeon & General Practitioner",
@@ -269,8 +269,6 @@ def populate_all():
                     "bio_en": trans["bio_en"],
                     "bio_ne": trans["bio_ne"]
                 }
-                if key == "subash":
-                    update_kwargs["nmc_number"] = "32524"
                 safe_update_model(Doctor.objects.filter(id=doc.id), **update_kwargs)
                 print(f"  [Doctor] Dr. {doc.name} updated in Nepali & English")
                 matched = True
@@ -285,7 +283,7 @@ def populate_all():
         "Zero Dental Anxiety": ("डररहित कोमल उपचार", "बिरामीको डर र चिन्ता हटाउन विशेष कोमल विधि र पेनलेस एनेस्थेसियाको प्रयोग।"),
         "Hospital-Grade Sterilization": ("अस्पताल मापदण्डको सरसफाइ", "क्लास-बी अटोक्लेभ र ६-चरणको कडा स्टेरिलाइजेसन विधिद्वारा १००% जीवाणुरहित वातावरण।"),
         "100% Transparent Fees": ("१००% पारदर्शी शुल्क", "कुनै लुकेको शुल्क नभएको, उपचार अघि नै लिखित शुल्क विवरण र सस्तो किस्ताबन्दी सुविधा।"),
-        "Prime Kathmandu Location": ("काठमाडौँको सुगम स्थान", "शंखमूल-३१ प्रगतिनगरमा पर्याप्त पार्किङसहित हप्ताको सातै दिन बिहान ७:३० देखि साँझ ७:३० सम्म खुला।")
+        "Prime Kathmandu Location": ("काठमाडौँको सुगम स्थान", "क्याम्पस चोक, धनगढी-३१ प्रगतिनगरमा पर्याप्त पार्किङसहित हप्ताको सातै दिन बिहान ७:३० देखि साँझ ७:३० सम्म खुला।")
     }
     for cv in CoreValue.objects.all():
         title_en = cv.title_en or cv.title
@@ -331,7 +329,7 @@ def populate_all():
     videos_translations = {
         "root canal": {
             "title_ne": "रूट क्यानल उपचारको क्रममा के हुन्छ? (3D प्रक्रिया गाइड)",
-            "short_desc_ne": "केयरफर्स्ट डेन्टल क्लिनिकमा माइक्रोस्कोपिक दुखाइरहित रूट क्यानल थेरापीको चरणबद्ध थ्रीडी प्रक्रिया।"
+            "short_desc_ne": "निको डेन्टल एण्ड हेल्थ केयरमा माइक्रोस्कोपिक दुखाइरहित रूट क्यानल थेरापीको चरणबद्ध थ्रीडी प्रक्रिया।"
         },
         "implants": {
             "title_ne": "डेन्टल इम्प्लान्टको सम्पूर्ण जानकारी: एउटा दाँतदेखि पूरै मुखसम्म",
@@ -355,7 +353,7 @@ def populate_all():
         },
         "brush": {
             "title_ne": "दाँत माझ्ने र फ्लस गर्ने सही तरिका: डाक्टरको दैनिक हेरचाह गाइड",
-            "short_desc_ne": "दैनिक २ मिनेट दाँत माझ्ने वैज्ञानिक तरिका र डा. सुभाष बन्जाडेद्वारा सिफारिस गरिएको फ्लसिङ सल्लाह।"
+            "short_desc_ne": "दैनिक २ मिनेट दाँत माझ्ने वैज्ञानिक तरिका र निको डेन्टल विशेषज्ञ टोलीद्वारा सिफारिस गरिएको फ्लसिङ सल्लाह।"
         },
         "wisdom": {
             "title_ne": "अक्कल दाँत (Wisdom Tooth) निकाल्ने कहिले आवश्यक हुन्छ र निको पार्ने सुझावहरू",
@@ -452,9 +450,9 @@ def populate_all():
                 name_ne=name_en
             )
 
-    # 8. Ensure Accurate Shankhamul-31 Clinic Location
+    # 8. Ensure Accurate Campus Chowk, Dhangadhi Clinic Location
     try:
-        from scripts.fix_clinic_location_shankhamul import fix_locations
+        from scripts.fix_clinic_location_Campus Chowk, Dhangadhi import fix_locations
         fix_locations()
     except Exception as e:
         print(f"Location sync notice: {e}")

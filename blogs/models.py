@@ -25,7 +25,7 @@ class Post(models.Model):
     featured_image = models.ImageField(upload_to='blogs/', blank=True, null=True)
     excerpt = models.TextField(max_length=500, help_text="A short summary of the post")
     content = models.TextField()
-    author = models.CharField(max_length=100, default="Carefirst Dental Clinic Team")
+    author = models.CharField(max_length=100, default="Niko Dental and Health Care Team")
     
     published_date = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)

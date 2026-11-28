@@ -977,7 +977,7 @@ def loyalty_reception(request):
     services = Service.objects.filter(is_active=True).order_by('order')
 
     context = {
-        'title': 'CareFirst Smile Rewards — Reception Desk',
+        'title': 'Niko Smile Rewards — Reception Desk',
         'active_page': 'loyalty',
         'active_tab': 'reception',
         'program': program,
@@ -1138,7 +1138,7 @@ def loyalty_rewards_list(request):
     rewards = paginator.get_page(page_number)
 
     context = {
-        'title': 'Rewards Audit Ledger — CareFirst Smile Rewards',
+        'title': 'Rewards Audit Ledger — Niko Smile Rewards',
         'active_page': 'loyalty',
         'active_tab': 'rewards',
         'rewards': rewards,
@@ -1174,14 +1174,14 @@ def loyalty_reward_cancel(request, pk):
 
 @user_passes_test(is_staff_user, login_url='/dashboard/login/')
 def loyalty_program_settings(request):
-    """Admin configuration UI for CareFirst Smile Rewards rules."""
+    """Admin configuration UI for Niko Smile Rewards rules."""
     program = LoyaltyProgram.get_active_program()
 
     if request.method == 'POST':
         form = LoyaltyProgramForm(request.POST, instance=program)
         if form.is_valid():
             form.save()
-            messages.success(request, "CareFirst Smile Rewards configuration updated successfully.")
+            messages.success(request, "Niko Smile Rewards configuration updated successfully.")
             return redirect('dashboard:loyalty_program')
     else:
         form = LoyaltyProgramForm(instance=program)
@@ -1285,7 +1285,7 @@ def loyalty_verification_queue(request):
     }
 
     context = {
-        'title': 'CareFirst Smile Rewards — Human Verification Desk',
+        'title': 'Niko Smile Rewards — Human Verification Desk',
         'active_page': 'loyalty',
         'active_tab': 'verification',
         'program': program,

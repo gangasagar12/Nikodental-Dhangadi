@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CareFirst Dental Clinic - AI Patient Assistant ("Ask CareFirst") UI
+   Niko Dental and Health Care - AI Patient Assistant ("Ask Niko Dental") UI
    Ultra-Modern Floating AI Widget (Left Aligned, Elevated & Levitating)
    ========================================================================== */
 
@@ -80,18 +80,18 @@
   color: #EF4444;
 }
 
-/* ── Ultra-Modern Levitating Floating Launcher ── */
+/* ── Ultra-Modern Levitating Floating Launcher (Niko Brand Gradient) ── */
 .cf-chat-launcher {
   position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  background: linear-gradient(135deg, #0B2545 0%, #0284C7 100%);
+  background: linear-gradient(135deg, #0D1A31 0%, #0583C2 55%, #0D9488 100%);
   color: #FFFFFF;
   padding: 10px 20px 10px 12px;
   border-radius: 50px;
   border: 1.5px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 14px 34px rgba(2, 132, 199, 0.35), 0 4px 12px rgba(8, 28, 51, 0.2);
+  box-shadow: 0 14px 34px rgba(13, 148, 136, 0.35), 0 4px 12px rgba(13, 26, 49, 0.2);
   cursor: pointer;
   pointer-events: auto !important;
   z-index: 1050;
@@ -105,13 +105,13 @@
 
 .cf-chat-launcher:hover {
   transform: translateY(-6px) scale(1.05) !important;
-  box-shadow: 0 20px 45px rgba(2, 132, 199, 0.5), 0 6px 16px rgba(8, 28, 51, 0.25);
-  background: linear-gradient(135deg, #0369A1 0%, #081C33 100%);
+  box-shadow: 0 20px 45px rgba(13, 148, 136, 0.5), 0 6px 16px rgba(13, 26, 49, 0.25);
+  background: linear-gradient(135deg, #081426 0%, #0369A1 50%, #0F766E 100%);
 }
 
 .cf-chat-launcher.is-open {
-  background: #081C33;
-  box-shadow: 0 8px 24px rgba(8, 28, 51, 0.3);
+  background: #0D1A31;
+  box-shadow: 0 8px 24px rgba(13, 26, 49, 0.3);
   animation: none;
 }
 
@@ -254,7 +254,7 @@
 
 /* ── Header ── */
 .cf-chat-header {
-  background: linear-gradient(135deg, #0B2545 0%, #081C33 100%);
+  background: linear-gradient(135deg, #0D1A31 0%, #081426 60%, #0583C2 100%);
   color: #FFFFFF;
   padding: 16px 20px;
   display: flex;
@@ -384,7 +384,7 @@
 }
 
 .cf-chat-msg-row.user .cf-chat-msg-bubble {
-  background: #0284C7;
+  background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
   color: #FFFFFF;
   border-bottom-right-radius: 4px;
 }

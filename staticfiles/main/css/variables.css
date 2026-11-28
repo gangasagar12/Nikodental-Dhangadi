@@ -1,23 +1,46 @@
 :root {
+  /* ==============================================================================
+     NIKO DENTAL AND HEALTH CARE DHANGADHI — OFFICIAL BRAND COLOR SYSTEM
+     Directly matched to the authentic Niko Dental Brand Logo:
+     - Medical Cyan-Blue (#0583C2): The Heart Emblem & Dental Plus
+     - Ocean Teal (#0D9488): The "Niko" Typography & Inner Swirl Cross
+     - Deep Obsidian Navy (#0D1A31): The "Dental" Typography & Primary Contrast
+     - Enamel White (#FFFFFF): The Central Clinical Tooth Icon
+     ============================================================================== */
 
-
-  /* 1. Primary Colors - Dental Sky/Azure Blue */
-  --cf-primary: #0284C7;
+  /* 1. Primary Colors — Medical Cyan-Blue (from Heart Emblem) */
+  --cf-primary: #0583C2;
   --cf-primary-dark: #0369A1;
   --cf-primary-deeper: #075985;
   --cf-primary-light: #E0F2FE;
   --cf-primary-subtle: #F0F9FF;
   --cf-primary-tint: #E0F2FE;
-  --cf-primary-glow: rgba(2, 132, 199, 0.22);
+  --cf-primary-glow: rgba(5, 131, 194, 0.25);
 
-  /* 2. Deep Stethoscope Royal Navy */
-  --cf-navy: #0B2545;
-  --cf-navy-dark: #081C33;
-  --cf-navy-light: #133A66;
-  --cf-navy-tint: rgba(11, 37, 69, 0.04);
+  /* 2. Signature Brand Accent — Ocean Teal (from "Niko" & Emblem Swirl) */
+  --cf-teal: #0D9488;
+  --cf-teal-dark: #0F766E;
+  --cf-teal-deeper: #115E59;
+  --cf-teal-light: #CCFBF1;
+  --cf-teal-subtle: #F0FDFA;
+  --cf-teal-glow: rgba(13, 148, 136, 0.25);
 
-  /* 3. Logo Accents */
-  --cf-accent: #0284C7;
+  /* 3. Deep Obsidian Navy — Contrast Navy (from "Dental" Typography) */
+  --cf-navy: #0D1A31;
+  --cf-navy-dark: #081426;
+  --cf-navy-light: #162B4D;
+  --cf-navy-tint: rgba(13, 26, 49, 0.05);
+
+  /* 4. Official Niko Dual-Tone Gradients */
+  --cf-gradient-brand: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
+  --cf-gradient-btn: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
+  --cf-gradient-btn-hover: linear-gradient(135deg, #0369A1 0%, #0F766E 100%);
+  --cf-gradient-hero: linear-gradient(135deg, #081426 0%, #0D1A31 55%, #0583C2 100%);
+  --cf-gradient-subtle: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 60%, #E0F2FE 100%);
+
+  /* 5. Accents & Feedback Colors */
+  --cf-accent: #0D9488;
+  --cf-accent-blue: #0583C2;
   --cf-accent-crimson: #EF4444;
   --cf-accent-gold: #F59E0B;
   --cf-gold: #F59E0B;
@@ -25,11 +48,12 @@
   --cf-success: #10B981;
   --cf-whatsapp: #25D366;
 
-  /* 4. Neutrals & Backgrounds */
+  /* 6. Neutrals & Backgrounds */
   --cf-charcoal: #1E293B;
   --cf-black: #0F172A;
   --cf-white: #FFFFFF;
   --cf-bg-light: #F8FAFC;
+  --cf-bg-mint: #F0FDFA;
   --cf-bg-card: #FFFFFF;
   --cf-gray-50: #F8FAFC;
   --cf-gray-100: #F1F5F9;
@@ -39,24 +63,29 @@
   --cf-gray-700: #334155;
   --cf-gray-900: #0F172A;
 
-  /* 5. Text Colors */
+  /* 7. Text Colors */
   --cf-text-primary: #0F172A;
   --cf-text-secondary: #475569;
-  --cf-text-dark: #0B2545;
+  --cf-text-dark: #0D1A31;
   --cf-text-mute: #64748B;
   --cf-text-light: #FFFFFF;
+  --cf-text-teal: #0D9488;
+  --cf-text-blue: #0583C2;
 
-  /* 6. Borders & Shadows */
+  /* 8. Borders & Shadows */
   --cf-border: #E2E8F0;
   --cf-border-color: #E2E8F0;
+  --cf-border-teal: rgba(13, 148, 136, 0.25);
+  --cf-border-blue: rgba(5, 131, 194, 0.25);
   --cf-border-light: rgba(255, 255, 255, 0.12);
-  --cf-shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.05);
-  --cf-shadow-md: 0 8px 24px -4px rgba(11, 37, 69, 0.08);
-  --cf-shadow-lg: 0 16px 36px -6px rgba(11, 37, 69, 0.12);
-  --cf-shadow-soft: 0 16px 40px -8px rgba(2, 132, 199, 0.14);
-  --cf-shadow-glow: 0 0 24px rgba(2, 132, 199, 0.3);
+  --cf-shadow-sm: 0 2px 8px rgba(13, 26, 49, 0.05);
+  --cf-shadow-md: 0 8px 24px -4px rgba(13, 26, 49, 0.08);
+  --cf-shadow-lg: 0 16px 36px -6px rgba(13, 26, 49, 0.12);
+  --cf-shadow-soft: 0 16px 40px -8px rgba(5, 131, 194, 0.18);
+  --cf-shadow-glow: 0 0 24px rgba(5, 131, 194, 0.35);
+  --cf-shadow-teal: 0 4px 18px rgba(13, 148, 136, 0.3);
 
-  /* 7. Modern Border Radius */
+  /* 9. Modern Border Radius */
   --cf-radius-xs: 4px;
   --cf-radius-sm: 8px;
   --cf-radius-md: 12px;
@@ -65,12 +94,12 @@
   --cf-radius-full: 9999px;
   --cf-radius: 12px;
 
-  /* 8. Modern Luxury Typography (Outfit + Plus Jakarta Sans) */
+  /* 10. Modern Luxury Typography (Outfit + Plus Jakarta Sans) */
   --cf-font-head: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   --cf-font-body: 'Plus Jakarta Sans', sans-serif;
   --cf-font-nav: 'Plus Jakarta Sans', sans-serif;
 
-  /* 9. Layout Dimensions & Transitions */
+  /* 11. Layout Dimensions & Transitions */
   --cf-transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
   --cf-nav-h: 82px;
   --cf-topbar-h: 38px;

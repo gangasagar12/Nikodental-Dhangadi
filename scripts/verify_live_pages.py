@@ -51,9 +51,9 @@ def check_url(url, lang):
         print("[WARNING] 83 Google Reviews count not found")
 
 if __name__ == '__main__':
-    check_url('https://carefirstdental.org/en/', 'EN')
+    check_url('https://nikodental.org/en/', 'EN')
     print('\n' + '='*50 + '\n')
-    check_url('https://carefirstdental.org/ne/', 'NE')
+    check_url('https://nikodental.org/ne/', 'NE')
     print('\n' + '='*50 + '\n')
-    check_url('https://carefirstdental.org/en/about/', 'EN About')
+    check_url('https://nikodental.org/en/about/', 'EN About')
 

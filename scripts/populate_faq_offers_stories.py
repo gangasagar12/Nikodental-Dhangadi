@@ -28,37 +28,37 @@ def update_all():
             "name": "Local SEO & General FAQs",
             "name_en": "Local SEO & General FAQs",
             "name_ne": "सामान्य तथा क्लिनिक सम्बन्धी सोधिने प्रश्नहरू",
-            "description": "Essential questions about CareFirst Dental Clinic Kathmandu location, hours, doctors and services.",
-            "description_en": "Essential questions about CareFirst Dental Clinic Kathmandu location, hours, doctors and services.",
-            "description_ne": "केयरफर्स्ट डेन्टल क्लिनिक काठमाडौँको स्थान, समय, डाक्टर तथा सेवा सम्बन्धी आवश्यक जानकारी।"
+            "description": "Essential questions about Niko Dental and Health Care Dhangadhi location, hours, doctors and services.",
+            "description_en": "Essential questions about Niko Dental and Health Care Dhangadhi location, hours, doctors and services.",
+            "description_ne": "निको डेन्टल एण्ड हेल्थ केयर काठमाडौँको स्थान, समय, डाक्टर तथा सेवा सम्बन्धी आवश्यक जानकारी।"
         }
     )
 
     local_faqs = [
         {
             "order": 1,
-            "q_en": "Where is CareFirst Dental Clinic located in Kathmandu?",
-            "a_en": "CareFirst Dental Clinic is conveniently located at Pragatinagar Road, Shankhamul-31, Kathmandu (in the peaceful Shankhamul / New Baneshwor area, near Shankhamul Bridge). We offer ample parking, wheelchair accessibility, and a modern, hygienic digital dental environment.",
-            "q_ne": "केयरफर्स्ट डेन्टल क्लिनिक काठमाडौँमा कहाँ अवस्थित छ?",
-            "a_ne": "केयरफर्स्ट डेन्टल क्लिनिक काठमाडौँको शंखमूल-३१ (प्रगतिनगर रोड, शंखमूल पुल नजिक, नयाँ बानेश्वर क्षेत्र) मा अवस्थित छ। क्लिनिकमा पर्याप्त पार्किङ, ह्विलचेयर पहुँच र आधुनिक, स्वच्छ डिजिटल दन्त वातावरण उपलब्ध छ।",
+            "q_en": "Where is Niko Dental and Health Care located in Kathmandu?",
+            "a_en": "Niko Dental and Health Care is conveniently located at Campus Chowk, Campus Road, Dhangadhi 10900 (in the peaceful Campus Chowk, Dhangadhi / New Baneshwor area, near Campus Chowk, Dhangadhi Bridge). We offer ample parking, wheelchair accessibility, and a modern, hygienic digital dental environment.",
+            "q_ne": "निको डेन्टल एण्ड हेल्थ केयर काठमाडौँमा कहाँ अवस्थित छ?",
+            "a_ne": "निको डेन्टल एण्ड हेल्थ केयर काठमाडौँको क्याम्पस चोक, धनगढी-३१ (प्रगतिनगर रोड, क्याम्पस चोक, धनगढी पुल नजिक, नयाँ बानेश्वर क्षेत्र) मा अवस्थित छ। क्लिनिकमा पर्याप्त पार्किङ, ह्विलचेयर पहुँच र आधुनिक, स्वच्छ डिजिटल दन्त वातावरण उपलब्ध छ।",
             "keyword": "best dental clinic in Kathmandu",
             "intent": "Local"
         },
         {
             "order": 2,
             "q_en": "Where is the best dental clinic in Kathmandu located?",
-            "a_en": "CareFirst Dental Clinic is located at Pragatinagar Road, Shankhamul-31, Kathmandu. Recognized for exceptional clinical standards, we provide comprehensive multi-specialty dental treatments from routine checkups to complex implants under one roof.",
+            "a_en": "Niko Dental and Health Care is located at Campus Chowk, Campus Road, Dhangadhi 10900. Recognized for exceptional clinical standards, we provide comprehensive multi-specialty dental treatments from routine checkups to complex implants under one roof.",
             "q_ne": "काठमाडौँको उत्कृष्ट दन्त क्लिनिक कहाँ अवस्थित छ?",
-            "a_ne": "केयरफर्स्ट डेन्टल क्लिनिक काठमाडौँको शंखमूल-३१ (प्रगतिनगर रोड) मा अवस्थित छ। उच्च गुणस्तरीय दन्त सेवा, अत्याधुनिक उपकरण र विशेषज्ञ चिकित्सकहरूको टोलीका साथ हामी साधारण जाँचदेखि जटिल इम्प्लान्टसम्मका सम्पूर्ण सेवाहरू एकै छानामुनि उपलब्ध गराउँछौं।",
+            "a_ne": "निको डेन्टल एण्ड हेल्थ केयर काठमाडौँको क्याम्पस चोक, धनगढी-३१ (प्रगतिनगर रोड) मा अवस्थित छ। उच्च गुणस्तरीय दन्त सेवा, अत्याधुनिक उपकरण र विशेषज्ञ चिकित्सकहरूको टोलीका साथ हामी साधारण जाँचदेखि जटिल इम्प्लान्टसम्मका सम्पूर्ण सेवाहरू एकै छानामुनि उपलब्ध गराउँछौं।",
             "keyword": "top dental clinic Kathmandu",
             "intent": "Commercial"
         },
         {
             "order": 3,
-            "q_en": "Who is the lead dental surgeon at CareFirst Dental Clinic?",
-            "a_en": "CareFirst Dental Clinic is led by Dr. Subash Banjade (BDS, Senior Dental Surgeon, Nepal Medical Council Registration #32524) alongside certified specialists in orthodontics, oral and maxillofacial surgery, and endodontics.",
-            "q_ne": "केयरफर्स्ट डेन्टल क्लिनिकका प्रमुख दन्त चिकित्सक को हुनुहुन्छ?",
-            "a_ne": "केयरफर्स्ट डेन्टल क्लिनिक डा. सुवास बन्जाडे (BDS, बरिष्ठ दन्त चिकित्सक, नेपाल मेडिकल काउन्सिल दर्ता नं. ३२५२४) को नेतृत्वमा सञ्चालित छ। उहाँसँगै अर्थोडोन्टिक्स, ओरल सर्जरी तथा इन्डोडोन्टिक्सका विशेषज्ञ डाक्टरहरूको अनुभवी टोली कार्यरत छ।",
+            "q_en": "Who is the lead dental surgeon at Niko Dental and Health Care?",
+            "a_en": "Niko Dental and Health Care is led by Niko Dental Specialist Team (BDS, Senior Dental Surgeon, Nepal Medical Council Registration #32524) alongside certified specialists in orthodontics, oral and maxillofacial surgery, and endodontics.",
+            "q_ne": "निको डेन्टल एण्ड हेल्थ केयरका प्रमुख दन्त चिकित्सक को हुनुहुन्छ?",
+            "a_ne": "निको डेन्टल एण्ड हेल्थ केयर डा. सुवास बन्जाडे (BDS, बरिष्ठ दन्त चिकित्सक, नेपाल मेडिकल काउन्सिल दर्ता नं. ३२५२४) को नेतृत्वमा सञ्चालित छ। उहाँसँगै अर्थोडोन्टिक्स, ओरल सर्जरी तथा इन्डोडोन्टिक्सका विशेषज्ञ डाक्टरहरूको अनुभवी टोली कार्यरत छ।",
             "keyword": "best dentist in Kathmandu",
             "intent": "Local"
         },
@@ -82,9 +82,9 @@ def update_all():
         },
         {
             "order": 6,
-            "q_en": "Are dental treatments at CareFirst Dental Clinic painless?",
+            "q_en": "Are dental treatments at Niko Dental and Health Care painless?",
             "a_en": "Yes! We specialize in pain-free dentistry using advanced local anesthesia, computerized delivery, and gentle techniques to guarantee a completely comfortable visit even for anxious patients.",
-            "q_ne": "के केयरफर्स्ट डेन्टल क्लिनिकमा उपचार साँच्चै दुखाइरहित हुन्छ?",
+            "q_ne": "के निको डेन्टल एण्ड हेल्थ केयरमा उपचार साँच्चै दुखाइरहित हुन्छ?",
             "a_ne": "हो! हामी विशेष पेनलेस एनेस्थेसिया प्रविधि, कोमल उपचार विधि र तनावमुक्त वातावरण प्रयोग गर्दछौं जसले गर्दा दाँतको उपचारको क्रममा कुनै दुखाइ वा डर महसुस हुँदैन।",
             "keyword": "painless dentistry Kathmandu",
             "intent": "Informational"
@@ -120,7 +120,7 @@ def update_all():
             "order": 10,
             "q_en": "What dental treatments and specialized services do you offer?",
             "a_en": "We provide comprehensive dental care including Dental Implants, Root Canal Treatment (RCT), Braces & Clear Aligners, Teeth Whitening, Cosmetic Veneers, Wisdom Tooth Extraction, Gum Therapy, Pediatric Dentistry, and Digital X-Rays.",
-            "q_ne": "केयरफर्स्ट डेन्टल क्लिनिकमा कुन-कुन दन्त उपचार सेवाहरू उपलब्ध छन्?",
+            "q_ne": "निको डेन्टल एण्ड हेल्थ केयरमा कुन-कुन दन्त उपचार सेवाहरू उपलब्ध छन्?",
             "a_ne": "हामी डेन्टल इम्प्लान्ट, रूट क्यानल (RCT), दाँतमा तार बाँध्ने तथा क्लियर अलाइनर, दाँत चम्काउने (ह्वाइटनिङ), कस्मेटिक भिनियर, बुद्धि बंगारा निकाल्ने, गिजाको उपचार, बाल दन्त चिकित्सा र डिजिटल एक्सरे सहितका सम्पूर्ण सेवाहरू प्रदान गर्दछौं।",
             "keyword": "dental services Kathmandu",
             "intent": "Informational"
@@ -178,9 +178,9 @@ def update_all():
             title="Dental Care Special Offer",
             title_en="Dental Care Special Offer",
             title_ne="दन्त स्वास्थ्य विशेष छुट अफर",
-            description="Get 10% discount on comprehensive dental checkup, scaling & polishing at CareFirst Dental Clinic.",
-            description_en="Get 10% discount on comprehensive dental checkup, scaling & polishing at CareFirst Dental Clinic.",
-            description_ne="केयरफर्स्ट डेन्टल क्लिनिकमा विस्तृत दाँत परीक्षण, स्केलिङ तथा पोलिसिङ सेवामा १०% विशेष छुट पाउनुहोस्।",
+            description="Get 10% discount on comprehensive dental checkup, scaling & polishing at Niko Dental and Health Care.",
+            description_en="Get 10% discount on comprehensive dental checkup, scaling & polishing at Niko Dental and Health Care.",
+            description_ne="निको डेन्टल एण्ड हेल्थ केयरमा विस्तृत दाँत परीक्षण, स्केलिङ तथा पोलिसिङ सेवामा १०% विशेष छुट पाउनुहोस्।",
             highlight_text="10% OFF",
             highlight_text_en="10% OFF",
             highlight_text_ne="१०% छुट",
@@ -194,9 +194,9 @@ def update_all():
             button_text_en="Book Appointment Now",
             button_text_ne="अहिले नै अपोइन्टमेन्ट लिनुहोस्",
             button_link="/contact/#book",
-            features="Comprehensive Dental Checkup | Detailed digital consultation by expert dentists\n10% Special Discount | On scaling, polishing and routine prophylaxis\nZero Waiting Time | Hassle-free appointment scheduling at Shankhamul",
-            features_en="Comprehensive Dental Checkup | Detailed digital consultation by expert dentists\n10% Special Discount | On scaling, polishing and routine prophylaxis\nZero Waiting Time | Hassle-free appointment scheduling at Shankhamul",
-            features_ne="विस्तृत दन्त परीक्षण | अनुभवी दन्त चिकित्सकद्वारा डिजिटल परामर्श\n१०% विशेष छुट | दाँत सफा गर्ने (स्केलिङ) तथा पोलिसिङ सेवामा\nकुनै प्रतीक्षा गर्नु नपर्ने | शंखमूलमा सहज तथा तत्काल अपोइन्टमेन्ट सुविधा",
+            features="Comprehensive Dental Checkup | Detailed digital consultation by expert dentists\n10% Special Discount | On scaling, polishing and routine prophylaxis\nZero Waiting Time | Hassle-free appointment scheduling at Campus Chowk, Dhangadhi",
+            features_en="Comprehensive Dental Checkup | Detailed digital consultation by expert dentists\n10% Special Discount | On scaling, polishing and routine prophylaxis\nZero Waiting Time | Hassle-free appointment scheduling at Campus Chowk, Dhangadhi",
+            features_ne="विस्तृत दन्त परीक्षण | अनुभवी दन्त चिकित्सकद्वारा डिजिटल परामर्श\n१०% विशेष छुट | दाँत सफा गर्ने (स्केलिङ) तथा पोलिसिङ सेवामा\nकुनै प्रतीक्षा गर्नु नपर्ने | क्याम्पस चोक, धनगढीमा सहज तथा तत्काल अपोइन्टमेन्ट सुविधा",
             start_date=timezone.now() - datetime.timedelta(days=1),
             end_date=timezone.now() + datetime.timedelta(days=90),
             is_active=True
@@ -207,8 +207,8 @@ def update_all():
             offer.title_en = offer.title or "Dental Care Special Offer"
             offer.title_ne = "दन्त स्वास्थ्य विशेष छुट अफर"
             
-            offer.description_en = offer.description or "Get 10% discount on comprehensive dental checkup, scaling & polishing at CareFirst Dental Clinic."
-            offer.description_ne = "केयरफर्स्ट डेन्टल क्लिनिकमा विस्तृत दाँत परीक्षण, स्केलिङ तथा पोलिसिङ सेवामा १०% विशेष छुट पाउनुहोस्।"
+            offer.description_en = offer.description or "Get 10% discount on comprehensive dental checkup, scaling & polishing at Niko Dental and Health Care."
+            offer.description_ne = "निको डेन्टल एण्ड हेल्थ केयरमा विस्तृत दाँत परीक्षण, स्केलिङ तथा पोलिसिङ सेवामा १०% विशेष छुट पाउनुहोस्।"
 
             offer.highlight_text = offer.highlight_text or "10% OFF"
             offer.highlight_text_en = offer.highlight_text
@@ -226,8 +226,8 @@ def update_all():
             offer.button_text_en = offer.button_text
             offer.button_text_ne = "अहिले नै अपोइन्टमेन्ट लिनुहोस्"
 
-            features_en = "Comprehensive Dental Checkup | Detailed digital consultation by expert dentists\n10% Special Discount | On scaling, polishing and routine prophylaxis\nZero Waiting Time | Hassle-free appointment scheduling at Shankhamul"
-            features_ne = "विस्तृत दन्त परीक्षण | अनुभवी दन्त चिकित्सकद्वारा डिजिटल परामर्श\n१०% विशेष छुट | दाँत सफा गर्ने (स्केलिङ) तथा पोलिसिङ सेवामा\nकुनै प्रतीक्षा गर्नु नपर्ने | शंखमूलमा सहज तथा तत्काल अपोइन्टमेन्ट सुविधा"
+            features_en = "Comprehensive Dental Checkup | Detailed digital consultation by expert dentists\n10% Special Discount | On scaling, polishing and routine prophylaxis\nZero Waiting Time | Hassle-free appointment scheduling at Campus Chowk, Dhangadhi"
+            features_ne = "विस्तृत दन्त परीक्षण | अनुभवी दन्त चिकित्सकद्वारा डिजिटल परामर्श\n१०% विशेष छुट | दाँत सफा गर्ने (स्केलिङ) तथा पोलिसिङ सेवामा\nकुनै प्रतीक्षा गर्नु नपर्ने | क्याम्पस चोक, धनगढीमा सहज तथा तत्काल अपोइन्टमेन्ट सुविधा"
 
             if not offer.features or not offer.features.strip():
                 offer.features = features_en
@@ -250,7 +250,7 @@ def update_all():
             "review_en": "Composite veneers in one sitting — I couldn't believe how different I looked when I saw myself. The gap between my front teeth is gone.",
             "review_ne": "एकै पटकको बसाइमा कम्पोजिट भिनियर — ऐनामा हेर्दा मेरो मुहार कति फरक र सुन्दर देखियो भनेर म विश्वासै गर्न सकिनँ। मेरा अगाडिका दाँत बीचको खाली ठाउँ पूर्ण रूपमा हरायो।",
             "initial_concern": "Patient had noticeable spacing (diastema) between anterior teeth affecting aesthetic confidence.",
-            "clinical_journey": "Single-visit direct composite veneer bonding crafted meticulously with shade matching by Dr. Subash Banjade (BDS, NMC #32524).",
+            "clinical_journey": "Single-visit direct composite veneer bonding crafted meticulously with shade matching by Niko Dental Specialist Team (BDS, NMC #32524).",
             "outcome": "Seamless smile makeover completed in just 90 minutes with zero enamel damage."
         },
         "Prakash Adhikari": {
@@ -258,7 +258,7 @@ def update_all():
             "treatment_en": "Dual Dental Implants",
             "treatment_ne": "डेन्टल इम्प्लान्ट (दाँत प्रत्यारोपण)",
             "review_en": "I was missing two teeth and it affected my confidence. The dental implants look and feel exactly like my natural teeth. I can eat anything now!",
-            "review_ne": "मेरा दुईवटा दाँत नहुँदा खान र हाँस्न धेरै असहज हुन्थ्यो। केयरफर्स्टमा लगाएको डेन्टल इम्प्लान्ट ठ्याक्कै प्राकृतिक दाँत जस्तै देखिन्छ र महसुस हुन्छ। अब म जे पनि ढुक्कले खान सक्छु!",
+            "review_ne": "मेरा दुईवटा दाँत नहुँदा खान र हाँस्न धेरै असहज हुन्थ्यो। निको डेन्टलमा लगाएको डेन्टल इम्प्लान्ट ठ्याक्कै प्राकृतिक दाँत जस्तै देखिन्छ र महसुस हुन्छ। अब म जे पनि ढुक्कले खान सक्छु!",
             "initial_concern": "Missing posterior molars causing difficulty chewing and reduced bite efficiency.",
             "clinical_journey": "Precision surgical placement of titanium implants followed by osseointegration and custom zirconia crowns.",
             "outcome": "100% masticatory function restored with permanent, stable artificial tooth roots."
@@ -277,8 +277,8 @@ def update_all():
             "name_ne": "सुनिता कार्की",
             "treatment_en": "Clear Aligners",
             "treatment_ne": "क्लियर अलाइनर (अदृश्य ब्रेसेस)",
-            "review_en": "I had severe crowding for years and always hid my smile. After clear aligners at Carefirst Dental Clinic, I smile in every photo now. The team was so supportive.",
-            "review_ne": "वर्षौंदेखि मेरा दाँत बाङ्गाटिङ्गा थिए र म सधैं हाँस्दा मुख छोप्ने गर्थें। केयरफर्स्ट डेन्टल क्लिनिकमा क्लियर अलाइनर लगाएपछि अहिले म प्रत्येक फोटोमा ढुक्कले हाँस्छु। स्वास्थ्य टोली निकै सहयोगी थियो।",
+            "review_en": "I had severe crowding for years and always hid my smile. After clear aligners at Niko Dental and Health Care, I smile in every photo now. The team was so supportive.",
+            "review_ne": "वर्षौंदेखि मेरा दाँत बाङ्गाटिङ्गा थिए र म सधैं हाँस्दा मुख छोप्ने गर्थें। निको डेन्टल एण्ड हेल्थ केयरमा क्लियर अलाइनर लगाएपछि अहिले म प्रत्येक फोटोमा ढुक्कले हाँस्छु। स्वास्थ्य टोली निकै सहयोगी थियो।",
             "initial_concern": "Moderate crowding of maxillary and mandibular teeth with deep bite.",
             "clinical_journey": "Digital 3D intraoral scanning, customized sequential invisible aligners monitored bi-weekly.",
             "outcome": "Perfect dental arch alignment and harmonious smile line achieved without visible metal wires."
