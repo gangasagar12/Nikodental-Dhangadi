@@ -6,15 +6,23 @@
 (function() {
   'use strict';
 
-  // State
+  // Purge any legacy cache from previous clinic branding or old session
+  try {
+    Object.keys(localStorage).forEach(k => {
+      if (k.toLowerCase().includes('carefirst') || k.startsWith('cf_chat_') || k.includes('Niko Dental_')) {
+        localStorage.removeItem(k);
+      }
+    });
+  } catch (e) {}
+
   // State & Persistent Storage
-  let sessionId = localStorage.getItem('Niko Dental_chat_session');
+  let sessionId = localStorage.getItem('niko_chat_session');
   if (!sessionId) {
     sessionId = generateUUID();
-    localStorage.setItem('Niko Dental_chat_session', sessionId);
+    localStorage.setItem('niko_chat_session', sessionId);
   }
 
-  let isOpen = localStorage.getItem('Niko Dental_chat_open') === 'true';
+  let isOpen = localStorage.getItem('niko_chat_open') === 'true';
   let isSending = false;
 
   // DOM Elements
@@ -48,7 +56,7 @@
 
   function getLocalHistory() {
     try {
-      return JSON.parse(localStorage.getItem('cf_chat_msgs_' + sessionId) || '[]');
+      return JSON.parse(localStorage.getItem('niko_chat_msgs_' + sessionId) || '[]');
     } catch (e) {
       return [];
     }
@@ -56,7 +64,7 @@
 
   function setLocalHistory(msgs) {
     try {
-      localStorage.setItem('cf_chat_msgs_' + sessionId, JSON.stringify(msgs || []));
+      localStorage.setItem('niko_chat_msgs_' + sessionId, JSON.stringify(msgs || []));
     } catch (e) {}
   }
 
@@ -435,14 +443,16 @@
 
   function toggleChat(openState) {
     isOpen = typeof openState === 'boolean' ? openState : !isOpen;
-    localStorage.setItem('Niko Dental_chat_open', isOpen ? 'true' : 'false');
+    localStorage.setItem('niko_chat_open', isOpen ? 'true' : 'false');
     if (panel) {
       if (isOpen) {
+        panel.classList.add('is-active');
         panel.classList.add('active');
         if (launcher) launcher.classList.add('is-open');
         if (input) input.focus();
         loadHistory();
       } else {
+        panel.classList.remove('is-active');
         panel.classList.remove('active');
         if (launcher) launcher.classList.remove('is-open');
       }
@@ -469,7 +479,7 @@
         <div class="mb-2">
           <input type="date" id="cfQuickDate" class="form-control form-control-sm" value="${new Date(Date.now() + 86400000).toISOString().split('T')[0]}">
         </div>
-        <button class="btn btn-primary btn-sm w-100 fw-bold" onclick="window.Niko DentalChat.submitAppointmentForm('${defaultTreatment}')">${isNe ? 'अपोइन्टमेन्ट अनुरोध पठाउनुहोस्' : 'Submit Appointment Request'}</button>
+        <button class="btn btn-primary btn-sm w-100 fw-bold" onclick="window.NikoDentalChat && window.NikoDentalChat.submitAppointmentForm('${defaultTreatment}')">${isNe ? 'अपोइन्टमेन्ट अनुरोध पठाउनुहोस्' : 'Submit Appointment Request'}</button>
         <div class="text-center mt-2">
           <a href="${isNe ? '/ne/appointment/' : '/appointment/'}?treatment=${encodeURIComponent(defaultTreatment)}&source=chatbot" class="small text-decoration-none text-primary fw-bold" style="font-size:0.75rem;">
             ${isNe ? 'सम्पूर्ण बुकिङ फारम खोल्नुहोस् →' : 'Open Full Interactive Booking Funnel →'}
@@ -493,7 +503,7 @@
   const callout = document.getElementById('cfChatCallout');
   const calloutClose = document.getElementById('cfCalloutClose');
 
-  if (callout && !localStorage.getItem('Niko Dental_callout_dismissed')) {
+  if (callout && !localStorage.getItem('niko_callout_dismissed')) {
     setTimeout(() => {
       if (!isOpen && callout) {
         callout.classList.add('show');
@@ -505,7 +515,7 @@
     calloutClose.addEventListener('click', (e) => {
       e.stopPropagation();
       if (callout) callout.classList.remove('show');
-      localStorage.setItem('Niko Dental_callout_dismissed', 'true');
+      localStorage.setItem('niko_callout_dismissed', 'true');
     });
   }
 
@@ -519,28 +529,24 @@
     const isNe = isNepali();
     const subText = isNe ? 'निको डेन्टल AI • अनलाइन' : 'Niko Dental AI • Online';
 
-    // Treatment Pages (e.g. /en/services/root-canal/, /services/, /treatments/)
+    // Treatment Pages
     if (path.includes('/services') || path.includes('/treatments')) {
       const parts = path.split('/').filter(Boolean);
-      // If viewing a specific treatment detail
       if (parts.length >= 2 && !['services', 'treatments', 'en', 'ne'].includes(parts[parts.length - 1])) {
         return { emoji: '🦷', title: isNe ? 'यस उपचारबारे प्रश्न छ?' : 'Questions about this treatment?', sub: subText };
       }
       return { emoji: '🦷', title: isNe ? 'दन्त सेवाबारे सोध्नुहोस्?' : 'Questions about treatments?', sub: subText };
     }
 
-    // Pricing Page (e.g. /pricing/, /en/pricing/)
     if (path.includes('/pricing')) {
       return { emoji: '💰', title: isNe ? 'शुल्क विवरणबारे बुझ्न?' : 'Need help with pricing?', sub: subText };
     }
 
-    // Appointment / Booking Page (e.g. /appointment/, /en/appointment/, /contact/#book)
     if (path.includes('/appointment') || path.includes('/book')) {
       return { emoji: '📅', title: isNe ? 'अपोइन्टमेन्ट बुक गर्न सहयोग?' : 'Need help booking?', sub: subText };
     }
 
-    // Default / Homepage / Other Pages
-    return { emoji: '👋', title: isNe ? 'दन्त सल्लाह वा सहयोग?' : 'Need dental help?', sub: subText };
+    return { emoji: '👋', title: isNe ? 'दन्त सल्लाह वा सहयोग?' : 'Niko Dental AI', sub: subText };
   }
 
   function getInactivityMessage() {
@@ -553,36 +559,14 @@
   }
 
   function updateLauncherBadge(emoji, title, sub, force = false) {
-    const key = `${emoji}-${title}`;
+    const key = `${title}-${sub}`;
     if (!force && currentBadgeState === key) return;
     currentBadgeState = key;
 
-    const emojiEl = document.getElementById('cfLauncherEmoji');
-    const textWrap = document.getElementById('cfLauncherTextWrapper');
     const titleEl = document.getElementById('cfLauncherTitle');
     const subEl = document.getElementById('cfLauncherSub');
-
-    if (!textWrap || !titleEl) return;
-
-    // Smooth subtle crossfade without jumping
-    textWrap.classList.add('cf-text-fade-out');
-    if (emojiEl) emojiEl.style.opacity = '0';
-
-    setTimeout(() => {
-      if (emojiEl) {
-        emojiEl.textContent = emoji;
-        emojiEl.style.opacity = '1';
-      }
-      if (titleEl) titleEl.textContent = title;
-      if (subEl) subEl.textContent = sub;
-
-      textWrap.classList.remove('cf-text-fade-out');
-      textWrap.classList.add('cf-text-fade-in');
-
-      setTimeout(() => {
-        textWrap.classList.remove('cf-text-fade-in');
-      }, 250);
-    }, 200);
+    if (titleEl) titleEl.textContent = title;
+    if (subEl) subEl.textContent = sub;
   }
 
   function resetInactivityTimer() {

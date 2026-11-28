@@ -1,128 +1,192 @@
 {% load static i18n %}
 
-<!-- Floating Niko Dental AI Assistant Container (Left Aligned) -->
-<div class="cf-chat-launcher-container" id="cfChatLauncherContainer">
+<!-- =========================================================================
+     NIKO DENTAL AI CONCIERGE — NEW MODERN FLOATING WIDGET
+     ========================================================================= -->
+<div class="niko-chat-widget-container" id="nikoChatWidgetContainer">
   
-  <!-- Proactive Context Speech Bubble (Optional) -->
-  <div class="cf-chat-callout" id="cfChatCallout" style="display: none;">
-    <div class="cf-chat-callout-content" onclick="window.NikoDentalChat && window.NikoDentalChat.open ? window.NikoDentalChat.open() : document.getElementById('cfChatPanel').classList.add('active')">
-      <span class="cf-callout-wave" id="cfCalloutIcon">👋</span>
-      <span id="cfCalloutMsg">{% trans "Have questions about dental care or pricing?" %} <strong>{% trans "Ask here!" %}</strong></span>
+  <!-- Modern Floating Concierge Card (Proactive Hint) -->
+  <div class="niko-chat-floating-bar" id="cfChatCallout" role="button" tabindex="0" aria-label="{% trans 'Chat with Niko Dental Assistant' %}">
+    <div class="niko-bar-avatar">
+      <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental" class="niko-bar-logo">
+      <span class="niko-online-dot"></span>
     </div>
-    <button class="cf-chat-callout-close" id="cfCalloutClose" aria-label="Dismiss">&times;</button>
+    <div class="niko-bar-content">
+      <div class="niko-bar-header">
+        <span class="niko-bar-title" id="cfLauncherTitle">{% trans "Niko Dental AI" %}</span>
+        <svg class="niko-verified-badge" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.637-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3.5 3.5a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L6.5 9.293l3.146-3.147a.5.5 0 0 1 .708.708z"/>
+        </svg>
+      </div>
+      <span class="niko-bar-sub" id="cfLauncherSub">{% trans "Online • 24/7 Dental Concierge" %}</span>
+    </div>
+    <button class="niko-bar-close" id="cfCalloutClose" aria-label="Dismiss">&times;</button>
   </div>
 
-  <!-- Floating Context-Aware AI Receptionist Launcher -->
-  <div class="cf-chat-launcher" id="cfChatLauncher" role="button" tabindex="0" aria-label="Open Niko Dental and Health Care Assistant">
-    <div class="cf-launcher-ripple"></div>
-    <div class="cf-chat-launcher-badge">
-      <span class="cf-launcher-icon-emoji" id="cfLauncherEmoji">👋</span>
+  <!-- Primary Floating Orb (Beacon) -->
+  <button class="niko-chat-fab" id="cfChatLauncher" type="button" aria-label="{% trans 'Open Niko Dental Assistant' %}">
+    <div class="niko-fab-pulse"></div>
+    <div class="niko-fab-inner">
+      <!-- Chat Icon SVG -->
+      <svg class="niko-fab-icon niko-icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        <path d="M8 10h.01M12 10h.01M16 10h.01" stroke-width="3"></path>
+      </svg>
+      <!-- Close Icon SVG -->
+      <svg class="niko-fab-icon niko-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
     </div>
-    <div class="cf-chat-launcher-text" id="cfLauncherTextWrapper">
-      <span class="cf-launcher-dynamic-title" id="cfLauncherTitle">{% trans "Need dental help?" %}</span>
-      <span class="cf-launcher-dynamic-sub" id="cfLauncherSub">{% trans "Niko Dental AI • Online" %}</span>
-    </div>
-  </div>
+    <span class="niko-fab-status-dot"></span>
+  </button>
 
 </div>
 
-<!-- Chatbot Window Panel (Left Aligned) -->
-<div class="cf-chat-panel cf-chat-panel-left" id="cfChatPanel" aria-hidden="true">
+<!-- =========================================================================
+     NEW CHATBOT WINDOW PANEL
+     ========================================================================= -->
+<div class="niko-chat-panel" id="cfChatPanel" aria-hidden="true">
   
-  <!-- Header -->
-  <div class="cf-chat-header">
-    <div class="cf-chat-header-brand">
-      <div class="cf-chat-avatar" style="width:38px;height:38px;min-width:38px;min-height:38px;max-width:38px;max-height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;">
-        <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental Logo" style="width:100%;height:100%;object-fit:contain;background:#FFFFFF;border-radius:50%;display:block;">
+  <!-- Panel Header -->
+  <div class="niko-panel-header">
+    <div class="niko-header-clinic">
+      <div class="niko-header-avatar">
+        <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental" class="niko-header-logo">
+        <span class="niko-header-dot"></span>
       </div>
-      <div>
-        <h3 class="cf-chat-header-title">Niko<span style="color:#38BDF8;">Dental</span> Assistant</h3>
-        <div class="cf-chat-header-subtitle">
-          <span class="cf-chat-status-dot"></span>
-          <span>{% trans "Online • Verified Care Guidance" %}</span>
-        </div>
+      <div class="niko-header-info">
+        <h3 class="niko-header-title">
+          Niko Dental AI
+          <span class="niko-header-badge">{% trans "Official" %}</span>
+        </h3>
+        <p class="niko-header-subtitle">
+          <i class="bi bi-geo-alt-fill me-1"></i>Campus Chowk, Dhangadhi • {% trans "Online" %}
+        </p>
       </div>
     </div>
-    <div class="cf-chat-header-actions">
-      <button class="cf-chat-header-btn" id="cfChatClose" aria-label="Close Assistant">
+    <div class="niko-header-actions">
+      <button class="niko-header-btn" id="nikoChatClear" title="{% trans 'Reset Chat' %}">
+        <i class="bi bi-arrow-clockwise"></i>
+      </button>
+      <button class="niko-header-btn" id="cfChatClose" aria-label="{% trans 'Close Assistant' %}">
         <i class="bi bi-x-lg"></i>
       </button>
     </div>
   </div>
 
   <!-- Messages Body -->
-  <div class="cf-chat-body" id="cfChatBody">
+  <div class="niko-panel-body" id="cfChatBody">
     <!-- Messages & interactive cards dynamically appended via chatbot.js -->
   </div>
 
   <!-- Typing Indicator -->
-  <div class="cf-chat-typing-wrap" id="cfChatTyping" style="display: none; padding: 6px 16px 10px 16px; background: transparent;">
-    <div class="cf-chat-typing-bubble" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; box-shadow: 0 2px 6px rgba(8,28,51,0.04);">
-      <div class="cf-chat-typing-avatar" style="width: 16px; height: 16px; min-width: 16px; min-height: 16px; max-width: 16px; max-height: 16px; border-radius: 50%; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
-        <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental AI" style="width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; border-radius: 50%; display: block;">
+  <div class="niko-typing-wrap" id="cfChatTyping" style="display: none;">
+    <div class="niko-typing-pill">
+      <div class="niko-typing-avatar">
+        <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental">
       </div>
-      <span class="cf-chat-typing-label" id="cfTypingLabel" style="font-size: 0.76rem; font-weight: 600; color: #0284C7; letter-spacing: -0.1px;">{% trans "Niko Dental is typing..." %}</span>
-      <div class="cf-chat-typing-dots" style="display: inline-flex; align-items: center; gap: 3px; margin-left: 2px;">
-        <div class="cf-chat-dot" style="width: 4px; height: 4px; border-radius: 50%; background: #0284C7;"></div>
-        <div class="cf-chat-dot" style="width: 4px; height: 4px; border-radius: 50%; background: #0284C7;"></div>
-        <div class="cf-chat-dot" style="width: 4px; height: 4px; border-radius: 50%; background: #0284C7;"></div>
+      <span class="niko-typing-text" id="cfTypingLabel">{% trans "Niko Dental is replying..." %}</span>
+      <div class="niko-typing-dots">
+        <span></span><span></span><span></span>
       </div>
     </div>
   </div>
 
   <!-- Quick Action Chips -->
-  <div class="cf-chat-quick-actions" id="cfChatQuickActions" style="display: none;">
+  <div class="niko-quick-chips" id="cfChatQuickActions" style="display: none;">
     <!-- Action buttons populated dynamically -->
   </div>
 
   <!-- Footer Input Bar -->
-  <div class="cf-chat-footer">
-    <div class="cf-chat-input-wrap">
-      <input type="text" id="cfChatInput" class="cf-chat-input" placeholder="{% trans 'Ask about treatments, price, appointments...' %}" maxlength="2000" autocomplete="off">
-      <button class="cf-chat-send-btn" id="cfChatSend" aria-label="Send Message">
-        <i class="bi bi-send-fill"></i>
+  <div class="niko-panel-footer">
+    <div class="niko-input-container">
+      <input type="text" id="cfChatInput" class="niko-chat-input" placeholder="{% trans 'Ask about treatments, pricing, appointments...' %}" maxlength="2000" autocomplete="off">
+      <button class="niko-send-btn" id="cfChatSend" aria-label="{% trans 'Send Message' %}">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
       </button>
+    </div>
+    <div class="niko-footer-caption">
+      <i class="bi bi-shield-check me-1"></i>{% trans "Direct & Verified Clinical Guidance • Niko Dental and Health Care" %}
     </div>
   </div>
 
 </div>
 
+<!-- Launcher & Panel Inline Connector -->
 <script>
   (function() {
-    function initDirectLauncher() {
-      const launcher = document.getElementById('cfChatLauncher');
+    function initNikoLauncher() {
+      const fab = document.getElementById('cfChatLauncher');
+      const callout = document.getElementById('cfChatCallout');
       const panel = document.getElementById('cfChatPanel');
       const closeBtn = document.getElementById('cfChatClose');
-      if (launcher && panel) {
-        launcher.onclick = function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          const willOpen = !panel.classList.contains('active');
-          if (willOpen) {
-            panel.classList.add('active');
-            launcher.classList.add('is-open');
-            if (window.Niko DentalChat && typeof window.Niko DentalChat.open === 'function') {
-              window.Niko DentalChat.open();
-            }
-          } else {
-            panel.classList.remove('active');
-            launcher.classList.remove('is-open');
-          }
-        };
+      const clearBtn = document.getElementById('nikoChatClear');
+
+      function openPanel() {
+        if (!panel) return;
+        panel.classList.add('is-active');
+        if (fab) fab.classList.add('is-open');
+        if (callout) callout.classList.remove('is-active');
+        if (window.NikoDentalChat && typeof window.NikoDentalChat.open === 'function') {
+          window.NikoDentalChat.open();
+        }
       }
-      if (closeBtn && panel) {
-        closeBtn.onclick = function(e) {
+
+      function closePanel() {
+        if (!panel) return;
+        panel.classList.remove('is-active');
+        if (fab) fab.classList.remove('is-open');
+        if (window.NikoDentalChat && typeof window.NikoDentalChat.close === 'function') {
+          window.NikoDentalChat.close();
+        }
+      }
+
+      if (fab) {
+        fab.addEventListener('click', function(e) {
           e.preventDefault();
           e.stopPropagation();
-          panel.classList.remove('active');
-          if (launcher) launcher.classList.remove('is-open');
-        };
+          if (panel.classList.contains('is-active')) {
+            closePanel();
+          } else {
+            openPanel();
+          }
+        });
+      }
+
+      if (callout) {
+        callout.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openPanel();
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closePanel();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (window.NikoDentalChat && typeof window.NikoDentalChat.clear === 'function') {
+            window.NikoDentalChat.clear();
+          }
+        });
       }
     }
+
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initDirectLauncher);
+      document.addEventListener('DOMContentLoaded', initNikoLauncher);
     } else {
-      initDirectLauncher();
+      initNikoLauncher();
     }
   })();
 </script>

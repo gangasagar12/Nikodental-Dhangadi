@@ -1,327 +1,357 @@
 /* ==========================================================================
-   Niko Dental and Health Care - AI Patient Assistant ("Ask Niko Dental") UI
-   Ultra-Modern Floating AI Widget (Left Aligned, Elevated & Levitating)
+   Niko Dental and Health Care — Modern AI Assistant & Concierge Widget
+   Completely Redesigned Floating Orb & Chat Window
    ========================================================================== */
 
-/* ── Floating Launcher Container (Elevated from Bottom-Left) ── */
-.cf-chat-launcher-container {
+:root {
+  --niko-navy: #0B2545;
+  --niko-dark: #081C33;
+  --niko-azure: #0284C7;
+  --niko-cyan: #38BDF8;
+  --niko-teal: #0E8A78;
+  --niko-green: #10B981;
+  --niko-bg-light: #F8FAFC;
+  --niko-border: #E2E8F0;
+  --niko-font-head: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --niko-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ── 1. Floating Widget Container (Bottom-Left) ── */
+.niko-chat-widget-container {
   position: fixed;
-  bottom: 22px;
-  left: 22px;
-  right: auto;
-  z-index: 1040;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-/* ── Proactive Welcome Callout Speech Bubble ── */
-.cf-chat-callout {
-  position: relative;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #0B2545;
-  padding: 10px 16px;
-  border-radius: 16px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  box-shadow: 0 12px 30px rgba(8, 28, 51, 0.16), 0 0 0 1.5px rgba(2, 132, 199, 0.2);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 280px;
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(12px) scale(0.92);
-  pointer-events: none;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  font-family: var(--cf-font-body, 'Inter', sans-serif);
-}
-
-.cf-chat-callout.show {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-}
-
-.cf-chat-callout::after {
-  content: '';
-  position: absolute;
-  bottom: -6px;
+  bottom: 24px;
   left: 24px;
-  width: 12px;
-  height: 12px;
-  background: #FFFFFF;
-  transform: rotate(45deg);
-  box-shadow: 2px 2px 3px rgba(8, 28, 51, 0.04);
-}
-
-.cf-callout-wave {
-  font-size: 1.15rem;
-  animation: cfHandWave 2.5s infinite;
-  display: inline-block;
-  transform-origin: 70% 70%;
-}
-
-.cf-chat-callout-close {
-  background: transparent;
-  border: none;
-  color: #94A3B8;
-  font-size: 1.15rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0 2px;
-  transition: color 0.2s ease;
-}
-
-.cf-chat-callout-close:hover {
-  color: #EF4444;
-}
-
-/* ── Ultra-Modern Levitating Floating Launcher (Niko Brand Gradient) ── */
-.cf-chat-launcher {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: linear-gradient(135deg, #0D1A31 0%, #0583C2 55%, #0D9488 100%);
-  color: #FFFFFF;
-  padding: 10px 20px 10px 12px;
-  border-radius: 50px;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 14px 34px rgba(13, 148, 136, 0.35), 0 4px 12px rgba(13, 26, 49, 0.2);
-  cursor: pointer;
-  pointer-events: auto !important;
+  right: auto;
   z-index: 1050;
-  font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
-  font-weight: 700;
-  font-size: 0.92rem;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  user-select: none;
-  animation: cfFloatingLevitate 4s infinite ease-in-out;
-}
-
-.cf-chat-launcher:hover {
-  transform: translateY(-6px) scale(1.05) !important;
-  box-shadow: 0 20px 45px rgba(13, 148, 136, 0.5), 0 6px 16px rgba(13, 26, 49, 0.25);
-  background: linear-gradient(135deg, #081426 0%, #0369A1 50%, #0F766E 100%);
-}
-
-.cf-chat-launcher.is-open {
-  background: #0D1A31;
-  box-shadow: 0 8px 24px rgba(13, 26, 49, 0.3);
-  animation: none;
-}
-
-/* Outer Glowing Aura Pulse */
-.cf-launcher-ripple {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: 100%;
-  border-radius: 50px;
-  transform: translate(-50%, -50%);
-  border: 2px solid rgba(56, 189, 248, 0.6);
-  animation: cfAuraPulse 3s infinite cubic-bezier(0.25, 1, 0.5, 1);
-  pointer-events: none;
-}
-
-/* Shimmer Highlight Gliding Across */
-.cf-chat-launcher::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.3) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  animation: cfShimmerLight 4.5s infinite ease-in-out;
-}
-
-/* Floating Orb Avatar */
-.cf-chat-launcher-badge {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  background: #FFFFFF;
-  color: #0284C7;
-  border-radius: 50%;
-  font-size: 1.15rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-  transition: transform 0.3s ease;
+  gap: 12px;
+  user-select: none;
 }
 
-.cf-chat-launcher-badge::after {
-  content: '';
+/* ── 2. Floating Companion Bar (Pill with Logo & Status) ── */
+.niko-chat-floating-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(8, 28, 51, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 8px 16px 8px 10px;
+  border-radius: 50px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 30px rgba(8, 28, 51, 0.28), 0 0 16px rgba(2, 132, 199, 0.2);
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #FFFFFF;
+  text-decoration: none !important;
+  animation: nikoFloatingBob 4s ease-in-out infinite;
+}
+
+.niko-chat-floating-bar:hover {
+  transform: translateY(-4px) scale(1.02);
+  background: rgba(11, 37, 69, 0.98);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 14px 38px rgba(2, 132, 199, 0.4), 0 0 22px rgba(14, 138, 120, 0.25);
+}
+
+.niko-bar-avatar {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.niko-bar-logo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.niko-online-dot {
   position: absolute;
-  top: -1px;
+  bottom: -1px;
   right: -1px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #10B981;
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 0 6px #10B981;
+  background: var(--niko-green);
+  border: 2px solid #081C33;
+  box-shadow: 0 0 8px var(--niko-green);
+  animation: nikoPulseDot 2s infinite;
 }
 
-.cf-chat-launcher:hover .cf-chat-launcher-badge {
-  transform: scale(1.1) rotate(6deg);
-}
-
-.cf-launcher-icon-emoji {
-  font-size: 1.15rem;
-  line-height: 1;
-  display: inline-block;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
-}
-
-.cf-chat-launcher-text {
+.niko-bar-content {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
-  transition: opacity 0.22s ease, transform 0.22s ease;
-  min-width: 140px;
+  line-height: 1.25;
 }
 
-.cf-chat-launcher-text.cf-text-fade-out {
-  opacity: 0;
-  transform: translateY(-3px);
+.niko-bar-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.cf-chat-launcher-text.cf-text-fade-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.cf-launcher-dynamic-title {
-  font-size: 0.88rem;
+.niko-bar-title {
+  font-family: var(--niko-font-head);
   font-weight: 800;
-  color: #FFFFFF;
-  white-space: nowrap;
+  font-size: 0.95rem;
   letter-spacing: -0.2px;
+  color: #FFFFFF;
 }
 
-.cf-launcher-dynamic-sub {
-  font-size: 0.68rem;
-  color: #BAE6FD;
+.niko-verified-badge {
+  width: 14px;
+  height: 14px;
+  color: var(--niko-cyan);
+}
+
+.niko-bar-sub {
+  font-family: var(--niko-font-body);
+  font-size: 0.76rem;
   font-weight: 600;
-  white-space: nowrap;
-  letter-spacing: 0.2px;
+  color: #94A3B8;
+  letter-spacing: -0.1px;
 }
 
-/* ── Chat Main Panel Container (Elevated Above Launcher) ── */
+.niko-bar-close {
+  background: transparent;
+  border: none;
+  color: #64748B;
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 0 2px 0 6px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.niko-bar-close:hover {
+  color: #EF4444;
+}
+
+/* ── 3. Primary Floating Action Button (FAB Orb) ── */
+.niko-chat-fab {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #081C33 0%, #0284C7 55%, #0E8A78 100%);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.45), 0 4px 12px rgba(8, 28, 51, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #FFFFFF;
+  padding: 0;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: nikoFloatingBob 4s ease-in-out infinite 0.5s;
+  outline: none !important;
+}
+
+.niko-chat-fab:hover {
+  transform: translateY(-5px) scale(1.06);
+  box-shadow: 0 18px 45px rgba(2, 132, 199, 0.6), 0 6px 16px rgba(14, 138, 120, 0.35);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.niko-fab-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.5);
+  animation: nikoAuraPing 2.8s cubic-bezier(0.2, 1, 0.4, 1) infinite;
+  pointer-events: none;
+}
+
+.niko-fab-inner {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.niko-fab-icon {
+  width: 26px;
+  height: 26px;
+  position: absolute;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.niko-icon-chat {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.niko-icon-close {
+  opacity: 0;
+  transform: scale(0.4) rotate(-90deg);
+}
+
+.niko-chat-fab.is-open .niko-icon-chat {
+  opacity: 0;
+  transform: scale(0.4) rotate(90deg);
+}
+
+.niko-chat-fab.is-open .niko-icon-close {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.niko-fab-status-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--niko-green);
+  border: 2.5px solid #081C33;
+  box-shadow: 0 0 8px var(--niko-green);
+}
+
+/* ── 4. Chat Panel Window ── */
+.niko-chat-panel,
 .cf-chat-panel {
   position: fixed;
-  bottom: 100px;
-  left: 30px;
+  bottom: 96px;
+  left: 24px;
   right: auto;
-  width: 410px;
-  max-width: calc(100vw - 36px);
-  height: 620px;
-  max-height: calc(100vh - 140px);
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  height: 590px;
+  max-height: calc(100vh - 120px);
   background: #FFFFFF;
-  border-radius: 22px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 28px 75px rgba(8, 28, 51, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 25px 65px -10px rgba(8, 28, 51, 0.4), 0 0 0 1px rgba(2, 132, 199, 0.2);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  z-index: 1050;
+  z-index: 1055;
   opacity: 0;
-  visibility: hidden;
-  transform: translateY(24px) scale(0.92);
+  pointer-events: none;
+  transform: translateY(20px) scale(0.95);
   transform-origin: bottom left;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  font-family: var(--cf-font-body, 'Inter', sans-serif);
 }
 
+.niko-chat-panel.is-active,
+.niko-chat-panel.active,
 .cf-chat-panel.active {
   opacity: 1;
-  visibility: visible;
+  pointer-events: auto;
   transform: translateY(0) scale(1);
 }
 
-/* ── Header ── */
+/* Panel Header */
+.niko-panel-header,
 .cf-chat-header {
-  background: linear-gradient(135deg, #0D1A31 0%, #081426 60%, #0583C2 100%);
+  background: linear-gradient(135deg, #081C33 0%, #0B2545 50%, #0284C7 100%);
   color: #FFFFFF;
   padding: 16px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 3px solid #0284C7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
 }
 
+.niko-header-clinic,
 .cf-chat-header-brand {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
+.niko-header-avatar,
 .cf-chat-avatar {
+  position: relative;
   width: 42px;
   height: 42px;
   border-radius: 50%;
   background: #FFFFFF;
-  padding: 2px;
-  border: 2px solid #38BDF8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
 }
 
-.cf-chat-avatar img {
+.niko-header-logo {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 50%;
 }
 
+.niko-header-dot,
+.cf-chat-status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--niko-green);
+  border: 2px solid #081C33;
+  box-shadow: 0 0 6px var(--niko-green);
+}
+
+.niko-header-info {
+  line-height: 1.25;
+}
+
+.niko-header-title,
 .cf-chat-header-title {
-  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-family: var(--niko-font-head);
   font-weight: 800;
   font-size: 1.05rem;
-  line-height: 1.2;
   margin: 0;
-  color: #FFFFFF;
-}
-
-.cf-chat-header-subtitle {
-  font-size: 0.75rem;
-  color: #BAE6FD;
+  color: #FFFFFF !important;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
-.cf-chat-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 6px #10B981;
+.niko-header-badge {
+  background: rgba(56, 189, 248, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38BDF8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
 }
 
+.niko-header-subtitle,
+.cf-chat-header-subtitle {
+  font-family: var(--niko-font-body);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 2px 0 0 0;
+  font-weight: 500;
+}
+
+.niko-header-actions,
 .cf-chat-header-actions {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
+.niko-header-btn,
 .cf-chat-header-btn {
   background: rgba(255, 255, 255, 0.12);
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
   width: 32px;
   height: 32px;
@@ -329,30 +359,35 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
   cursor: pointer;
   transition: all 0.2s ease;
+  font-size: 0.88rem;
 }
 
+.niko-header-btn:hover,
 .cf-chat-header-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-  color: #38BDF8;
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.08);
 }
 
-/* ── Chat Messages Body ── */
+/* ── 5. Messages Body ── */
+.niko-panel-body,
 .cf-chat-body {
-  flex: 1;
+  flex-grow: 1;
   overflow-y: auto;
-  padding: 16px;
-  background: #F8FAFC;
+  padding: 20px 18px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
+/* Custom Scrollbar */
+.niko-panel-body::-webkit-scrollbar,
 .cf-chat-body::-webkit-scrollbar {
   width: 5px;
 }
+.niko-panel-body::-webkit-scrollbar-thumb,
 .cf-chat-body::-webkit-scrollbar-thumb {
   background: #CBD5E1;
   border-radius: 10px;
@@ -361,515 +396,281 @@
 /* Message Rows */
 .cf-chat-msg-row {
   display: flex;
-  gap: 10px;
-  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 85%;
 }
 
 .cf-chat-msg-row.user {
-  justify-content: flex-end;
+  align-self: flex-end;
+  align-items: flex-end;
 }
 
 .cf-chat-msg-row.assistant {
-  justify-content: flex-start;
+  align-self: flex-start;
+  align-items: flex-start;
 }
 
 .cf-chat-msg-bubble {
-  max-width: 86%;
   padding: 12px 16px;
-  border-radius: 16px;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  border-radius: 18px;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  font-family: var(--niko-font-body);
   position: relative;
-  word-wrap: break-word;
+  word-break: break-word;
 }
 
 .cf-chat-msg-row.user .cf-chat-msg-bubble {
-  background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
   color: #FFFFFF;
   border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
 }
 
 .cf-chat-msg-row.assistant .cf-chat-msg-bubble {
   background: #FFFFFF;
   color: #1E293B;
-  border: 1px solid #E2E8F0;
   border-bottom-left-radius: 4px;
-  box-shadow: 0 2px 8px rgba(8, 28, 51, 0.04);
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 14px rgba(8, 28, 51, 0.04);
 }
 
 .cf-chat-msg-time {
   font-size: 0.68rem;
   color: #94A3B8;
-  margin-top: 4px;
-  text-align: right;
+  padding: 0 4px;
 }
 
-/* Rich Cards inside Chat */
-.cf-chat-card {
-  background: #FFFFFF;
-  border: 1.5px solid #E2E8F0;
-  border-radius: 14px;
-  padding: 14px;
-  margin-top: 10px;
-  box-shadow: 0 4px 12px rgba(8, 28, 51, 0.05);
-}
-
-.cf-chat-card-title {
-  font-family: var(--cf-font-head, 'Outfit', sans-serif);
-  font-weight: 800;
-  font-size: 0.95rem;
-  color: #0B2545;
-  margin-bottom: 6px;
-}
-
-.cf-chat-card-price {
-  font-size: 0.85rem;
-  color: #0284C7;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.cf-chat-card-btn {
-  display: block;
-  text-align: center;
-  background: #0284C7;
-  color: #FFFFFF;
-  padding: 8px 12px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.82rem;
-  transition: background 0.2s ease;
-  margin-top: 8px;
-}
-
-.cf-chat-card-btn:hover {
-  background: #0369A1;
-  color: #FFFFFF;
-}
-
-.cf-chat-card-btn.outline {
-  background: transparent;
-  color: #0284C7;
-  border: 1px solid #0284C7;
-}
-
-.cf-chat-card-btn.outline:hover {
-  background: #F0F9FF;
-}
-
-.cf-chat-card-btn.whatsapp {
-  background: #25D366;
-  color: #FFFFFF;
-}
-
-.cf-chat-card-btn.whatsapp:hover {
-  background: #1EBE5D;
-}
-
-/* Quick Action Chips */
-.cf-chat-quick-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px 16px;
-  background: #F8FAFC;
-  border-top: 1px solid #F1F5F9;
-}
-
-.cf-chat-chip {
-  background: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  color: #0284C7;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.cf-chat-chip:hover {
-  background: #0284C7;
-  color: #FFFFFF;
-  border-color: #0284C7;
-}
-
-/* Typing Indicator */
-.cf-chat-typing-wrap {
-  padding: 8px 16px 12px 16px;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  animation: cfFadeIn 0.3s ease;
-}
-
-.cf-chat-typing-bubble {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  background: #FFFFFF;
-  border-radius: 18px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 4px 14px rgba(8, 28, 51, 0.06);
-  width: fit-content;
-}
-
-.cf-chat-panel img {
-  max-width: 100%;
-}
-
-.cf-chat-typing-avatar {
-  width: 22px !important;
-  height: 22px !important;
-  min-width: 22px !important;
-  min-height: 22px !important;
-  max-width: 22px !important;
-  max-height: 22px !important;
-  border-radius: 50% !important;
-  overflow: hidden !important;
-  background: #F1F5F9 !important;
-  flex-shrink: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.cf-chat-typing-avatar img {
-  width: 22px !important;
-  height: 22px !important;
-  max-width: 22px !important;
-  max-height: 22px !important;
-  object-fit: cover !important;
-  display: block !important;
-  border-radius: 50% !important;
-}
-
-.cf-chat-typing-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #0284C7;
-  letter-spacing: -0.1px;
-}
-
-.cf-chat-typing-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  margin-left: 2px;
-}
-
-.cf-chat-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #0284C7;
-  animation: cfBounce 1.4s infinite ease-in-out both;
-}
-
-.cf-chat-dot:nth-child(1) { animation-delay: -0.32s; }
-.cf-chat-dot:nth-child(2) { animation-delay: -0.16s; }
-
-/* ── Rich Markdown Typography & Paragraphs in Chat Bubbles ── */
-.cf-chat-msg-bubble {
-  max-width: 88%;
-  padding: 14px 18px;
-  border-radius: 18px;
-  font-size: 0.92rem;
-  line-height: 1.7;
-  position: relative;
-  word-wrap: break-word;
-}
-
-.cf-chat-msg-bubble p,
-.cf-md-p {
-  margin-top: 0;
-  margin-bottom: 12px;
-  line-height: 1.7;
-}
-
-.cf-chat-msg-bubble p:last-child,
-.cf-md-p:last-child {
-  margin-bottom: 0;
-}
-
-.cf-chat-msg-bubble strong,
+/* Markdown within Bubble */
 .cf-md-bold {
   font-weight: 700;
-  color: #0F172A;
+  color: #0B2545;
 }
-
-.cf-chat-msg-row.user .cf-chat-msg-bubble strong {
+.cf-chat-msg-row.user .cf-md-bold {
   color: #FFFFFF;
-  font-weight: 700;
 }
 
 .cf-md-heading {
-  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-family: var(--niko-font-head);
   font-weight: 800;
+  font-size: 1.05rem;
   color: #0B2545;
-  font-size: 1rem;
-  margin-top: 16px;
-  margin-bottom: 8px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #F1F5F9;
-  line-height: 1.4;
-  display: block;
-}
-
-.cf-md-heading:first-child {
-  margin-top: 0;
-}
-
-/* Key-Value Block Card */
-.cf-md-card {
-  background: #F8FAFC;
-  border-left: 3.5px solid #0284C7;
-  padding: 10px 14px;
-  margin: 10px 0;
-  border-radius: 0 10px 10px 0;
-}
-
-.cf-md-card-head {
-  font-weight: 700;
-  color: #0B2545;
-  font-size: 0.92rem;
-  margin-bottom: 4px;
-}
-
-.cf-md-card-body {
-  color: #334155;
-  font-size: 0.88rem;
-  line-height: 1.6;
-}
-
-.cf-md-list {
-  padding-left: 0;
-  margin: 8px 0;
-  list-style: none;
-}
-
-.cf-md-list-item {
-  position: relative;
-  padding-left: 18px;
-  margin-bottom: 6px;
-  line-height: 1.6;
-}
-
-.cf-md-list-item::before {
-  content: '•';
-  position: absolute;
-  left: 3px;
-  top: 0;
-  color: #0284C7;
-  font-weight: 900;
-  font-size: 1.15rem;
-  line-height: 1.3;
-}
-
-.cf-md-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  margin: 12px 0;
-  border-radius: 10px;
-  border: 1px solid #E2E8F0;
-  background: #FFFFFF;
-}
-
-.cf-md-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.84rem;
-  text-align: left;
-}
-
-.cf-md-table th {
-  background: #F8FAFC;
-  color: #0F172A;
-  font-weight: 700;
-  padding: 9px 12px;
-  border-bottom: 2px solid #E2E8F0;
-  white-space: nowrap;
-}
-
-.cf-md-table td {
-  padding: 8px 12px;
-  border-bottom: 1px solid #F1F5F9;
-  color: #334155;
-  vertical-align: top;
-  line-height: 1.55;
-}
-
-.cf-md-table tr:last-child td {
-  border-bottom: none;
-}
-
-.cf-md-table tr:hover td {
-  background: #F0F9FF;
+  margin: 10px 0 6px;
 }
 
 .cf-md-quote {
   border-left: 3px solid #0284C7;
-  padding: 8px 14px;
-  margin: 10px 0;
-  background: #F0F9FF;
-  border-radius: 0 8px 8px 0;
-  color: #0369A1;
-  font-size: 0.88rem;
+  padding-left: 10px;
+  margin: 6px 0;
+  color: #475569;
   font-style: italic;
-  line-height: 1.6;
 }
 
-.cf-md-hr {
-  border: none;
-  height: 1px;
-  background: #E2E8F0;
-  margin: 14px 0;
+/* Quick Action Chips */
+.niko-quick-chips,
+.cf-chat-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  flex-shrink: 0;
 }
 
-.cf-md-code-block {
-  background: #0F172A;
-  color: #E2E8F0;
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-family: monospace;
-  font-size: 0.82rem;
-  overflow-x: auto;
-  margin: 10px 0;
+.cf-chat-chip {
+  background: #FFFFFF;
+  border: 1px solid rgba(2, 132, 199, 0.3);
+  color: #0284C7;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--niko-font-body);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);
 }
 
-/* Footer Input Bar */
-.cf-chat-footer {
-  padding: 12px 16px;
+.cf-chat-chip:hover {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  border-color: #0284C7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+/* Typing Indicator */
+.niko-typing-wrap {
+  padding: 8px 18px;
+  background: transparent;
+}
+
+.niko-typing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 6px 14px;
+  border-radius: 50px;
+  box-shadow: 0 3px 10px rgba(8, 28, 51, 0.05);
+}
+
+.niko-typing-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.niko-typing-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.niko-typing-text {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #0284C7;
+}
+
+.niko-typing-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.niko-typing-dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #0284C7;
+  animation: nikoTypingPulse 1.4s infinite ease-in-out both;
+}
+
+.niko-typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.niko-typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+/* ── 6. Panel Footer Input ── */
+.niko-panel-footer {
+  padding: 12px 16px 14px;
   background: #FFFFFF;
   border-top: 1px solid #E2E8F0;
+  flex-shrink: 0;
 }
 
-.cf-chat-input-wrap {
+.niko-input-container {
   display: flex;
   align-items: center;
   gap: 8px;
   background: #F1F5F9;
-  border: 1px solid #CBD5E1;
-  border-radius: 25px;
-  padding: 4px 6px 4px 14px;
-  transition: border-color 0.2s ease;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 50px;
+  padding: 4px 6px 4px 16px;
+  transition: all 0.25s ease;
 }
 
-.cf-chat-input-wrap:focus-within {
-  border-color: #0284C7;
+.niko-input-container:focus-within {
   background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  border-color: #0284C7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
 }
 
+.niko-chat-input,
 .cf-chat-input {
-  flex: 1;
-  border: none;
+  flex-grow: 1;
   background: transparent;
+  border: none;
   outline: none;
-  font-size: 0.88rem;
-  color: #0F172A;
-  font-family: inherit;
+  font-family: var(--niko-font-body);
+  font-size: 0.9rem;
+  color: #0B2545;
+  padding: 6px 0;
 }
 
+.niko-chat-input::placeholder,
+.cf-chat-input::placeholder {
+  color: #94A3B8;
+}
+
+.niko-send-btn,
 .cf-chat-send-btn {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #0284C7;
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
   color: #FFFFFF;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.2s ease;
+  box-shadow: 0 3px 8px rgba(2, 132, 199, 0.35);
+  flex-shrink: 0;
 }
 
+.niko-send-btn svg {
+  width: 16px;
+  height: 16px;
+  transform: translate(1px, -1px);
+}
+
+.niko-send-btn:hover,
 .cf-chat-send-btn:hover {
-  background: #0369A1;
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.5);
 }
 
-.cf-chat-send-btn:disabled {
-  background: #CBD5E1;
-  cursor: not-allowed;
-  transform: none;
+.niko-footer-caption {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #94A3B8;
+  margin-top: 8px;
+  font-weight: 500;
 }
 
-/* ── Keyframe Animations ── */
-@keyframes cfFloatingLevitate {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-  100% {
-    transform: translateY(0);
-  }
+/* ── 7. Animations ── */
+@keyframes nikoFloatingBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
-@keyframes cfAuraPulse {
-  0% {
-    opacity: 0.85;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.4);
-  }
+@keyframes nikoAuraPing {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
 }
 
-@keyframes cfShimmerLight {
-  0% { left: -100%; }
-  30% { left: 140%; }
-  100% { left: 140%; }
+@keyframes nikoPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
 }
 
-@keyframes cfHandWave {
-  0% { transform: rotate(0deg); }
-  10% { transform: rotate(14deg); }
-  20% { transform: rotate(-8deg); }
-  30% { transform: rotate(14deg); }
-  40% { transform: rotate(-4deg); }
-  50% { transform: rotate(10deg); }
-  60% { transform: rotate(0deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes cfBounce {
+@keyframes nikoTypingPulse {
   0%, 80%, 100% { transform: scale(0); }
   40% { transform: scale(1); }
 }
 
-/* ── Mobile Responsive Overlay ── */
-@media (max-width: 576px) {
-  .cf-chat-launcher-container {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    left: 14px;
-    z-index: 1030;
+/* ── 8. Mobile Responsiveness ── */
+@media (max-width: 575.98px) {
+  .niko-chat-widget-container {
+    bottom: 18px;
+    left: 18px;
   }
+  .niko-chat-floating-bar {
+    display: none; /* Hide wide pill on extra small mobile to prevent screen clutter */
+  }
+  .niko-chat-panel,
   .cf-chat-panel {
-    bottom: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    max-width: 100vw;
-    max-height: 100dvh;
-    border-radius: 0;
-    transform-origin: center;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  .cf-chat-launcher {
-    padding: 8px 14px 8px 10px;
-    font-size: 0.84rem;
-  }
-  .cf-chat-input {
-    font-size: 16px !important; /* Prevent iOS Safari auto-zoom */
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
   }
 }
