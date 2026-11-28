@@ -255,8 +255,8 @@ UNFOLD = {
     "SITE_HEADER": "Niko Dental and Health Care",
     "SITE_URL": "/",
     "SITE_ICON": {
-        "light": lambda request: static("main/img/logo.jpg"),
-        "dark": lambda request: static("main/img/logo.jpg"),
+        "light": lambda request: static("main/img/niko-logo-emblem.png"),
+        "dark": lambda request: static("main/img/niko-logo-emblem.png"),
     },
     "COLORS": {
         "primary": {

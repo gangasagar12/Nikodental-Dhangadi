@@ -17,16 +17,17 @@
 
     <title>{% block title %}Niko Dental and Health Care Dhangadhi{% endblock %}</title>
     <!-- Favicon -->
-    <link rel="icon" type="image/jpeg" href="{% static 'main/img/care-first-logo.jpeg' %}">
-    <link rel="shortcut icon" type="image/jpeg" href="{% static 'main/img/care-first-logo.jpeg' %}">
-    <link rel="apple-touch-icon" href="{% static 'main/img/care-first-logo.jpeg' %}">
+    <link rel="icon" type="image/x-icon" href="{% static 'main/img/favicon.ico' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'main/img/favicon.png' %}">
+    <link rel="shortcut icon" href="{% static 'main/img/favicon.ico' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'main/img/apple-touch-icon.png' %}">
     <!-- Technical SEO & Social Meta -->
     <link rel="canonical" href="{{ request.build_absolute_uri }}" />
     <meta property="og:title" content="{% block og_title %}Niko Dental and Health Care Dhangadhi{% endblock %}" />
     <meta property="og:description" content="{% block og_desc %}Premium dental care, advanced treatments, and compassionate patient care in Dhangadhi.{% endblock %}" />
     <meta property="og:url" content="{{ request.build_absolute_uri }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'main/img/care-first-logo.jpeg' %}" />
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'main/img/niko-logo.png' %}" />
     
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{% block twitter_title %}Niko Dental and Health Care{% endblock %}" />
@@ -41,7 +42,7 @@
       "@context": "https://schema.org",
       "@type": "Dentist",
       "name": "Niko Dental and Health Care Dhangadhi",
-      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'main/img/care-first-logo.jpeg' %}",
+      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'main/img/niko-logo.png' %}",
       "@id": "{{ request.scheme }}://{{ request.get_host }}/#dhangadhi",
       "url": "{{ request.scheme }}://{{ request.get_host }}/",
       "telephone": "+977-091-591181",

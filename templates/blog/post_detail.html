@@ -1,4 +1,4 @@
-﻿{% extends 'base.html' %}
+{% extends 'base.html' %}
 {% load static i18n %}
 
 {% block title %}{% if post.meta_title %}{{ post.meta_title }}{% else %}{{ post.title }} — Niko Dental and Health Care Blog{% endif %}{% endblock %}
@@ -29,7 +29,7 @@
     "name": "Niko Dental and Health Care",
     "logo": {
       "@type": "ImageObject",
-      "url": "{{ request.scheme }}://{{ request.get_host }}{% static 'main/img/logo.jpg' %}"
+      "url": "{{ request.scheme }}://{{ request.get_host }}{% static 'main/img/niko-logo.png' %}"
     }
   },
   "datePublished": "{{ post.published_date|date:'Y-m-d' }}"

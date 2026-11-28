@@ -1,4 +1,4 @@
-﻿{% load static %}
+{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07192F">
   <title>{{ title|default:"Clinic Dashboard" }} — Niko Dental and Health Care</title>
-  <link rel="icon" type="image/jpeg" href="{% static 'main/img/care-first-logo.jpeg' %}">
+  <link rel="icon" type="image/png" href="{% static 'main/img/niko-logo-emblem.png' %}">
+  <link rel="shortcut icon" href="{% static 'main/img/favicon.ico' %}">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +31,7 @@
     <aside class="cf-dash-sidebar" id="cfDashSidebar">
       <div class="cf-dash-brand">
         <a href="{% url 'dashboard:home' %}" class="d-flex align-items-center gap-3 text-decoration-none">
-          <img src="{% static 'main/img/care-first-logo.jpeg' %}" alt="Clinic Logo" class="cf-dash-brand-logo">
+          <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Clinic Logo" class="cf-dash-brand-logo" style="object-fit: contain; background: #FFFFFF; border-radius: 50%;">
           <div>
             <h1 class="cf-dash-brand-title">Niko Dental and Health Care</h1>
             <p class="cf-dash-brand-subtitle">Command Center</p>
