@@ -31,7 +31,7 @@
 
 .gallery-hero h1 {
   font-family: var(--cf-font-head, 'Outfit', sans-serif);
-  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-size: clamp(1.65rem, 2.8vw, 2rem);
   font-weight: 800;
   color: #FFFFFF;
   margin-bottom: 12px;
@@ -80,7 +80,7 @@
 
 .section-heading {
   font-family: var(--cf-font-head, 'Outfit', sans-serif);
-  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   font-weight: 800;
   color: #0B2545;
   line-height: 1.25;
@@ -424,7 +424,7 @@
 
 .nd-cta-strip h2 {
   font-family: var(--cf-font-head);
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   color: #fff;
   font-weight: 700;
   margin-bottom: 10px;

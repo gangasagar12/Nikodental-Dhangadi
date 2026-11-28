@@ -247,7 +247,7 @@
 /* Standard Section Headings & Subtitles */
 .cf-section-title,
 .nd-section-title {
-  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   font-weight: 800;
   color: var(--cf-navy, #081C33);
   font-family: var(--cf-font-head, 'Outfit', sans-serif);

@@ -75,18 +75,43 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Typography Hierarchy Scale */
-.display-1 { font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 800; }
-.display-2 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 800; }
-.display-3 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; }
-.display-4 { font-size: clamp(1.85rem, 3.5vw, 2.75rem); font-weight: 800; }
+/* Typography Hierarchy Scale (Capped at 2rem maximum everywhere) */
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+h1, .h1 {
+  font-size: clamp(1.65rem, 2.8vw, 2rem) !important;
+  font-weight: 800;
+  line-height: 1.25;
+}
 
-h1, .h1 { font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 800; }
-h2, .h2 { font-size: clamp(1.65rem, 2.5vw, 2.15rem); font-weight: 800; }
-h3, .h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); font-weight: 700; }
-h4, .h4 { font-size: 1.25rem; font-weight: 700; }
-h5, .h5 { font-size: 1.1rem; font-weight: 700; }
-h6, .h6 { font-size: 0.95rem; font-weight: 700; }
+h2, .h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem) !important;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+h3, .h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem) !important;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+h4, .h4 {
+  font-size: 1.15rem !important;
+  font-weight: 700;
+}
+
+h5, .h5 {
+  font-size: 1rem !important;
+  font-weight: 700;
+}
+
+h6, .h6 {
+  font-size: 0.875rem !important;
+  font-weight: 700;
+}
 
 /* Custom Badge Pill */
 .cf-badge {

@@ -24,7 +24,7 @@
   color: var(--cf-primary-dark, #0b4a41);
   font-family: var(--cf-font-head, serif);
   font-weight: 800;
-  font-size: 2.8rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
   margin-bottom: 15px;
 }
 
@@ -284,7 +284,7 @@
 
 @media (max-width: 768px) {
   .google-reviews-title {
-    font-size: 2.2rem;
+    font-size: 1.4rem;
   }
   .google-review-card {
     padding: 30px 20px;

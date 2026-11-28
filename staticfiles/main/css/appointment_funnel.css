@@ -144,9 +144,9 @@
 
 .cf-hero-title {
   font-family: var(--cf-font-head, 'Outfit', sans-serif);
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.25;
   color: #FFFFFF !important;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   margin-bottom: 14px;
