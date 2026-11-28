@@ -364,7 +364,7 @@
         }
       }
     } catch (err) {
-      alert('A network error occurred. Please call +977 980-7464136 to book directly.');
+      alert('A network error occurred. Please call +977 981-2646607 to book directly.');
       if (nextBtn) {
         nextBtn.disabled = false;
         nextBtn.innerHTML = '<i class="bi bi-shield-check me-2"></i> Submit Appointment Request';

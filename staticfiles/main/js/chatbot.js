@@ -296,9 +296,9 @@
         if (actionText === 'Book Appointment' || actionText.startsWith('Book')) {
           startAppointmentModal();
         } else if (actionText === 'Call Clinic' || actionText.startsWith('Call')) {
-          window.location.href = 'tel:+9779807464136';
+          window.location.href = 'tel:+9779812646607';
         } else if (actionText.includes('WhatsApp')) {
-          window.open('https://wa.me/9779807464136', '_blank');
+          window.open('https://wa.me/9779812646607', '_blank');
         } else {
           sendMessage(actionText);
         }
@@ -364,12 +364,12 @@
       } else {
         appendMessage(
           'assistant',
-          res.error || "I'm having a little trouble connecting right now. You can call Niko Dental directly at **+977 980-7464136** or chat with us on WhatsApp.",
+          res.error || "I'm having a little trouble connecting right now. You can call Niko Dental directly at **+977 981-2646607** or chat with us on WhatsApp.",
           null,
           [{
             type: 'contact_card',
-            phone: '+977 980-7464136',
-            whatsapp_url: 'https://wa.me/9779807464136'
+            phone: '+977 981-2646607',
+            whatsapp_url: 'https://wa.me/9779812646607'
           }],
           ["Call Clinic", "WhatsApp Niko Dental", "Try Again"]
         );
@@ -378,12 +378,12 @@
       showTyping(false);
       appendMessage(
         'assistant',
-        "Our connection had a momentary hiccup. Please call Niko Dental directly at **+977 980-7464136** or message us on WhatsApp.",
+        "Our connection had a momentary hiccup. Please call Niko Dental directly at **+977 981-2646607** or message us on WhatsApp.",
         null,
         [{
           type: 'contact_card',
-          phone: '+977 980-7464136',
-          whatsapp_url: 'https://wa.me/9779807464136'
+          phone: '+977 981-2646607',
+          whatsapp_url: 'https://wa.me/9779812646607'
         }]
       );
     } finally {
@@ -716,7 +716,7 @@
         }
       } catch (e) {
         showTyping(false);
-        appendMessage('assistant', "Could not submit your request. Please call **+977 980-7464136**.");
+        appendMessage('assistant', "Could not submit your request. Please call **+977 981-2646607**.");
       }
     },
     sendFeedback: async (msgId, rating, btnEl) => {

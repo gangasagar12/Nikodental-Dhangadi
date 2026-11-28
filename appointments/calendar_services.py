@@ -5,11 +5,11 @@ from django.utils import timezone
 
 def get_slot_datetimes(preferred_date, preferred_time: str):
     """
-    Returns (start_dt, end_dt) formatted as naive/Kathmandu datetime for calendar exports.
+    Returns (start_dt, end_dt) formatted as naive/Dhangadhi datetime for calendar exports.
     """
     date_val = preferred_date or (timezone.now().date() + datetime.timedelta(days=1))
     
-    # Map slots to realistic Kathmandu time (UTC+5:45)
+    # Map slots to realistic Dhangadhi time (UTC+5:45)
     time_map = {
         'morning': (datetime.time(9, 0), datetime.time(10, 0)),
         'afternoon': (datetime.time(13, 0), datetime.time(14, 0)),
@@ -59,7 +59,7 @@ def generate_google_calendar_url(appointment, request=None) -> str:
         'dates': f"{fmt_start}/{fmt_end}",
         'details': "\n".join(desc_lines),
         'location': location,
-        'ctz': 'Asia/Kathmandu',
+        'ctz': 'Asia/Dhangadhi',
     }
 
     return f"https://calendar.google.com/calendar/render?{urllib.parse.urlencode(params)}"
@@ -101,8 +101,8 @@ def generate_icalendar_content(appointment, request=None) -> str:
         "BEGIN:VEVENT\r\n"
         f"UID:{appointment.access_token or appointment.display_booking_id}@nikodental.com.np\r\n"
         f"DTSTAMP:{dtstamp}\r\n"
-        f"DTSTART;TZID=Asia/Kathmandu:{dtstart}\r\n"
-        f"DTEND;TZID=Asia/Kathmandu:{dtend}\r\n"
+        f"DTSTART;TZID=Asia/Dhangadhi:{dtstart}\r\n"
+        f"DTEND;TZID=Asia/Dhangadhi:{dtend}\r\n"
         f"SUMMARY:{summary}\r\n"
         f"DESCRIPTION:{description}\r\n"
         f"LOCATION:{location}\r\n"

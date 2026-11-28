@@ -15,8 +15,7 @@ from appointments.reminder_services import get_upcoming_reminders_summary, send_
 from appointments.whatsapp_services import generate_whatsapp_templates
 from main.models import Service, Doctor, PricingCategory, PricingItem, SpecialOffer, Testimonial, SiteSettings, ContactMessage, HeroSlide, ClinicGallery
 from media_center.models import Video
-from loyalty.models import PatientLoyaltyProfile, LoyaltyReward, normalize_phone
-from loyalty.services import record_treatment_completion, apply_reward_to_bill
+
 from blogs.models import Category, Post
 from .forms import (
     AppointmentForm, ServiceForm, DoctorForm, PricingCategoryForm,
@@ -212,8 +211,6 @@ def appointment_detail(request, pk):
                 appointment.checked_in_at = timezone.now()
             elif new_status == 'completed' and not was_completed:
                 appointment.completed_at = timezone.now()
-                if appointment.loyalty_status in ['none', '']:
-                    appointment.loyalty_status = 'awaiting_verification'
 
             appointment.save()
 
@@ -225,18 +222,8 @@ def appointment_detail(request, pk):
                 except Exception as e:
                     print(f"Error sending status update email: {e}")
 
-            if new_status == 'completed' and not was_completed:
-                messages.success(
-                    request,
-                    f"Visit marked as Completed. Placed in 'Awaiting Loyalty Verification' queue for receptionist review."
-                )
-            else:
-                messages.success(request, f"Appointment status updated to '{appointment.get_status_display()}'.")
+            messages.success(request, f"Appointment status updated to '{appointment.get_status_display()}'.")
             return redirect('dashboard:appointment_detail', pk=pk)
-
-    # Fetch patient's loyalty profile & active rewards for receptionist display
-    norm_phone = normalize_phone(appointment.phone)
-    loyalty_profile = PatientLoyaltyProfile.objects.filter(normalized_phone=norm_phone).first()
 
     # Pre-generate WhatsApp message templates for 1-click dispatch
     from appointments.whatsapp_services import generate_whatsapp_templates
@@ -248,8 +235,6 @@ def appointment_detail(request, pk):
         'appointment': appointment,
         'status_choices': Appointment.STATUS_CHOICES,
         'payment_status_choices': Appointment.PAYMENT_STATUS_CHOICES,
-        'loyalty_profile': loyalty_profile,
-        'active_rewards': loyalty_profile.active_rewards() if loyalty_profile else [],
         'whatsapp_data': whatsapp_data,
     }
     return render(request, 'dashboard/appointment_detail.html', context)
@@ -280,8 +265,6 @@ def appointment_update_status(request, pk):
                 appointment.checked_in_at = timezone.now()
             elif new_status == 'completed' and not was_completed:
                 appointment.completed_at = timezone.now()
-                if appointment.loyalty_status in ['none', '']:
-                    appointment.loyalty_status = 'awaiting_verification'
             appointment.save()
 
             # Trigger automated status update email to patient if status changed
@@ -293,15 +276,12 @@ def appointment_update_status(request, pk):
                     print(f"Error sending status update email: {e}")
 
             msg = f"Appointment status updated to '{appointment.get_status_display()}'."
-            if new_status == 'completed':
-                msg += " (Awaiting Loyalty Verification)"
 
             if request.headers.get('x-requested-with') == 'XMLHttpRequest':
                 return JsonResponse({
                     'success': True, 
                     'status': new_status, 
                     'status_display': appointment.get_status_display(),
-                    'loyalty_status': appointment.loyalty_status
                 })
             messages.success(request, msg)
     return redirect(request.META.get('HTTP_REFERER', 'dashboard:appointments'))
@@ -934,481 +914,6 @@ def gallery_delete(request, pk):
     g.delete()
     messages.success(request, "Gallery photo removed.")
     return redirect('dashboard:sliders')
-
-
-from loyalty.models import (
-    LoyaltyProgram, PatientLoyaltyProfile, LoyaltyReward, 
-    LoyaltyTransaction, LoyaltyNotificationLog, LoyaltyVerificationAuditLog
-)
-from loyalty.services import (
-    verify_and_grant_loyalty_progress, reject_loyalty_progress, 
-    record_treatment_completion, apply_reward_to_bill, expire_stale_rewards
-)
-from .forms import LoyaltyProgramForm
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_reception(request):
-    """
-    Primary Receptionist Desk & Patient Lookup:
-    Enables quick phone number search, visual progress indicator, available rewards,
-    and 1-click reward redemption for invoices without requiring any patient login.
-    """
-    expire_stale_rewards()
-    program = LoyaltyProgram.get_active_program()
-    q = request.GET.get('q', '').strip()
-
-    patient_result = None
-    all_patients_count = PatientLoyaltyProfile.objects.count()
-    active_rewards_count = LoyaltyReward.objects.filter(status='available', expires_at__gt=timezone.now()).count()
-    redeemed_rewards_count = LoyaltyReward.objects.filter(status='applied').count()
-    lifetime_treatments = PatientLoyaltyProfile.objects.aggregate(total=Sum('total_completed_eligible_treatments'))['total'] or 0
-
-    if q:
-        norm_q = normalize_phone(q)
-        patient_result = PatientLoyaltyProfile.objects.filter(
-            Q(normalized_phone__icontains=norm_q) |
-            Q(phone__icontains=q) |
-            Q(full_name__icontains=q) |
-            Q(patient_id__icontains=q)
-        ).first()
-
-    recent_transactions = LoyaltyTransaction.objects.select_related('patient', 'service').order_by('-created_at')[:10]
-    services = Service.objects.filter(is_active=True).order_by('order')
-
-    context = {
-        'title': 'Niko Smile Rewards — Reception Desk',
-        'active_page': 'loyalty',
-        'active_tab': 'reception',
-        'program': program,
-        'q': q,
-        'patient': patient_result,
-        'all_patients_count': all_patients_count,
-        'active_rewards_count': active_rewards_count,
-        'redeemed_rewards_count': redeemed_rewards_count,
-        'lifetime_treatments': lifetime_treatments,
-        'recent_transactions': recent_transactions,
-        'services': services,
-    }
-    return render(request, 'dashboard/loyalty_reception.html', context)
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_patient_lookup(request):
-    """AJAX endpoint for instant phone/patient search at reception."""
-    q = request.GET.get('q', '').strip()
-    if not q:
-        return JsonResponse({'success': False, 'error': 'No query provided'})
-
-    norm_q = normalize_phone(q)
-    patient = PatientLoyaltyProfile.objects.filter(
-        Q(normalized_phone__icontains=norm_q) |
-        Q(phone__icontains=q) |
-        Q(full_name__icontains=q) |
-        Q(patient_id__icontains=q)
-    ).first()
-
-    if not patient:
-        return JsonResponse({'success': False, 'found': False, 'message': 'No patient loyalty profile found for this query.'})
-
-    active_rewards = []
-    for r in patient.active_rewards():
-        active_rewards.append({
-            'id': r.id,
-            'reference': r.reward_reference,
-            'label': r.get_reward_display(),
-            'discount_percentage': float(r.discount_percentage),
-            'expires_at': r.expires_at.strftime('%d %b %Y'),
-            'days_remaining': r.days_remaining,
-        })
-
-    return JsonResponse({
-        'success': True,
-        'found': True,
-        'patient': {
-            'id': patient.id,
-            'patient_id': patient.patient_id,
-            'full_name': patient.full_name,
-            'phone': patient.phone,
-            'current_progress': patient.current_progress,
-            'required_treatments': patient.program.required_completed_treatments,
-            'current_cycle': patient.current_cycle,
-            'progress_dots': patient.progress_dots,
-            'total_completed': patient.total_completed_eligible_treatments,
-            'total_rewards_earned': patient.total_rewards_earned,
-            'total_rewards_redeemed': patient.total_rewards_redeemed,
-            'active_rewards': active_rewards,
-        }
-    })
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_apply_reward(request):
-    """Processes 1-click reward redemption on an invoice."""
-    if request.method != 'POST':
-        return redirect('dashboard:loyalty_reception')
-
-    reward_id = request.POST.get('reward_id')
-    phone = request.POST.get('phone', '').strip()
-    invoice_ref = request.POST.get('invoice_ref', '').strip()
-    bill_amount = request.POST.get('bill_amount', '0').strip()
-    notes = request.POST.get('notes', '').strip()
-
-    res = apply_reward_to_bill(
-        reward_id_or_ref=reward_id,
-        patient_phone=phone,
-        invoice_ref=invoice_ref,
-        total_bill_amount=bill_amount,
-        staff_user=request.user,
-        notes=notes
-    )
-
-    if request.headers.get('x-requested-with') == 'XMLHttpRequest':
-        return JsonResponse(res)
-
-    if res.get('success'):
-        messages.success(request, res.get('message', 'Reward successfully redeemed!'))
-    else:
-        messages.error(request, res.get('error', 'Could not apply reward.'))
-
-    return redirect(f"/dashboard/loyalty/?q={phone}")
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_record_visit(request):
-    """Manually records a completed treatment visit for walk-in patients."""
-    if request.method != 'POST':
-        return redirect('dashboard:loyalty_reception')
-
-    phone = request.POST.get('phone', '').strip()
-    full_name = request.POST.get('full_name', '').strip()
-    service_id = request.POST.get('service_id')
-    treatment_name = request.POST.get('treatment_name', '').strip()
-    invoice_ref = request.POST.get('invoice_ref', '').strip()
-    amount_paid = request.POST.get('amount_paid', '0').strip()
-    notes = request.POST.get('notes', '').strip()
-
-    service_obj = Service.objects.filter(pk=service_id).first() if service_id else None
-
-    res = record_treatment_completion(
-        phone=phone,
-        full_name=full_name,
-        service=service_obj,
-        treatment_name=treatment_name,
-        invoice_ref=invoice_ref,
-        amount_paid=amount_paid,
-        staff_user=request.user,
-        notes=notes
-    )
-
-    if res.get('success'):
-        if res.get('reward_unlocked'):
-            messages.success(request, f"🎉 3rd visit completed! Reward Unlocked for {full_name} ({res['reward_unlocked'].reward_reference} - 10% OFF)")
-        elif not res.get('already_processed'):
-            messages.success(request, f"Loyalty visit recorded: {res['new_progress']}/3 completed visits.")
-    else:
-        messages.error(request, res.get('message', 'Failed to record treatment visit.'))
-
-    return redirect(f"/dashboard/loyalty/?q={phone}")
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_rewards_list(request):
-    """Complete audit ledger of all issued, redeemed, and expired rewards."""
-    expire_stale_rewards()
-    q = request.GET.get('q', '').strip()
-    status_filter = request.GET.get('status', '').strip()
-
-    queryset = LoyaltyReward.objects.select_related('patient', 'program', 'applied_by').order_by('-unlocked_at')
-
-    if q:
-        norm_q = normalize_phone(q)
-        queryset = queryset.filter(
-            Q(reward_reference__icontains=q) |
-            Q(patient__normalized_phone__icontains=norm_q) |
-            Q(patient__phone__icontains=q) |
-            Q(patient__full_name__icontains=q) |
-            Q(applied_invoice_ref__icontains=q)
-        )
-    if status_filter:
-        queryset = queryset.filter(status=status_filter)
-
-    paginator = Paginator(queryset, 20)
-    page_number = request.GET.get('page', 1)
-    rewards = paginator.get_page(page_number)
-
-    context = {
-        'title': 'Rewards Audit Ledger — Niko Smile Rewards',
-        'active_page': 'loyalty',
-        'active_tab': 'rewards',
-        'rewards': rewards,
-        'q': q,
-        'status_filter': status_filter,
-        'status_choices': LoyaltyReward.STATUS_CHOICES,
-    }
-    return render(request, 'dashboard/loyalty_rewards.html', context)
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_reward_cancel(request, pk):
-    """Staff override to cancel an active reward with audit reason."""
-    if request.method == 'POST':
-        reward = get_object_or_404(LoyaltyReward, pk=pk)
-        reason = request.POST.get('reason', '').strip() or "Staff manual override"
-        reward.status = 'cancelled'
-        reward.cancellation_reason = reason
-        reward.save(update_fields=['status', 'cancellation_reason'])
-
-        LoyaltyTransaction.objects.create(
-            patient=reward.patient,
-            program=reward.program,
-            treatment_name=f"Cancelled Reward: {reward.reward_reference}",
-            transaction_type='reward_cancelled',
-            progress_added=0,
-            notes=f"Reward {reward.reward_reference} cancelled by {request.user.username}. Reason: {reason}",
-            created_by=request.user
-        )
-        messages.success(request, f"Reward {reward.reward_reference} was cancelled.")
-    return redirect('dashboard:loyalty_rewards')
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_program_settings(request):
-    """Admin configuration UI for Niko Smile Rewards rules."""
-    program = LoyaltyProgram.get_active_program()
-
-    if request.method == 'POST':
-        form = LoyaltyProgramForm(request.POST, instance=program)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "Niko Smile Rewards configuration updated successfully.")
-            return redirect('dashboard:loyalty_program')
-    else:
-        form = LoyaltyProgramForm(instance=program)
-
-    context = {
-        'title': 'Loyalty Program Rules & Settings',
-        'active_page': 'loyalty',
-        'active_tab': 'program',
-        'form': form,
-        'program': program,
-    }
-    return render(request, 'dashboard/loyalty_programs.html', context)
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_transactions_list(request):
-    """Complete immutable audit stream of all points, rewards, and redemptions."""
-    q = request.GET.get('q', '').strip()
-    tx_type = request.GET.get('type', '').strip()
-
-    queryset = LoyaltyTransaction.objects.select_related('patient', 'service', 'created_by').order_by('-created_at')
-
-    if q:
-        norm_q = normalize_phone(q)
-        queryset = queryset.filter(
-            Q(patient__normalized_phone__icontains=norm_q) |
-            Q(patient__phone__icontains=q) |
-            Q(patient__full_name__icontains=q) |
-            Q(invoice_reference__icontains=q) |
-            Q(treatment_name__icontains=q)
-        )
-    if tx_type:
-        queryset = queryset.filter(transaction_type=tx_type)
-
-    paginator = Paginator(queryset, 25)
-    page_number = request.GET.get('page', 1)
-    transactions = paginator.get_page(page_number)
-
-    context = {
-        'title': 'Loyalty Activity Ledger & Audit Logs',
-        'active_page': 'loyalty',
-        'active_tab': 'transactions',
-        'transactions': transactions,
-        'q': q,
-        'tx_type': tx_type,
-        'transaction_types': LoyaltyTransaction.TRANSACTION_TYPES,
-    }
-    return render(request, 'dashboard/loyalty_transactions.html', context)
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_verification_queue(request):
-    """
-    HUMAN VERIFICATION DESK:
-    Displays completed treatments awaiting receptionist verification for loyalty points.
-    Enforces human review before any loyalty points or notifications are granted.
-    """
-    program = LoyaltyProgram.get_active_program()
-    status_filter = request.GET.get('status', 'awaiting_verification')
-    q = request.GET.get('q', '').strip()
-
-    queryset = Appointment.objects.filter(status='completed').select_related('service', 'doctor', 'loyalty_verified_by')
-
-    if status_filter == 'awaiting_verification':
-        queryset = queryset.filter(loyalty_status='awaiting_verification')
-    elif status_filter == 'verified':
-        queryset = queryset.filter(loyalty_status='verified')
-    elif status_filter == 'not_eligible':
-        queryset = queryset.filter(loyalty_status='not_eligible')
-    elif status_filter == 'all':
-        queryset = queryset.filter(loyalty_status__in=['awaiting_verification', 'verified', 'not_eligible'])
-
-    if q:
-        norm_q = normalize_phone(q)
-        queryset = queryset.filter(
-            Q(phone__icontains=q) |
-            Q(full_name__icontains=q) |
-            Q(appointment_number__icontains=q) |
-            Q(service__title__icontains=q)
-        )
-
-    queryset = queryset.order_by('-completed_at', '-created_at')
-    paginator = Paginator(queryset, 20)
-    page_number = request.GET.get('page', 1)
-    appointments = paginator.get_page(page_number)
-
-    # Attach current loyalty progress preview for each appointment
-    for app in appointments:
-        norm_phone = normalize_phone(app.phone)
-        prof = PatientLoyaltyProfile.objects.filter(normalized_phone=norm_phone, program=program).first()
-        app.patient_profile = prof
-        current_p = prof.current_progress if prof else 0
-        app.preview_current_progress = current_p
-        app.preview_new_progress = current_p + 1
-        app.preview_will_unlock = (current_p + 1) >= program.required_completed_treatments
-
-    counts = {
-        'awaiting': Appointment.objects.filter(status='completed', loyalty_status='awaiting_verification').count(),
-        'verified': Appointment.objects.filter(status='completed', loyalty_status='verified').count(),
-        'not_eligible': Appointment.objects.filter(status='completed', loyalty_status='not_eligible').count(),
-    }
-
-    context = {
-        'title': 'Niko Smile Rewards — Human Verification Desk',
-        'active_page': 'loyalty',
-        'active_tab': 'verification',
-        'program': program,
-        'appointments': appointments,
-        'status_filter': status_filter,
-        'counts': counts,
-        'q': q,
-    }
-    return render(request, 'dashboard/loyalty_verification_queue.html', context)
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_verify_appointment(request, pk):
-    """
-    POST Action: Receptionist approves completed service for loyalty progress (+1 visit).
-    """
-    if request.method != 'POST':
-        return redirect('dashboard:loyalty_verification_queue')
-
-    appointment = get_object_or_404(Appointment, pk=pk)
-    notes = request.POST.get('notes', '').strip()
-    payment_status = request.POST.get('payment_status', appointment.payment_status)
-
-    if payment_status in dict(Appointment.PAYMENT_STATUS_CHOICES):
-        appointment.payment_status = payment_status
-        appointment.save(update_fields=['payment_status'])
-
-    res = verify_and_grant_loyalty_progress(
-        appointment=appointment,
-        staff_user=request.user,
-        notes=notes,
-        payment_status=payment_status
-    )
-
-    if res.get('success'):
-        if res.get('reward_unlocked'):
-            reward = res['reward_unlocked']
-            messages.success(
-                request,
-                f"🎉 Loyalty Verified for {appointment.full_name}! Threshold reached: Unlocked Reward {reward.reward_reference} ({reward.get_reward_display()}). Patient notified!"
-            )
-        elif res.get('already_processed'):
-            messages.info(request, res['message'])
-        else:
-            messages.success(
-                request,
-                f"✓ Loyalty Verified for {appointment.full_name} (+1 Visit). Progress updated: {res['previous_progress']}/3 → {res['new_progress']}/3. Notification dispatched!"
-            )
-    else:
-        messages.error(request, f"Verification Failed: {res.get('message', 'Unknown error')}")
-
-    return redirect(request.META.get('HTTP_REFERER', 'dashboard:loyalty_verification_queue'))
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_reject_appointment(request, pk):
-    """
-    POST Action: Receptionist marks completed service as NOT eligible for loyalty points.
-    Requires mandatory rejection reason.
-    """
-    if request.method != 'POST':
-        return redirect('dashboard:loyalty_verification_queue')
-
-    appointment = get_object_or_404(Appointment, pk=pk)
-    reason = request.POST.get('reason', '').strip()
-    custom_reason = request.POST.get('custom_reason', '').strip()
-    final_reason = custom_reason if reason == 'other' and custom_reason else reason
-    notes = request.POST.get('notes', '').strip()
-
-    if not final_reason:
-        messages.error(request, "A valid reason is required to mark a treatment as not eligible.")
-        return redirect('dashboard:loyalty_verification_queue')
-
-    res = reject_loyalty_progress(
-        appointment=appointment,
-        reason=final_reason,
-        staff_user=request.user,
-        notes=notes
-    )
-
-    if res.get('success'):
-        messages.warning(request, f"✕ Appointment #{appointment.id} marked as Not Eligible ({final_reason}). No loyalty points were granted.")
-    else:
-        messages.error(request, f"Action failed: {res.get('message')}")
-
-    return redirect(request.META.get('HTTP_REFERER', 'dashboard:loyalty_verification_queue'))
-
-
-@user_passes_test(is_staff_user, login_url='/dashboard/login/')
-def loyalty_verification_logs(request):
-    """
-    Audit log of all human verification decisions (Approvals, Rejections, and Overrides).
-    """
-    q = request.GET.get('q', '').strip()
-    decision_filter = request.GET.get('decision', '').strip()
-
-    queryset = LoyaltyVerificationAuditLog.objects.select_related('patient', 'appointment', 'service', 'verified_by').order_by('-verified_at')
-
-    if q:
-        norm_q = normalize_phone(q)
-        queryset = queryset.filter(
-            Q(patient__normalized_phone__icontains=norm_q) |
-            Q(patient__full_name__icontains=q) |
-            Q(patient__phone__icontains=q) |
-            Q(service_name__icontains=q) |
-            Q(rejection_reason__icontains=q)
-        )
-    if decision_filter:
-        queryset = queryset.filter(decision=decision_filter)
-
-    paginator = Paginator(queryset, 25)
-    page_number = request.GET.get('page', 1)
-    logs = paginator.get_page(page_number)
-
-    context = {
-        'title': 'Loyalty Human Verification Audit Logs',
-        'active_page': 'loyalty',
-        'active_tab': 'verification_logs',
-        'logs': logs,
-        'q': q,
-        'decision_filter': decision_filter,
-    }
-    return render(request, 'dashboard/loyalty_verification_logs.html', context)
 
 
 # ── Blog & Articles Management ────────────────────────────────────────────────

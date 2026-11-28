@@ -56,12 +56,7 @@
           <span class="badge bg-danger cf-nav-badge">{{ unread_messages_count }}</span>
           {% endif %}
         </a>
-        <a href="{% url 'dashboard:loyalty_reception' %}" class="cf-nav-link {% if active_page == 'loyalty' and active_tab != 'verification' %}active{% endif %}">
-          <span>Smile Rewards</span>
-        </a>
-        <a href="{% url 'dashboard:loyalty_verification_queue' %}" class="cf-nav-link {% if active_page == 'loyalty' and active_tab == 'verification' %}active{% endif %}">
-          <span>Loyalty Verification</span>
-        </a>
+
 
         <p class="cf-nav-section-title">Clinical Management</p>
         <a href="{% url 'dashboard:services' %}" class="cf-nav-link {% if active_page == 'services' %}active{% endif %}">

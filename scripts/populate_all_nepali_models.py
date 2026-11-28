@@ -283,7 +283,7 @@ def populate_all():
         "Zero Dental Anxiety": ("डररहित कोमल उपचार", "बिरामीको डर र चिन्ता हटाउन विशेष कोमल विधि र पेनलेस एनेस्थेसियाको प्रयोग।"),
         "Hospital-Grade Sterilization": ("अस्पताल मापदण्डको सरसफाइ", "क्लास-बी अटोक्लेभ र ६-चरणको कडा स्टेरिलाइजेसन विधिद्वारा १००% जीवाणुरहित वातावरण।"),
         "100% Transparent Fees": ("१००% पारदर्शी शुल्क", "कुनै लुकेको शुल्क नभएको, उपचार अघि नै लिखित शुल्क विवरण र सस्तो किस्ताबन्दी सुविधा।"),
-        "Prime Kathmandu Location": ("काठमाडौँको सुगम स्थान", "क्याम्पस चोक, धनगढी-३१ प्रगतिनगरमा पर्याप्त पार्किङसहित हप्ताको सातै दिन बिहान ७:३० देखि साँझ ७:३० सम्म खुला।")
+        "Prime Dhangadhi Location": ("धनगढीको सुगम स्थान", "क्याम्पस चोक, धनगढी क्याम्पस रोडमा पर्याप्त पार्किङसहित हप्ताको सातै दिन बिहान ७:३० देखि साँझ ७:३० सम्म खुला।")
     }
     for cv in CoreValue.objects.all():
         title_en = cv.title_en or cv.title
@@ -452,7 +452,7 @@ def populate_all():
 
     # 8. Ensure Accurate Campus Chowk, Dhangadhi Clinic Location
     try:
-        from scripts.fix_clinic_location_Campus Chowk, Dhangadhi import fix_locations
+        from scripts.fix_clinic_location_dhangadhi import fix_locations
         fix_locations()
     except Exception as e:
         print(f"Location sync notice: {e}")

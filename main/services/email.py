@@ -461,7 +461,7 @@ Niko Dental and Health Care Dhangadhi
     <!-- HEADER -->
     <div style="background: linear-gradient(135deg, #07192F 0%, #0284C7 100%); padding: 32px 24px; text-align: center; color: #FFFFFF;">
       <h2 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: -0.5px;">Niko Dental and Health Care</h2>
-      <p style="margin: 6px 0 0 0; font-size: 13px; color: #BAE6FD;">Excellence in Gentle & Modern Dentistry • Kathmandu</p>
+      <p style="margin: 6px 0 0 0; font-size: 13px; color: #BAE6FD;">Excellence in Gentle & Modern Dentistry • Dhangadhi</p>
     </div>
 
     <!-- BODY CONTENT -->

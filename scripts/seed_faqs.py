@@ -27,7 +27,7 @@ def seed_faqs():
         {"name": "Dental Implants", "slug": "dental-implants", "desc": "FAQs regarding dental implants cost, pain, and longevity in Nepal."},
         {"name": "Root Canal", "slug": "root-canal", "desc": "FAQs about root canal treatment process and cost."},
         {"name": "Orthodontics", "slug": "orthodontics", "desc": "FAQs regarding braces, clear aligners, and orthodontic treatment."},
-        {"name": "Local SEO", "slug": "local-seo", "desc": "General local SEO questions about the clinic in Kathmandu."}
+        {"name": "Local SEO", "slug": "local-seo", "desc": "General local SEO questions about the clinic in Dhangadhi."}
     ]
 
     for cat_data in categories:
@@ -42,7 +42,7 @@ def seed_faqs():
         {
             "category_slug": "dental-implants",
             "question": "What is the cost of dental implants in Nepal?",
-            "answer": "The cost of dental implants in Nepal depends on the brand of the implant, the material of the crown, and whether additional procedures like bone grafting are required. At Niko Dental and Health Care in Kathmandu, we offer highly competitive and transparent pricing for premium titanium implants. Contact us for a precise estimate based on your specific clinical needs.",
+            "answer": "The cost of dental implants in Nepal depends on the brand of the implant, the material of the crown, and whether additional procedures like bone grafting are required. At Niko Dental and Health Care in Dhangadhi, we offer highly competitive and transparent pricing for premium titanium implants. Contact us for a precise estimate based on your specific clinical needs.",
             "primary_keyword": "dental implant cost in Nepal",
             "search_intent": "Commercial",
             "order": 1
@@ -84,7 +84,7 @@ def seed_faqs():
         {
             "category_slug": "root-canal",
             "question": "What is the root canal cost in Nepal?",
-            "answer": "Root canal cost in Nepal varies based on the tooth affected and the complexity of the treatment. Front teeth generally cost less than molars. At Niko Dental and Health Care in Kathmandu, we use advanced rotary endodontics for painless and highly successful root canals at an affordable price.",
+            "answer": "Root canal cost in Nepal varies based on the tooth affected and the complexity of the treatment. Front teeth generally cost less than molars. At Niko Dental and Health Care in Dhangadhi, we use advanced rotary endodontics for painless and highly successful root canals at an affordable price.",
             "primary_keyword": "root canal cost in Nepal",
             "search_intent": "Local",
             "order": 2
@@ -117,9 +117,9 @@ def seed_faqs():
         },
         {
             "category_slug": "orthodontics",
-            "question": "Do you offer invisible braces or aligners in Kathmandu?",
+            "question": "Do you offer invisible braces or aligners in Dhangadhi?",
             "answer": "Yes! We offer state-of-the-art clear aligner therapy as an alternative to traditional metal braces. Clear aligners are virtually invisible, removable for eating and brushing, and highly comfortable. They are the perfect aesthetic choice for adults and teens looking to straighten their teeth discreetly.",
-            "primary_keyword": "invisible braces Kathmandu",
+            "primary_keyword": "invisible braces Dhangadhi",
             "search_intent": "Local",
             "order": 3
         },
@@ -127,9 +127,9 @@ def seed_faqs():
         # LOCAL SEO
         {
             "category_slug": "local-seo",
-            "question": "Where is Niko Dental and Health Care located in Kathmandu?",
+            "question": "Where is Niko Dental and Health Care located in Dhangadhi?",
             "answer": "Niko Dental and Health Care is conveniently located at Campus Chowk, Campus Road, Dhangadhi 10900 (in the peaceful Campus Chowk, Dhangadhi / New Baneshwor area, near Campus Chowk, Dhangadhi Bridge). We offer ample parking, wheelchair accessibility, and a modern, hygienic clinical environment.",
-            "primary_keyword": "best dental clinic in Kathmandu",
+            "primary_keyword": "best dental clinic in Dhangadhi",
             "search_intent": "Local",
             "order": 1
         },
@@ -137,7 +137,7 @@ def seed_faqs():
             "category_slug": "local-seo",
             "question": "Who is the lead dental surgeon at Niko Dental and Health Care?",
             "answer": "Niko Dental and Health Care is led by Niko Dental Specialist Team (BDS, Senior Dental Surgeon, Nepal Medical Council Registration #32524) alongside a dedicated team of certified specialists in orthodontics, oral surgery, and endodontics.",
-            "primary_keyword": "best dentist in Kathmandu",
+            "primary_keyword": "best dentist in Dhangadhi",
             "search_intent": "Local",
             "order": 2
         },
@@ -145,15 +145,15 @@ def seed_faqs():
             "category_slug": "local-seo",
             "question": "What are your clinic opening hours and do you open on weekends?",
             "answer": "Our clinic is open 7 days a week from 7:30 AM to 7:30 PM, including Saturdays and public holidays, to ensure you receive timely dental care whenever you need it.",
-            "primary_keyword": "dental clinic open on Saturday Kathmandu",
+            "primary_keyword": "dental clinic open on Saturday Dhangadhi",
             "search_intent": "Local",
             "order": 3
         },
         {
             "category_slug": "local-seo",
             "question": "How do I book an appointment or emergency consultation?",
-            "answer": "You can easily book an appointment online through our website, or call / WhatsApp us directly at +977 980-7464136 for immediate scheduling.",
-            "primary_keyword": "dental appointment Kathmandu",
+            "answer": "You can easily book an appointment online through our website, or call / WhatsApp us directly at +977 981-2646607 for immediate scheduling.",
+            "primary_keyword": "dental appointment Dhangadhi",
             "search_intent": "Commercial",
             "order": 4
         },
@@ -161,7 +161,7 @@ def seed_faqs():
             "category_slug": "local-seo",
             "question": "Are treatments at Niko Dental and Health Care really painless?",
             "answer": "Yes! We specialize in pain-free dentistry using advanced local anesthesia techniques, computerized delivery systems, and gentle clinical methods to ensure maximum comfort even for patients with dental anxiety.",
-            "primary_keyword": "painless dentistry Kathmandu",
+            "primary_keyword": "painless dentistry Dhangadhi",
             "search_intent": "Informational",
             "order": 5
         },
@@ -169,7 +169,7 @@ def seed_faqs():
             "category_slug": "local-seo",
             "question": "What payment options and installment (EMI) plans do you offer?",
             "answer": "We accept cash, all major debit/credit cards, Fonepay, eSewa, and Khalti digital wallets. We also provide flexible 0% interest installment (EMI) options for high-tier treatments such as dental implants and braces.",
-            "primary_keyword": "affordable dental clinic Kathmandu",
+            "primary_keyword": "affordable dental clinic Dhangadhi",
             "search_intent": "Commercial",
             "order": 6
         },
@@ -177,15 +177,15 @@ def seed_faqs():
             "category_slug": "local-seo",
             "question": "What hygiene and sterilization standards do you follow?",
             "answer": "We adhere to international hospital-grade infection control protocols. All reusable instruments undergo a rigorous 6-step sterilization process using Class-B autoclaves, and single-use disposable barriers are used for every patient.",
-            "primary_keyword": "safe dental clinic Kathmandu",
+            "primary_keyword": "safe dental clinic Dhangadhi",
             "search_intent": "Informational",
             "order": 7
         },
         {
             "category_slug": "local-seo",
-            "question": "Do you offer emergency dental services in Kathmandu?",
-            "answer": "Yes, we provide emergency dental care for acute toothaches, dental trauma, knocked-out teeth, broken crowns, and facial swelling. Please contact our emergency hotline immediately at +977 980-7464136.",
-            "primary_keyword": "emergency dentist Kathmandu",
+            "question": "Do you offer emergency dental services in Dhangadhi?",
+            "answer": "Yes, we provide emergency dental care for acute toothaches, dental trauma, knocked-out teeth, broken crowns, and facial swelling. Please contact our emergency hotline immediately at +977 981-2646607.",
+            "primary_keyword": "emergency dentist Dhangadhi",
             "search_intent": "Local",
             "order": 8
         },

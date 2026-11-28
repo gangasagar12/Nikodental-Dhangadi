@@ -28,7 +28,7 @@ def validate_nepal_phone(phone: str) -> bool:
     if re.match(r'^[9][678]\d{8}$', cleaned):
         return True
     
-    # Kathmandu landline: 8 digits starting with 01 or 1
+    # Dhangadhi landline: 8 digits starting with 01 or 1
     if re.match(r'^(01|1)?\d{7}$', cleaned) and len(cleaned) >= 7:
         return True
 

@@ -407,7 +407,7 @@ class Testimonial(models.Model):
     def get_journey(self):
         from django.utils.translation import get_language
         if get_language() == 'ne':
-            return "विस्तृत डिजिटल परीक्षण पश्चात् डा. सुवास बन्जाडे (BDS, NMC #३२५२४) र स्वास्थ्य टोलीद्वारा आधुनिक तथा दुखाइरहित उपचार सम्पन्न गरियो।"
+            return "विस्तृत डिजिटल परीक्षण पश्चात् निको डेन्टल विशेषज्ञ टोली (BDS, NMC #३२५२४) र स्वास्थ्य टोलीद्वारा आधुनिक तथा दुखाइरहित उपचार सम्पन्न गरियो।"
         if self.clinical_journey:
             return self.clinical_journey
         return f"Comprehensive digital evaluation followed by painless, state-of-the-art procedure performed by Niko Dental Specialist Team (BDS, NMC #32524)."

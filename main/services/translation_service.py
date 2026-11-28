@@ -64,7 +64,7 @@ DENTAL_NEPALI_GLOSSARY: Dict[str, str] = {
     "NMC Verified Doctors": "प्रमाणित विशेषज्ञ दन्त चिकित्सक",
     "Open Daily": "दैनिक खुला",
     "Open Daily (Mon–Sun): 7:30 AM – 7:30 PM": "दैनिक खुला (सोम–आइत): बिहान ७:३० देखि साँझ ७:३० सम्म",
-    "Campus Chowk, Campus Road, Dhangadhi 10900 (Campus Chowk, Dhangadhi / New Baneshwor)": "प्रगतिनगर मार्ग, क्याम्पस चोक, धनगढी-३१, काठमाडौँ (क्याम्पस चोक, धनगढी / नयाँ बानेश्वर)",
+    "Campus Chowk, Campus Road, Dhangadhi 10900 (Campus Chowk, Dhangadhi / New Baneshwor)": "क्याम्पस रोड मार्ग, क्याम्पस चोक, धनगढी, धनगढी (क्याम्पस चोक, धनगढी / क्याम्पस चोक)",
     "5 min read": "५ मिनेटको पढाइ",
     "6 min read": "६ मिनेटको पढाइ",
     "7 min read": "७ मिनेटको पढाइ",

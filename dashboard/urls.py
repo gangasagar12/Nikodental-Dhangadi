@@ -74,20 +74,6 @@ urlpatterns = [
     path('gallery/new/', views.gallery_create, name='gallery_create'),
     path('gallery/<int:pk>/delete/', views.gallery_delete, name='gallery_delete'),
     
-    # Loyalty & Rewards System (No-Portal Human-Verified)
-    path('loyalty/', views.loyalty_reception, name='loyalty_reception'),
-    path('loyalty/verification/', views.loyalty_verification_queue, name='loyalty_verification_queue'),
-    path('loyalty/verification/<int:pk>/approve/', views.loyalty_verify_appointment, name='loyalty_verify_appointment'),
-    path('loyalty/verification/<int:pk>/reject/', views.loyalty_reject_appointment, name='loyalty_reject_appointment'),
-    path('loyalty/verification/audit-logs/', views.loyalty_verification_logs, name='loyalty_verification_logs'),
-    path('loyalty/lookup/', views.loyalty_patient_lookup, name='loyalty_lookup'),
-    path('loyalty/apply-reward/', views.loyalty_apply_reward, name='loyalty_apply_reward'),
-    path('loyalty/record-visit/', views.loyalty_record_visit, name='loyalty_record_visit'),
-    path('loyalty/rewards/', views.loyalty_rewards_list, name='loyalty_rewards'),
-    path('loyalty/rewards/<int:pk>/cancel/', views.loyalty_reward_cancel, name='loyalty_reward_cancel'),
-    path('loyalty/program/', views.loyalty_program_settings, name='loyalty_program'),
-    path('loyalty/transactions/', views.loyalty_transactions_list, name='loyalty_transactions'),
-
     # Articles & Blog Management
     path('blogs/', views.blogs_list, name='blogs'),
     path('blogs/new/', views.blog_create, name='blog_create'),

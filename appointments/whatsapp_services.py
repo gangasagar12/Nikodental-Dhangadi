@@ -25,7 +25,7 @@ def clean_phone_for_whatsapp(phone: str) -> str:
     if len(digits) == 10 and (digits.startswith('98') or digits.startswith('97')):
         return f"977{digits}"
     
-    # If 9-digit Kathmandu landline starting with 01
+    # If 9-digit Dhangadhi landline starting with 01
     if len(digits) == 9 and digits.startswith('01'):
         return f"9771{digits[2:]}"
     

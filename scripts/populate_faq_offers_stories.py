@@ -30,27 +30,27 @@ def update_all():
             "name_ne": "सामान्य तथा क्लिनिक सम्बन्धी सोधिने प्रश्नहरू",
             "description": "Essential questions about Niko Dental and Health Care Dhangadhi location, hours, doctors and services.",
             "description_en": "Essential questions about Niko Dental and Health Care Dhangadhi location, hours, doctors and services.",
-            "description_ne": "निको डेन्टल एण्ड हेल्थ केयर काठमाडौँको स्थान, समय, डाक्टर तथा सेवा सम्बन्धी आवश्यक जानकारी।"
+            "description_ne": "निको डेन्टल एण्ड हेल्थ केयर धनगढीको स्थान, समय, डाक्टर तथा सेवा सम्बन्धी आवश्यक जानकारी।"
         }
     )
 
     local_faqs = [
         {
             "order": 1,
-            "q_en": "Where is Niko Dental and Health Care located in Kathmandu?",
+            "q_en": "Where is Niko Dental and Health Care located in Dhangadhi?",
             "a_en": "Niko Dental and Health Care is conveniently located at Campus Chowk, Campus Road, Dhangadhi 10900 (in the peaceful Campus Chowk, Dhangadhi / New Baneshwor area, near Campus Chowk, Dhangadhi Bridge). We offer ample parking, wheelchair accessibility, and a modern, hygienic digital dental environment.",
-            "q_ne": "निको डेन्टल एण्ड हेल्थ केयर काठमाडौँमा कहाँ अवस्थित छ?",
-            "a_ne": "निको डेन्टल एण्ड हेल्थ केयर काठमाडौँको क्याम्पस चोक, धनगढी-३१ (प्रगतिनगर रोड, क्याम्पस चोक, धनगढी पुल नजिक, नयाँ बानेश्वर क्षेत्र) मा अवस्थित छ। क्लिनिकमा पर्याप्त पार्किङ, ह्विलचेयर पहुँच र आधुनिक, स्वच्छ डिजिटल दन्त वातावरण उपलब्ध छ।",
-            "keyword": "best dental clinic in Kathmandu",
+            "q_ne": "निको डेन्टल एण्ड हेल्थ केयर धनगढीमा कहाँ अवस्थित छ?",
+            "a_ne": "निको डेन्टल एण्ड हेल्थ केयर धनगढीको क्याम्पस चोक, धनगढी (क्याम्पस रोड रोड, क्याम्पस चोक, धनगढी पुल नजिक, क्याम्पस चोक क्षेत्र) मा अवस्थित छ। क्लिनिकमा पर्याप्त पार्किङ, ह्विलचेयर पहुँच र आधुनिक, स्वच्छ डिजिटल दन्त वातावरण उपलब्ध छ।",
+            "keyword": "best dental clinic in Dhangadhi",
             "intent": "Local"
         },
         {
             "order": 2,
-            "q_en": "Where is the best dental clinic in Kathmandu located?",
+            "q_en": "Where is the best dental clinic in Dhangadhi located?",
             "a_en": "Niko Dental and Health Care is located at Campus Chowk, Campus Road, Dhangadhi 10900. Recognized for exceptional clinical standards, we provide comprehensive multi-specialty dental treatments from routine checkups to complex implants under one roof.",
-            "q_ne": "काठमाडौँको उत्कृष्ट दन्त क्लिनिक कहाँ अवस्थित छ?",
-            "a_ne": "निको डेन्टल एण्ड हेल्थ केयर काठमाडौँको क्याम्पस चोक, धनगढी-३१ (प्रगतिनगर रोड) मा अवस्थित छ। उच्च गुणस्तरीय दन्त सेवा, अत्याधुनिक उपकरण र विशेषज्ञ चिकित्सकहरूको टोलीका साथ हामी साधारण जाँचदेखि जटिल इम्प्लान्टसम्मका सम्पूर्ण सेवाहरू एकै छानामुनि उपलब्ध गराउँछौं।",
-            "keyword": "top dental clinic Kathmandu",
+            "q_ne": "धनगढीको उत्कृष्ट दन्त क्लिनिक कहाँ अवस्थित छ?",
+            "a_ne": "निको डेन्टल एण्ड हेल्थ केयर धनगढीको क्याम्पस चोक, धनगढी (क्याम्पस रोड रोड) मा अवस्थित छ। उच्च गुणस्तरीय दन्त सेवा, अत्याधुनिक उपकरण र विशेषज्ञ चिकित्सकहरूको टोलीका साथ हामी साधारण जाँचदेखि जटिल इम्प्लान्टसम्मका सम्पूर्ण सेवाहरू एकै छानामुनि उपलब्ध गराउँछौं।",
+            "keyword": "top dental clinic Dhangadhi",
             "intent": "Commercial"
         },
         {
@@ -58,8 +58,8 @@ def update_all():
             "q_en": "Who is the lead dental surgeon at Niko Dental and Health Care?",
             "a_en": "Niko Dental and Health Care is led by Niko Dental Specialist Team (BDS, Senior Dental Surgeon, Nepal Medical Council Registration #32524) alongside certified specialists in orthodontics, oral and maxillofacial surgery, and endodontics.",
             "q_ne": "निको डेन्टल एण्ड हेल्थ केयरका प्रमुख दन्त चिकित्सक को हुनुहुन्छ?",
-            "a_ne": "निको डेन्टल एण्ड हेल्थ केयर डा. सुवास बन्जाडे (BDS, बरिष्ठ दन्त चिकित्सक, नेपाल मेडिकल काउन्सिल दर्ता नं. ३२५२४) को नेतृत्वमा सञ्चालित छ। उहाँसँगै अर्थोडोन्टिक्स, ओरल सर्जरी तथा इन्डोडोन्टिक्सका विशेषज्ञ डाक्टरहरूको अनुभवी टोली कार्यरत छ।",
-            "keyword": "best dentist in Kathmandu",
+            "a_ne": "निको डेन्टल एण्ड हेल्थ केयर निको डेन्टल विशेषज्ञ टोली (BDS, बरिष्ठ दन्त चिकित्सक, नेपाल मेडिकल काउन्सिल दर्ता नं. ३२५२४) को नेतृत्वमा सञ्चालित छ। उहाँसँगै अर्थोडोन्टिक्स, ओरल सर्जरी तथा इन्डोडोन्टिक्सका विशेषज्ञ डाक्टरहरूको अनुभवी टोली कार्यरत छ।",
+            "keyword": "best dentist in Dhangadhi",
             "intent": "Local"
         },
         {
@@ -68,16 +68,16 @@ def update_all():
             "a_en": "Our clinic is open 7 days a week from 7:30 AM to 7:30 PM, including Saturdays and public holidays, ensuring timely and accessible dental care whenever you need it.",
             "q_ne": "क्लिनिक खुल्ने समय के हो र के शनिबार पनि खुला रहन्छ?",
             "a_ne": "हाम्रो क्लिनिक हप्ताको सातै दिन बिहान ७:३० बजेदेखि साँझ ७:३० बजेसम्म खुला रहन्छ। शनिबार तथा सार्वजनिक बिदाका दिनहरूमा पनि नियमित तथा आकस्मिक दन्त सेवा पूर्ण रूपमा सञ्चालन हुन्छ।",
-            "keyword": "dental clinic open Saturday Kathmandu",
+            "keyword": "dental clinic open Saturday Dhangadhi",
             "intent": "Local"
         },
         {
             "order": 5,
             "q_en": "How do I book an appointment or emergency consultation?",
-            "a_en": "You can book an appointment directly through our online booking form on this website, or call / WhatsApp our front desk at +977 980-7464136 for instant scheduling.",
+            "a_en": "You can book an appointment directly through our online booking form on this website, or call / WhatsApp our front desk at +977 981-2646607 for instant scheduling.",
             "q_ne": "अपोइन्टमेन्ट वा आकस्मिक परामर्श कसरी बुक गर्ने?",
-            "a_ne": "तपाईं हाम्रो वेबसाइटको अनलाइन फारममार्फत सजिलै अपोइन्टमेन्ट लिन सक्नुहुन्छ, वा हाम्रो हटलाइन नम्बर ९८०७४६४१३६ मा फोन तथा ह्वाट्सएप (WhatsApp) गरेर तत्काल समय तय गर्न सक्नुहुन्छ।",
-            "keyword": "dental appointment Kathmandu",
+            "a_ne": "तपाईं हाम्रो वेबसाइटको अनलाइन फारममार्फत सजिलै अपोइन्टमेन्ट लिन सक्नुहुन्छ, वा हाम्रो हटलाइन नम्बर ९८१२६४६६०७ मा फोन तथा ह्वाट्सएप (WhatsApp) गरेर तत्काल समय तय गर्न सक्नुहुन्छ।",
+            "keyword": "dental appointment Dhangadhi",
             "intent": "Commercial"
         },
         {
@@ -86,7 +86,7 @@ def update_all():
             "a_en": "Yes! We specialize in pain-free dentistry using advanced local anesthesia, computerized delivery, and gentle techniques to guarantee a completely comfortable visit even for anxious patients.",
             "q_ne": "के निको डेन्टल एण्ड हेल्थ केयरमा उपचार साँच्चै दुखाइरहित हुन्छ?",
             "a_ne": "हो! हामी विशेष पेनलेस एनेस्थेसिया प्रविधि, कोमल उपचार विधि र तनावमुक्त वातावरण प्रयोग गर्दछौं जसले गर्दा दाँतको उपचारको क्रममा कुनै दुखाइ वा डर महसुस हुँदैन।",
-            "keyword": "painless dentistry Kathmandu",
+            "keyword": "painless dentistry Dhangadhi",
             "intent": "Informational"
         },
         {
@@ -95,7 +95,7 @@ def update_all():
             "a_en": "We accept cash, major credit/debit cards, Fonepay, eSewa, and Khalti. We also offer flexible 0% interest EMI installment plans for advanced treatments including dental implants and orthodontic braces.",
             "q_ne": "तपाईंहरू कुन-कुन भुक्तानी विधि र किस्ताबन्दी (EMI) सुविधा स्वीकार गर्नुहुन्छ?",
             "a_ne": "हामी नगद, सबै प्रमुख डेबिट/क्रेडिट कार्ड, फोनपे (Fonepay), इसेवा (eSewa) र खल्ती (Khalti) स्वीकार गर्दछौं। साथै डेन्टल इम्प्लान्ट र ब्रेसेस जस्ता प्रमुख उपचारका लागि ०% ब्याजदरमा सहज किस्ताबन्दी (EMI) सुविधा पनि उपलब्ध छ।",
-            "keyword": "affordable dental clinic Kathmandu",
+            "keyword": "affordable dental clinic Dhangadhi",
             "intent": "Commercial"
         },
         {
@@ -104,16 +104,16 @@ def update_all():
             "a_en": "We maintain hospital-grade infection control protocols. All instruments undergo strict 6-step sterilization using Class-B vacuum autoclaves, and single-use disposable barriers are used for every patient.",
             "q_ne": "तपाईंहरू सरसफाइ र जीवाणुशोधनका कुन मापदण्ड पालना गर्नुहुन्छ?",
             "a_ne": "हामी अन्तर्राष्ट्रिय अस्पताल स्तरको संक्रमण नियन्त्रण मापदण्ड पालना गर्दछौं। सबै उपकरणहरू क्लास-बी भ्याकुम अटोक्लेभद्वारा ६-चरणको कडा स्टेरिलाइजेसन प्रक्रियाबाट गुज्रिन्छन् र प्रत्येक बिरामीका लागि नयाँ डिस्पोजेबल सामग्री प्रयोग गरिन्छ।",
-            "keyword": "safe dental clinic Kathmandu",
+            "keyword": "safe dental clinic Dhangadhi",
             "intent": "Informational"
         },
         {
             "order": 9,
-            "q_en": "Do you offer emergency dental services in Kathmandu?",
-            "a_en": "Yes, we provide emergency dental care for acute toothaches, dental trauma, knocked-out teeth, broken crowns, and severe facial swelling. Contact our emergency line at +977 980-7464136 immediately.",
-            "q_ne": "के तपाईंहरू काठमाडौँमा आकस्मिक दन्त सेवा प्रदान गर्नुहुन्छ?",
-            "a_ne": "हो, दाँतको तीव्र दुखाइ, दाँत भाँचिएको, चोटपटक लागेको वा सुन्निएको अवस्थामा हामी तत्काल आकस्मिक सेवा प्रदान गर्दछौं। आकस्मिक सेवाका लागि हामीलाई ९८०७४६४१३६ मा तुरुन्त सम्पर्क गर्नुहोस्।",
-            "keyword": "emergency dentist Kathmandu",
+            "q_en": "Do you offer emergency dental services in Dhangadhi?",
+            "a_en": "Yes, we provide emergency dental care for acute toothaches, dental trauma, knocked-out teeth, broken crowns, and severe facial swelling. Contact our emergency line at +977 981-2646607 immediately.",
+            "q_ne": "के तपाईंहरू धनगढीमा आकस्मिक दन्त सेवा प्रदान गर्नुहुन्छ?",
+            "a_ne": "हो, दाँतको तीव्र दुखाइ, दाँत भाँचिएको, चोटपटक लागेको वा सुन्निएको अवस्थामा हामी तत्काल आकस्मिक सेवा प्रदान गर्दछौं। आकस्मिक सेवाका लागि हामीलाई ९८१२६४६६०७ मा तुरुन्त सम्पर्क गर्नुहोस्।",
+            "keyword": "emergency dentist Dhangadhi",
             "intent": "Local"
         },
         {
@@ -122,7 +122,7 @@ def update_all():
             "a_en": "We provide comprehensive dental care including Dental Implants, Root Canal Treatment (RCT), Braces & Clear Aligners, Teeth Whitening, Cosmetic Veneers, Wisdom Tooth Extraction, Gum Therapy, Pediatric Dentistry, and Digital X-Rays.",
             "q_ne": "निको डेन्टल एण्ड हेल्थ केयरमा कुन-कुन दन्त उपचार सेवाहरू उपलब्ध छन्?",
             "a_ne": "हामी डेन्टल इम्प्लान्ट, रूट क्यानल (RCT), दाँतमा तार बाँध्ने तथा क्लियर अलाइनर, दाँत चम्काउने (ह्वाइटनिङ), कस्मेटिक भिनियर, बुद्धि बंगारा निकाल्ने, गिजाको उपचार, बाल दन्त चिकित्सा र डिजिटल एक्सरे सहितका सम्पूर्ण सेवाहरू प्रदान गर्दछौं।",
-            "keyword": "dental services Kathmandu",
+            "keyword": "dental services Dhangadhi",
             "intent": "Informational"
         }
     ]
