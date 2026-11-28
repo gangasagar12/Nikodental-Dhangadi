@@ -1,4 +1,4 @@
-{% extends 'dashboard/base_dashboard.html' %}
+﻿{% extends 'dashboard/base_dashboard.html' %}
 {% load static %}
 
 {% block content %}
@@ -75,7 +75,7 @@
           </td>
           <td class="text-end text-nowrap">
             <div class="d-inline-flex gap-1.5 align-items-center">
-              <a href="mailto:{{ msg.email }}?subject=Re:%20{{ msg.subject|default:'Your Inquiry at CareFirst Dental Clinic'|urlencode }}" class="btn btn-sm btn-light border rounded-pill px-2.5 py-1 fw-semibold text-primary d-inline-flex align-items-center gap-1" title="Reply via Email">
+              <a href="mailto:{{ msg.email }}?subject=Re:%20{{ msg.subject|default:'Your Inquiry at Niko Dental and Health Care'|urlencode }}" class="btn btn-sm btn-light border rounded-pill px-2.5 py-1 fw-semibold text-primary d-inline-flex align-items-center gap-1" title="Reply via Email">
                 <i class="bi bi-reply-fill"></i>
                 <span>Reply</span>
               </a>

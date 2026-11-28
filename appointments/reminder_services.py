@@ -37,7 +37,7 @@ def send_24h_appointment_reminder_email(appointment, request=None) -> bool:
     doctor_name = f"Dr. {appointment.doctor.name}" if appointment.doctor else "CareFirst Specialist"
 
     subject = f"⏰ 24-Hour Reminder: Your Dental Visit Tomorrow at {CLINIC_NAME} (ID: {booking_id})"
-    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'carefirstdentalclinic@gmail.com')
+    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Info@nikodental.com.np')
 
     plain_text = f"""Hello {patient_name},
 
@@ -64,16 +64,16 @@ PRE-VISIT PREPARATION TIPS:
 NEED TO RESCHEDULE OR CANCEL?
 If you cannot make it tomorrow, please notify our reception as soon as possible via phone or your pass link:
 📞 Phone: {CLINIC_PHONE} | {CLINIC_LANDLINE}
-💬 WhatsApp: https://wa.me/9779807464136
+💬 WhatsApp: https://wa.me/9779812646607
 
 🇳🇵 नेपालीमा जानकारी:
 नमस्ते {patient_name},
-केयरफर्स्ट डेन्टल क्लिनिकमा भोलिको लागि तपाईंको दन्त उपचारको समय निश्चित छ (बुकिङ नम्बर: {booking_id})। कृपया आफ्नो समयभन्दा ५-१० मिनेट अगाडि आइपुग्नुहोला। यदि समय परिवर्तन गर्नुपरेमा तुरुन्तै हामीलाई ९८०-७४६४१३६ मा सम्पर्क गर्नुहोस्।
+निको डेन्टल एण्ड हेल्थ केयरमा भोलिको लागि तपाईंको दन्त उपचारको समय निश्चित छ (बुकिङ नम्बर: {booking_id})। कृपया आफ्नो समयभन्दा ५-१० मिनेट अगाडि आइपुग्नुहोला। यदि समय परिवर्तन गर्नुपरेमा तुरुन्तै हामीलाई ०९१-५९११८१ / ९८१-२६४६६०७ मा सम्पर्क गर्नुहोस्।
 
 Warm regards,
 Clinical Reception Desk
 {CLINIC_NAME}
-Shankhamul-31, Kathmandu
+Campus Chowk, Campus Road, Dhangadhi
 """
 
     html_content = f"""<!DOCTYPE html>
@@ -93,7 +93,7 @@ Shankhamul-31, Kathmandu
 <body>
   <div class="card">
     <div class="header">
-      <h2 style="margin:0 0 6px 0; color:#FFFFFF;">CareFirst Dental Clinic</h2>
+      <h2 style="margin:0 0 6px 0; color:#FFFFFF;">Niko Dental and Health Care</h2>
       <p style="margin:0; color:#BAE6FD; font-size:1.05rem;">⏰ 24-Hour Pre-Appointment Reminder</p>
     </div>
     <div class="body">
@@ -119,7 +119,7 @@ Shankhamul-31, Kathmandu
       </p>
     </div>
     <div class="footer">
-      &copy; {timezone.now().year} CareFirst Dental Clinic Kathmandu. All rights reserved.
+      &copy; {timezone.now().year} Niko Dental and Health Care Dhangadhi. All rights reserved.
     </div>
   </div>
 </body>

@@ -1,4 +1,4 @@
-{% extends 'dashboard/base_dashboard.html' %}
+﻿{% extends 'dashboard/base_dashboard.html' %}
 {% load static %}
 
 {% block content %}
@@ -146,7 +146,7 @@
                   </a>
                   <!-- WhatsApp (Icon-only) -->
                   {% if app.phone %}
-                  <a href="https://wa.me/{{ app.phone|cut:'+'|cut:' '|cut:'-' }}?text=Hello%20{{ app.full_name|urlencode }}%2C%20greeting%20from%20CareFirst%20Dental%20Clinic%20regarding%20your%20appointment." target="_blank" class="btn btn-sm btn-outline-success cf-action-icon-btn" title="WhatsApp Patient" aria-label="WhatsApp">
+                  <a href="https://wa.me/{{ app.phone|cut:'+'|cut:' '|cut:'-' }}?text=Hello%20{{ app.full_name|urlencode }}%2C%20greeting%20from%20Niko Dental%20Dental%20Clinic%20regarding%20your%20appointment." target="_blank" class="btn btn-sm btn-outline-success cf-action-icon-btn" title="WhatsApp Patient" aria-label="WhatsApp">
                     <i class="bi bi-whatsapp"></i>
                   </a>
                   {% endif %}

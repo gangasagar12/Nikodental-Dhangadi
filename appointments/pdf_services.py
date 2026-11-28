@@ -107,8 +107,8 @@ def generate_appointment_confirmation_pdf(appointment, request=None) -> bytes:
     # 1. HEADER BRANDING BLOCK
     header_data = [
         [
-            Paragraph("<b>CareFirst Dental Clinic</b><br/><font size=8 color='#0284C7'>Excellence in Gentle & Modern Dentistry</font>", title_style),
-            Paragraph("<b>Clinic Desk:</b> +977 980-7464136<br/><b>Location:</b> Pragatinagar Road, Shankhamul-31, Kathmandu<br/><b>Hours:</b> Open Daily 7:30 AM – 7:30 PM", subtitle_style)
+            Paragraph("<b>Niko Dental and Health Care</b><br/><font size=8 color='#0284C7'>Excellence in Gentle & Modern Dentistry — Dhangadhi</font>", title_style),
+            Paragraph("<b>Clinic Desk:</b> 091-591181 / 981-2646607<br/><b>Location:</b> Campus Chowk, Campus Road, Dhangadhi 10900<br/><b>Hours:</b> Open Daily 7:30 AM – 7:30 PM", subtitle_style)
         ]
     ]
     header_table = Table(header_data, colWidths=[3.2 * inch, 4.0 * inch])
@@ -210,7 +210,7 @@ def generate_appointment_confirmation_pdf(appointment, request=None) -> bytes:
         "• Please present this confirmation or show your Booking ID / QR Code at reception upon arrival.<br/>"
         "• If your appointment status is <b>Pending</b>, our reception desk will contact you via phone or WhatsApp shortly to confirm availability.<br/>"
         "• Please arrive approximately 10 minutes prior to your scheduled time.<br/>"
-        "• For rescheduling, questions, or emergencies, please contact our helpline at <b>+977 980-7464136</b>."
+        "• For rescheduling, questions, or emergencies, please contact our helpline at <b>091-591181 / 981-2646607 / 984-8631371</b>."
     )
     instruction_p = Paragraph(instruction_text, ParagraphStyle('Inst', parent=styles['Normal'], fontSize=8.5, leading=12, textColor=dark_gray))
     instruction_table = Table([[instruction_p]], colWidths=[7.2 * inch])
@@ -224,7 +224,7 @@ def generate_appointment_confirmation_pdf(appointment, request=None) -> bytes:
 
     # 5. FOOTER COMPLIANCE
     footer_text = (
-        f"<font color='#64748B'>CareFirst Dental Clinic • Clinical Director: Dr. Subash Banjade (NMC #32524) • "
+        f"<font color='#64748B'>Niko Dental and Health Care Dhangadhi • "
         f"Generated on {timezone.now().strftime('%Y-%m-%d %H:%M:%S')} NPT</font>"
     )
     story.append(Paragraph(footer_text, ParagraphStyle('Foot', parent=styles['Normal'], alignment=1, fontSize=7.5, leading=10)))

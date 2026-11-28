@@ -153,7 +153,7 @@ elif USE_MYSQL or os.getenv('DB_NAME'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
-            'NAME': os.getenv('DB_NAME', 'carefirst_dental'),
+            'NAME': os.getenv('DB_NAME', 'nikodental_db'),
             'USER': os.getenv('DB_USER', 'root'),
             'PASSWORD': os.getenv('DB_PASSWORD', ''),
             'HOST': os.getenv('DB_HOST', '127.0.0.1'),
@@ -251,8 +251,8 @@ from django.urls import reverse_lazy
 from django.templatetags.static import static
 
 UNFOLD = {
-    "SITE_TITLE": "Carefirst Dental Clinic Admin",
-    "SITE_HEADER": "Carefirst Dental Clinic",
+    "SITE_TITLE": "Niko Dental and Health Care Admin",
+    "SITE_HEADER": "Niko Dental and Health Care",
     "SITE_URL": "/",
     "SITE_ICON": {
         "light": lambda request: static("main/img/logo.jpg"),
@@ -292,14 +292,14 @@ EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'True').lower() in ('true', '1', 't')
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
-NOTIFICATION_EMAIL = os.getenv('NOTIFICATION_EMAIL', 'info@carefirstdental.com')
+NOTIFICATION_EMAIL = os.getenv('NOTIFICATION_EMAIL', 'Info@nikodental.com.np')
 EMAIL_TIMEOUT = 5  # Prevent Gunicorn timeout if Render blocks SMTP
 
 # Caching Configuration (powers Rate Limiting and Session throttling)
 CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-        'LOCATION': 'carefirst-default-cache',
+        'LOCATION': 'nikodental-default-cache',
     }
 }
 RATELIMIT_CACHE = 'default'

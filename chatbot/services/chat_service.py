@@ -193,17 +193,17 @@ class ChatService:
         else:
             # Dynamic database fallback only if all live AI network providers fail
             clinic = tool_data.get('clinic', {})
-            phone = clinic.get('primary_phone', '+977 980-7464136')
-            loc = clinic.get('location', 'Shankhamul, Kathmandu')
+            phone = clinic.get('primary_phone', '091-591181')
+            loc = clinic.get('location', 'Campus Chowk, Dhangadhi')
             if is_ne:
                 final_content = (
-                    f"केयरफर्स्ट डेन्टल क्लिनिक ({loc}) मा स्वागत छ।\n\n"
+                    f"निको डेन्टल एण्ड हेल्थ केयर ({loc}) मा स्वागत छ।\n\n"
                     f"हाम्रा दन्त चिकित्सकहरूसँग परामर्श वा अपोइन्टमेन्टको लागि **{phone}** मा सम्पर्क गर्नुहोस् वा अनलाइन अपोइन्टमेन्ट लिनुहोस्।"
                 )
                 quick_actions = ["अपोइन्टमेन्ट लिनुहोस्", "क्लिनिकमा कल गर्नुहोस्", "उपचार शुल्क", "ह्वाट्सएप"]
             else:
                 final_content = (
-                    f"Welcome to CareFirst Dental Clinic ({loc}).\n\n"
+                    f"Welcome to Niko Dental and Health Care ({loc}).\n\n"
                     f"For personalized guidance or to book a consultation, please contact us at **{phone}** or book an appointment online."
                 )
                 quick_actions = ["Book Appointment", "Call Clinic", "Treatment Pricing", "WhatsApp Us"]

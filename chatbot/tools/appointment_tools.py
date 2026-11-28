@@ -114,13 +114,13 @@ def generate_whatsapp_link(treatment_name: str = '', topic: str = '') -> str:
     """
     Generates a prefilled WhatsApp consultation link without leaking sensitive medical details.
     """
-    phone = "9779807464136"
+    phone = "9779812646607"
     if treatment_name:
-        text = f"Hello CareFirst Dental Clinic, I am interested in {treatment_name} treatment and would like to inquire about a consultation."
+        text = f"Hello Niko Dental and Health Care, I am interested in {treatment_name} treatment and would like to inquire about a consultation."
     elif topic:
-        text = f"Hello CareFirst Dental Clinic, I have a question regarding {topic}."
+        text = f"Hello Niko Dental and Health Care, I have a question regarding {topic}."
     else:
-        text = "Hello CareFirst Dental Clinic, I would like to schedule a consultation."
+        text = "Hello Niko Dental and Health Care, I would like to schedule a consultation."
 
     import urllib.parse
     encoded_text = urllib.parse.quote(text)

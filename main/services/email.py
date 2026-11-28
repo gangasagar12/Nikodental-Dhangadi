@@ -10,16 +10,16 @@ def get_clinic_contact_info():
     """
     site = SiteSettings.objects.first()
     if site:
-        phone = site.primary_phone or "980-7464136"
-        whatsapp = site.whatsapp_number or phone.replace('+', '').replace('-', '').replace(' ', '')
-        email = site.email or getattr(settings, 'NOTIFICATION_EMAIL', 'carefirstdentalclinic@gmail.com')
-        address = site.address or "Pragatinagar Road, Shankhamul-31, Kathmandu"
+        phone = site.primary_phone or "091-591181"
+        whatsapp = site.whatsapp_number or "9779812646607"
+        email = site.email or getattr(settings, 'NOTIFICATION_EMAIL', 'Info@nikodental.com.np')
+        address = site.address or "Campus Chowk, Campus Road, Dhangadhi 10900"
         hours = site.working_hours_weekdays or "7:30 AM – 7:30 PM (Mon - Sun)"
     else:
-        phone = "980-7464136"
-        whatsapp = "9779807464136"
-        email = getattr(settings, 'NOTIFICATION_EMAIL', 'carefirstdentalclinic@gmail.com')
-        address = "Pragatinagar Road, Shankhamul-31, Kathmandu"
+        phone = "091-591181"
+        whatsapp = "9779812646607"
+        email = getattr(settings, 'NOTIFICATION_EMAIL', 'Info@nikodental.com.np')
+        address = "Campus Chowk, Campus Road, Dhangadhi 10900"
         hours = "7:30 AM – 7:30 PM (Mon - Sun)"
 
     # Clean whatsapp digits
@@ -37,8 +37,8 @@ def get_clinic_contact_info():
 
 def get_email_subject(inquiry_type='contact'):
     if inquiry_type == 'appointment':
-        return "✅ Appointment Request Received – CareFirst Dental Clinic"
-    return "✅ Thank You for Contacting CareFirst Dental Clinic – We Received Your Message"
+        return "✅ Appointment Request Received – Niko Dental and Health Care"
+    return "✅ Thank You for Contacting Niko Dental and Health Care – We Received Your Message"
 
 def get_email_plain_text(patient_name, inquiry_type='contact', details=None):
     """

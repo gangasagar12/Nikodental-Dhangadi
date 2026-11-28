@@ -11,60 +11,53 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta
       name="description"
-      content="{% block meta_description %}Carefirst Dental Clinic - premium dental care, advanced treatments, and a luxury patient experience.{% endblock %}"
+      content="{% block meta_description %}Niko Dental and Health Care Dhangadhi - premium dental care, advanced treatments, and compassionate patient care in Dhangadhi.{% endblock %}"
     />
     <meta name="google-site-verification" content="WL73i0dlRRq5o4qVnL9JfKrx4kBkWnKbnLFd_6m1CSI" />
 
-    <title>{% block title %}Carefirst Dental Clinic{% endblock %}</title>
+    <title>{% block title %}Niko Dental and Health Care Dhangadhi{% endblock %}</title>
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="{% static 'main/img/care-first-logo.jpeg' %}">
     <link rel="shortcut icon" type="image/jpeg" href="{% static 'main/img/care-first-logo.jpeg' %}">
     <link rel="apple-touch-icon" href="{% static 'main/img/care-first-logo.jpeg' %}">
     <!-- Technical SEO & Social Meta -->
     <link rel="canonical" href="{{ request.build_absolute_uri }}" />
-    <meta property="og:title" content="{% block og_title %}Carefirst Dental Clinic{% endblock %}" />
-    <meta property="og:description" content="{% block og_desc %}Premium dental care, advanced treatments, and a luxury patient experience.{% endblock %}" />
+    <meta property="og:title" content="{% block og_title %}Niko Dental and Health Care Dhangadhi{% endblock %}" />
+    <meta property="og:description" content="{% block og_desc %}Premium dental care, advanced treatments, and compassionate patient care in Dhangadhi.{% endblock %}" />
     <meta property="og:url" content="{{ request.build_absolute_uri }}" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'main/img/care-first-logo.jpeg' %}" />
     
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{% block twitter_title %}Carefirst Dental{% endblock %}" />
-    <meta name="twitter:description" content="{% block twitter_desc %}Premium dental care and advanced treatments.{% endblock %}" />
+    <meta name="twitter:title" content="{% block twitter_title %}Niko Dental and Health Care{% endblock %}" />
+    <meta name="twitter:description" content="{% block twitter_desc %}Premium dental care and advanced treatments in Dhangadhi.{% endblock %}" />
 
     <meta name="geo.region" content="NP" />
-    <meta name="geo.placename" content="Shankhamul, Kathmandu" />
-    <meta name="geo.position" content="27.686280;85.334185" />
-    <meta name="ICBM" content="27.686280, 85.334185" />
+    <meta name="geo.placename" content="Dhangadhi, Kailali" />
 
     <!-- Structured Data: Local Business Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Dentist",
-      "name": "Carefirst Dental Clinic",
+      "name": "Niko Dental and Health Care Dhangadhi",
       "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'main/img/care-first-logo.jpeg' %}",
-      "@id": "{{ request.scheme }}://{{ request.get_host }}/#kathmandu",
+      "@id": "{{ request.scheme }}://{{ request.get_host }}/#dhangadhi",
       "url": "{{ request.scheme }}://{{ request.get_host }}/",
-      "telephone": "+977-9807464136",
-      "email": "carefirstdentalclinic@gmail.com",
+      "telephone": "+977-091-591181",
+      "email": "Info@nikodental.com.np",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Pragatinagar Road, Shankhamul-31",
-        "addressLocality": "Kathmandu",
-        "addressRegion": "Bagmati",
-        "postalCode": "44600",
+        "streetAddress": "Campus Chowk, Campus Road",
+        "addressLocality": "Dhangadhi",
+        "addressRegion": "Sudurpashchim",
+        "postalCode": "10900",
         "addressCountry": "NP"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 27.686280,
-        "longitude": 85.334185
       },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "07:15",
+        "opens": "07:30",
         "closes": "19:30"
       }
     }

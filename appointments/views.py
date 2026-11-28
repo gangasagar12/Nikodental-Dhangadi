@@ -94,7 +94,7 @@ def appointment_funnel_view(request):
                         'preferred_date': appointment.preferred_date.strftime('%B %d, %Y') if appointment.preferred_date else 'Flexible',
                         'preferred_time': appointment.get_preferred_time_display() or 'Flexible',
                         'treatment': appointment.service.title if getattr(appointment, 'service', None) else 'General Dental Consultation',
-                        'doctor': appointment.doctor.name if getattr(appointment, 'doctor', None) else 'CareFirst Clinical Team',
+                        'doctor': appointment.doctor.name if getattr(appointment, 'doctor', None) else 'Niko Dental Clinical Team',
                     }
                     queue_email_confirmation(appointment.full_name, appointment.email, 'appointment', appointment.id, details=details)
             except Exception as e:
@@ -305,7 +305,7 @@ def submit_appointment_ajax(request):
                 'preferred_date': appointment.preferred_date.strftime('%B %d, %Y') if appointment.preferred_date else 'Flexible',
                 'preferred_time': appointment.get_preferred_time_display() or 'Flexible',
                 'treatment': appointment.service.title if appointment.service else (treatment_slug.title() or 'General Consultation'),
-                'doctor': appointment.doctor.name if appointment.doctor else 'CareFirst Clinical Team',
+                'doctor': appointment.doctor.name if appointment.doctor else 'Niko Dental Clinical Team',
             }
             queue_email_confirmation(appointment.full_name, appointment.email, 'appointment', appointment.id, details=details)
         except Exception as e:
@@ -396,12 +396,12 @@ def appointment_confirmation_view(request, access_token: str):
     service_name = appointment.service.title if appointment.service else (appointment.get_treatment_display() or 'Dental Consultation')
     date_str = appointment.preferred_date.strftime('%B %d, %Y') if appointment.preferred_date else 'Flexible'
     whatsapp_text = (
-        f"Hello CareFirst Dental Clinic, I have submitted an appointment request "
+        f"Hello Niko Dental and Health Care, I have submitted an appointment request "
         f"({appointment.display_booking_id}) for {service_name} on {date_str}. "
         f"I would like to check on my confirmation status."
     )
     import urllib.parse
-    whatsapp_url = f"https://wa.me/9779807464136?text={urllib.parse.quote(whatsapp_text)}"
+    whatsapp_url = f"https://wa.me/9779812646607?text={urllib.parse.quote(whatsapp_text)}"
 
     context = {
         'appointment': appointment,
@@ -437,12 +437,12 @@ def appointment_manage_view(request, access_token: str):
     service_name = appointment.service.title if appointment.service else (appointment.get_treatment_display() or 'Dental Care')
     date_str = appointment.preferred_date.strftime('%B %d, %Y') if appointment.preferred_date else 'Flexible'
     whatsapp_text = (
-        f"Hello CareFirst Dental Clinic, regarding my appointment "
+        f"Hello Niko Dental and Health Care, regarding my appointment "
         f"({appointment.display_booking_id}) for {service_name} on {date_str}, "
         f"I have an inquiry."
     )
     import urllib.parse
-    whatsapp_url = f"https://wa.me/9779807464136?text={urllib.parse.quote(whatsapp_text)}"
+    whatsapp_url = f"https://wa.me/9779812646607?text={urllib.parse.quote(whatsapp_text)}"
 
     context = {
         'appointment': appointment,
@@ -467,7 +467,7 @@ def appointment_download_pdf_view(request, access_token: str):
     appointment = get_appointment_by_token_or_404(access_token)
     pdf_bytes = generate_appointment_confirmation_pdf(appointment, request=request)
 
-    filename = f"CareFirst_Appointment_{appointment.display_booking_id}.pdf"
+    filename = f"NikoDental_Appointment_{appointment.display_booking_id}.pdf"
     response = HttpResponse(pdf_bytes, content_type='application/pdf')
     response['Content-Disposition'] = f'attachment; filename="{filename}"'
     return response
@@ -483,7 +483,7 @@ def appointment_calendar_ics_view(request, access_token: str):
     appointment = get_appointment_by_token_or_404(access_token)
     ics_text = generate_icalendar_content(appointment, request=request)
 
-    filename = f"CareFirst_Appointment_{appointment.display_booking_id}.ics"
+    filename = f"NikoDental_Appointment_{appointment.display_booking_id}.ics"
     response = HttpResponse(ics_text, content_type='text/calendar; charset=utf-8')
     response['Content-Disposition'] = f'attachment; filename="{filename}"'
     return response

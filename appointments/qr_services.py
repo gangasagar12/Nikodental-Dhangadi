@@ -62,4 +62,4 @@ def get_appointment_verification_url(appointment, request=None) -> str:
         return request.build_absolute_uri(relative_url)
     
     # Fallback to standard domain
-    return f"https://carefirstdental.com{relative_url}"
+    return f"https://nikodental.com.np{relative_url}"

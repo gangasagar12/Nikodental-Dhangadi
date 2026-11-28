@@ -115,7 +115,7 @@ def home(request):
                     'preferred_date': str(instance.preferred_date),
                     'preferred_time': instance.get_preferred_time_display() or 'Flexible',
                     'treatment': instance.service.title if getattr(instance, 'service', None) else (instance.get_treatment_display() if hasattr(instance, 'get_treatment_display') else 'General Consultation'),
-                    'doctor': instance.doctor.name if getattr(instance, 'doctor', None) else 'CareFirst Clinical Team',
+                    'doctor': instance.doctor.name if getattr(instance, 'doctor', None) else 'Niko Dental Clinical Team',
                 }
                 queue_email_confirmation(instance.full_name, instance.email, 'appointment', instance.id, details=details)
                 return redirect('appointments:confirmation', appointment_number=instance.appointment_number)
@@ -201,12 +201,13 @@ def build_google_reviews_schema(request, business, reviews):
         "name": business.business_name,
         "image": logo_url,
         "url": request.build_absolute_uri('/'),
-        "telephone": "+977-9807464136",
+        "telephone": "+977-091-591181",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Pragatinagar Road, Shankhamul-31",
-            "addressLocality": "Kathmandu",
-            "addressRegion": "Bagmati",
+            "streetAddress": "Campus Chowk, Campus Road",
+            "addressLocality": "Dhangadhi",
+            "addressRegion": "Sudurpashchim",
+            "postalCode": "10900",
             "addressCountry": "NP",
         },
         "aggregateRating": {
@@ -361,7 +362,7 @@ def contact(request):
                     'preferred_date': str(instance.preferred_date),
                     'preferred_time': instance.get_preferred_time_display() or 'Flexible',
                     'treatment': instance.service.title if getattr(instance, 'service', None) else (instance.get_treatment_display() if hasattr(instance, 'get_treatment_display') else 'General Consultation'),
-                    'doctor': instance.doctor.name if getattr(instance, 'doctor', None) else 'CareFirst Clinical Team',
+                    'doctor': instance.doctor.name if getattr(instance, 'doctor', None) else 'Niko Dental Clinical Team',
                 }
                 queue_email_confirmation(instance.full_name, instance.email, 'appointment', instance.id, details=details)
                 return redirect('appointments:confirmation', appointment_number=instance.appointment_number)

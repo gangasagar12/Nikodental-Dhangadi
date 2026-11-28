@@ -223,11 +223,11 @@ def generate_sms_message(patient, event_type, reward=None):
 
     if event_type == 'reward_unlocked':
         reward_label = reward.get_reward_display() if reward else "10% OFF"
-        return f"Congrats! You unlocked CareFirst Smile Reward: {reward_label}! Valid for 60 days. Mention your phone at reception. Ph: 980-7464136"
+        return f"Congrats! You unlocked Niko Dental Smile Reward: {reward_label}! Valid for 60 days. Mention your phone at reception. Ph: 091-591181"
     elif event_type == 'reward_applied':
-        return f"Your CareFirst Smile Reward has been applied to your visit! Thank you for trusting CareFirst Dental. Ph: 980-7464136"
+        return f"Your Niko Dental Smile Reward has been applied to your visit! Thank you for trusting Niko Dental. Ph: 091-591181"
     else:
-        return f"CareFirst Smile Rewards: You've completed {curr}/{req} eligible visits. Complete {req - curr} more to unlock 10% OFF! - CareFirst Dental"
+        return f"Niko Dental Smile Rewards: You've completed {curr}/{req} eligible visits. Complete {req - curr} more to unlock 10% OFF! - Niko Dental"
 
 
 def dispatch_loyalty_notifications(patient, event_type, reward=None, channels=('whatsapp', 'email', 'sms')):

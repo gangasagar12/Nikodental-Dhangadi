@@ -1,8 +1,8 @@
-{% extends 'base.html' %}
+﻿{% extends 'base.html' %}
 {% load i18n %}
 {% load static i18n %}
 
-{% block title %}{% if video.seo_title %}{{ video.seo_title }}{% else %}{{ video.title }} — Carefirst Dental Clinic{% endif %}{% endblock %}
+{% block title %}{% if video.seo_title %}{{ video.seo_title }}{% else %}{{ video.title }} — Niko Dental and Health Care{% endif %}{% endblock %}
 {% block meta_description %}{{ video.seo_description|default:video.short_description|striptags|truncatewords:25 }}{% endblock %}
 {% block og_title %}{% if video.seo_title %}{{ video.seo_title }}{% else %}{{ video.title }}{% endif %}{% endblock %}
 {% block og_desc %}{{ video.seo_description|default:video.short_description|striptags|truncatewords:25 }}{% endblock %}
@@ -229,7 +229,7 @@
         <div class="video-description p-4 rounded-4 bg-light border mb-4">
           <h5 class="fw-bold mb-2" style="color: #081C33;"><i class="bi bi-info-circle text-primary me-2"></i>{% trans "About This Video" %}</h5>
           <p class="mb-0 text-muted" style="line-height: 1.75; font-size: 1rem;">
-            {{ video.short_description|default:_("Comprehensive clinical explanation and patient guide from Carefirst Dental Clinic.") }}
+            {{ video.short_description|default:_("Comprehensive clinical explanation and patient guide from Niko Dental and Health Care.") }}
           </p>
         </div>
       </div>

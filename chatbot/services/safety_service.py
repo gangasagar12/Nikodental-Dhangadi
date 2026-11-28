@@ -58,17 +58,17 @@ class SafetyService:
                     response_override=(
                         "⚠️ **Immediate Dental Emergency Alert:**\n\n"
                         "For severe emergencies like uncontrolled bleeding, difficulty breathing, or severe facial trauma, "
-                        "please contact CareFirst Dental Clinic immediately at **+977 980-7464136** or visit our center in Shankhamul, Kathmandu, "
+                        "please contact Niko Dental and Health Care immediately at **091-591181 / 981-2646607** or visit our clinic at Campus Chowk, Campus Road, Dhangadhi 10900, "
                         "or the nearest emergency hospital immediately."
                     ),
                     quick_actions=["Call Clinic Now", "WhatsApp Emergency", "Book Urgent Slot"],
                     cards=[{
                         'type': 'emergency_contact',
-                        'title': 'CareFirst Emergency Dental Care',
-                        'phone': '+977 980-7464136',
-                        'alt_phone': '01-5916886',
-                        'whatsapp_url': 'https://wa.me/9779807464136?text=Urgent%20Dental%20Assistance%20Needed',
-                        'address': 'Pragatinagar Road, Shankhamul-31, Kathmandu (Near New Baneshwor)'
+                        'title': 'Niko Dental Emergency Care',
+                        'phone': '091-591181',
+                        'alt_phone': '981-2646607 / 984-8631371',
+                        'whatsapp_url': 'https://wa.me/9779812646607?text=Urgent%20Dental%20Assistance%20Needed',
+                        'address': 'Campus Chowk, Campus Road, Dhangadhi 10900'
                     }]
                 )
 

@@ -23,10 +23,10 @@ def normalize_phone(phone_str):
 
 
 def generate_reward_reference():
-    """Generates an alphanumeric reward reference code e.g. CF-RWD-7A92"""
+    """Generates an alphanumeric reward reference code e.g. ND-RWD-7A92"""
     chars = string.ascii_uppercase + string.digits
     random_str = ''.join(secrets.choice(chars) for _ in range(5))
-    return f"CF-RWD-{random_str}"
+    return f"ND-RWD-{random_str}"
 
 
 class LoyaltyProgram(models.Model):

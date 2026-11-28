@@ -33,21 +33,21 @@ def generate_google_calendar_url(appointment, request=None) -> str:
     fmt_end = end_dt.strftime('%Y%m%dT%H%M%S')
 
     service_title = appointment.service.title if appointment.service else (appointment.get_treatment_display() or "Dental Consultation")
-    title = f"Dental Visit: {service_title} — CareFirst Dental"
-    location = "CareFirst Dental Clinic, Pragatinagar Road, Shankhamul-31, Kathmandu, Nepal"
+    title = f"Dental Visit: {service_title} — Niko Dental and Health Care"
+    location = "Niko Dental and Health Care, Campus Chowk, Campus Road, Dhangadhi 10900, Nepal"
     
     manage_url = appointment.get_manage_url()
     if request:
         manage_url = request.build_absolute_uri(manage_url)
 
     desc_lines = [
-        f"CareFirst Dental Clinic Appointment Confirmation",
+        f"Niko Dental and Health Care Appointment Confirmation",
         f"Booking ID: {appointment.display_booking_id}",
         f"Patient: {appointment.full_name}",
         f"Service: {service_title}",
         f"Time Slot: {appointment.get_preferred_time_display() or 'Flexible'}",
         f"Status: {appointment.get_status_display()}",
-        f"Clinic Helpline: +977 980-7464136",
+        f"Clinic Helpline: 091-591181 / 981-2646607 / 984-8631371",
         f"Manage Appointment: {manage_url}",
     ]
     if appointment.status in ['pending', 'new']:
@@ -75,31 +75,31 @@ def generate_icalendar_content(appointment, request=None) -> str:
     dtend = end_dt.strftime('%Y%m%dT%H%M%S')
 
     service_title = appointment.service.title if appointment.service else (appointment.get_treatment_display() or "Dental Consultation")
-    summary = f"Dental Appointment: {service_title} - CareFirst Dental"
-    location = "CareFirst Dental Clinic\\, Pragatinagar Road\\, Shankhamul-31\\, Kathmandu\\, Nepal"
+    summary = f"Dental Appointment: {service_title} - Niko Dental and Health Care"
+    location = "Niko Dental and Health Care\\, Campus Chowk\\, Campus Road\\, Dhangadhi 10900\\, Nepal"
     
     manage_url = appointment.get_manage_url()
     if request:
         manage_url = request.build_absolute_uri(manage_url)
 
     description = (
-        f"CareFirst Dental Clinic Appointment Confirmation\\n"
+        f"Niko Dental and Health Care Appointment Confirmation\\n"
         f"Booking ID: {appointment.display_booking_id}\\n"
         f"Patient: {appointment.full_name}\\n"
         f"Service: {service_title}\\n"
         f"Status: {appointment.get_status_display()}\\n"
-        f"Helpline: +977 980-7464136\\n"
+        f"Helpline: 091-591181 / 981-2646607 / 984-8631371\\n"
         f"Manage URL: {manage_url}"
     )
 
     ics_content = (
         "BEGIN:VCALENDAR\r\n"
         "VERSION:2.0\r\n"
-        "PRODID:-//CareFirst Dental Clinic//Appointment System//EN\r\n"
+        "PRODID:-//Niko Dental and Health Care//Appointment System//EN\r\n"
         "CALSCALE:GREGORIAN\r\n"
         "METHOD:PUBLISH\r\n"
         "BEGIN:VEVENT\r\n"
-        f"UID:{appointment.access_token or appointment.display_booking_id}@carefirstdental.com\r\n"
+        f"UID:{appointment.access_token or appointment.display_booking_id}@nikodental.com.np\r\n"
         f"DTSTAMP:{dtstamp}\r\n"
         f"DTSTART;TZID=Asia/Kathmandu:{dtstart}\r\n"
         f"DTEND;TZID=Asia/Kathmandu:{dtend}\r\n"
@@ -110,7 +110,7 @@ def generate_icalendar_content(appointment, request=None) -> str:
         "BEGIN:VALARM\r\n"
         "TRIGGER:-PT2H\r\n"
         "ACTION:DISPLAY\r\n"
-        f"DESCRIPTION:Reminder: Upcoming Dental Appointment at CareFirst Dental Clinic\r\n"
+        f"DESCRIPTION:Reminder: Upcoming Dental Appointment at Niko Dental and Health Care\r\n"
         "END:VALARM\r\n"
         "END:VEVENT\r\n"
         "END:VCALENDAR\r\n"

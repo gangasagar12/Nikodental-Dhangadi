@@ -3,11 +3,11 @@ import urllib.parse
 from django.conf import settings
 from django.urls import reverse
 
-CLINIC_NAME = "CareFirst Dental Clinic"
-CLINIC_PHONE = "+977 980-7464136"
-CLINIC_LANDLINE = "01-5916886"
-CLINIC_LOCATION = "Pragatinagar Road, Shankhamul-31, Kathmandu (Near New Baneshwor)"
-GOOGLE_MAPS_URL = "https://maps.google.com/?cid=8403623970546070943"
+CLINIC_NAME = "Niko Dental and Health Care"
+CLINIC_PHONE = "091-591181"
+CLINIC_LANDLINE = "091-591181"
+CLINIC_LOCATION = "Campus Chowk, Campus Road, Dhangadhi 10900"
+GOOGLE_MAPS_URL = "https://maps.google.com"
 
 
 def clean_phone_for_whatsapp(phone: str) -> str:

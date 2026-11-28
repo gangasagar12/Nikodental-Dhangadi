@@ -1,7 +1,7 @@
-{% extends 'base.html' %}
+﻿{% extends 'base.html' %}
 {% load static i18n %}
 
-{% block title %}{% if post.meta_title %}{{ post.meta_title }}{% else %}{{ post.title }} — Carefirst Dental Clinic Blog{% endif %}{% endblock %}
+{% block title %}{% if post.meta_title %}{{ post.meta_title }}{% else %}{{ post.title }} — Niko Dental and Health Care Blog{% endif %}{% endblock %}
 {% block meta_description %}{{ post.meta_description|default:post.excerpt|striptags|truncatewords:25 }}{% endblock %}
 {% block og_title %}{% if post.meta_title %}{{ post.meta_title }}{% else %}{{ post.title }}{% endif %}{% endblock %}
 {% block og_desc %}{{ post.meta_description|default:post.excerpt|striptags|truncatewords:25 }}{% endblock %}
@@ -26,7 +26,7 @@
   },
   "publisher": {
     "@type": "Organization",
-    "name": "Carefirst Dental Clinic",
+    "name": "Niko Dental and Health Care",
     "logo": {
       "@type": "ImageObject",
       "url": "{{ request.scheme }}://{{ request.get_host }}{% static 'main/img/logo.jpg' %}"
@@ -250,7 +250,7 @@
           </div>
           <div>
             <h6 class="fw-bold mb-1 text-dark" style="font-size: 1rem;">{% blocktrans with author=post.author %}Written & Clinically Reviewed by {{ author }}{% endblocktrans %}</h6>
-            <p class="text-muted small mb-0">{% trans "Senior dental surgeon and specialist at CareFirst Dental Clinic Kathmandu, dedicated to evidence-based oral healthcare." %}</p>
+            <p class="text-muted small mb-0">{% trans "Senior dental surgeon and specialist at Niko Dental and Health Care Kathmandu, dedicated to evidence-based oral healthcare." %}</p>
           </div>
         </div>
 

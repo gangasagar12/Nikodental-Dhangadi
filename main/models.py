@@ -284,7 +284,7 @@ class SpecialOffer(models.Model):
 class AboutPageSettings(models.Model):
     # Hero
     hero_title = models.CharField(max_length=200, default="Caring for Every Smile with Excellence, Compassion & Innovation")
-    hero_subtitle = models.TextField(default="Carefirst Dental Clinic as a modern multi-specialty dental clinic dedicated to providing advanced, ethical, and patient-centered dental care across Nepal.")
+    hero_subtitle = models.TextField(default="Niko Dental and Health Care as a modern multi-specialty dental clinic dedicated to providing advanced, ethical, and patient-centered dental care in Dhangadhi.")
     hero_image = models.ImageField(upload_to='about/', blank=True, null=True)
     # Story
     story_title = models.CharField(max_length=200, default="Our Story")
@@ -300,7 +300,7 @@ class AboutPageSettings(models.Model):
     vision_content = models.TextField()
     # CTA
     cta_title = models.CharField(max_length=200, default="Ready to Transform Your Smile?")
-    cta_content = models.TextField(default="Book your appointment today and experience advanced, comfortable, and personalized dental care at Carefirst Dental Clinic.")
+    cta_content = models.TextField(default="Book your appointment today and experience advanced, comfortable, and personalized dental care at Niko Dental and Health Care.")
     # SEO
     meta_title = models.CharField(max_length=200, blank=True)
     meta_description = models.TextField(blank=True)
@@ -514,14 +514,14 @@ class SEOFAQ(models.Model):
 
 class SiteSettings(models.Model):
     # Contact Details
-    primary_phone = models.CharField(max_length=50, default="980-7464136")
-    secondary_phone = models.CharField(max_length=50, blank=True, default="01-5916886")
-    whatsapp_number = models.CharField(max_length=50, default="9779807464136", help_text="Number with country code for WhatsApp link (e.g. 9779807464136)")
-    email = models.EmailField(default="carefirstdentalclinic@gmail.com")
+    primary_phone = models.CharField(max_length=50, default="091-591181")
+    secondary_phone = models.CharField(max_length=100, blank=True, default="981-2646607 / 984-8631371")
+    whatsapp_number = models.CharField(max_length=50, default="9779812646607", help_text="Number with country code for WhatsApp link (e.g. 9779812646607)")
+    email = models.EmailField(default="Info@nikodental.com.np")
     
     # Address
-    address = models.CharField(max_length=200, default="Pragatinagar Road, Shankhamul-31, Kathmandu 44600")
-    landmark = models.TextField(default="Shankhamul / New Baneshwor area")
+    address = models.CharField(max_length=200, default="Campus Chowk, Campus Road, Dhangadhi 10900")
+    landmark = models.TextField(default="Campus Chowk, Campus Road, Dhangadhi")
     google_maps_iframe_url = models.URLField(max_length=1000, blank=True, help_text="The 'src' URL from Google Maps Embed iframe")
     
     # Social Media

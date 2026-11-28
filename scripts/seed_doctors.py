@@ -10,7 +10,7 @@ django.setup()
 from main.models import Doctor
 
 def seed_doctors():
-    print("Seeding CareFirst Doctors & Specialists...")
+    print("Seeding Niko Dental Doctors & Specialists...")
 
     doctors_data = [
         {
@@ -20,7 +20,7 @@ def seed_doctors():
             "qualifications": "BDS (KU), NMC #32524, Advanced Endodontics Fellow",
             "nmc_number": "32524",
             "experience_years": 6,
-            "bio": "Dr. Subash Banjade is the Clinical Director at CareFirst Dental Clinic. Dedicated to ethical, patient-centric oral healthcare, he specializes in painless microscopic root canal therapy, aesthetic restorations, and comprehensive dental surgery with hospital-grade sterilization protocols.",
+            "bio": "Dr. Subash Banjade is the Clinical Director at Niko Dental and Health Care. Dedicated to ethical, patient-centric oral healthcare, he specializes in painless microscopic root canal therapy, aesthetic restorations, and comprehensive dental surgery with hospital-grade sterilization protocols.",
             "certifications": "Certified in Advanced Rotary Endodontics\nCertified in Aesthetic Restorative Dentistry\nMember of Nepal Dental Association (NDA)",
             "languages": "English, Nepali, Hindi",
             "order": 1,
