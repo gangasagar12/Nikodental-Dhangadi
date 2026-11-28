@@ -1,951 +1,325 @@
 {% load static i18n seo_tags %}
 
-<!-- Dedicated 3-Row Header Design System -->
-<style>
-  /* ==========================================================================
-     HEADER STRUCTURE:
-     Row 1: Deep Navy Utility Contact & Action Bar (Timings, Phone, Email, Socials, CTA, Lang)
-     Row 2: Main Navbar (Logo on Left + Spacious Menu on Right)
-     ========================================================================== */
-
-
-  /* ===== ROW 2: Deep Navy Utility Contact & Action Bar ===== */
-  .cf-header-row-contact {
-    background-color: #051527 !important;
-    background: linear-gradient(90deg, #041220 0%, #081E38 50%, #051629 100%) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-    padding: 7px 0 !important;
-    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
-    font-size: 0.8125rem !important;
-    color: #FFFFFF !important;
-    position: relative !important;
-    z-index: 1040 !important;
-  }
-
-  .cf-contact-inner {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 16px !important;
-  }
-
-  .cf-contact-left {
-    display: flex !important;
-    align-items: center !important;
-    gap: 18px !important;
-    white-space: nowrap !important;
-  }
-
-  .cf-contact-item {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    color: #E2E8F0 !important;
-    font-size: 0.8125rem !important;
-    font-weight: 600 !important;
-    text-decoration: none !important;
-    transition: all 0.2s ease !important;
-    white-space: nowrap !important;
-  }
-
-  .cf-contact-item i {
-    color: #38BDF8 !important;
-    font-size: 0.9rem !important;
-  }
-
-  .cf-contact-item:hover {
-    color: #38BDF8 !important;
-  }
-
-  .cf-contact-right {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    white-space: nowrap !important;
-  }
-
-  /* Social icon links in Row 2 */
-  .cf-contact-socials {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding-right: 10px !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.2) !important;
-  }
-
-  .cf-social-link {
-    width: 28px !important;
-    height: 28px !important;
-    border-radius: 50% !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: #FFFFFF !important;
-    font-size: 0.85rem !important;
-    text-decoration: none !important;
-    transition: transform 0.2s ease, opacity 0.2s ease !important;
-  }
-
-  .cf-social-link:hover {
-    transform: translateY(-2px) !important;
-    color: #FFFFFF !important;
-  }
-
-  .cf-social-whatsapp { background: #25D366 !important; }
-  .cf-social-facebook { background: #1877F2 !important; }
-  .cf-social-tiktok { background: #000000 !important; }
-  .cf-social-instagram { background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%) !important; }
-
-  /* Book Appointment CTA Pill (Dual-Tone Cyan-Blue & Ocean Teal from Logo) */
-  .cf-row2-btn {
-    background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%) !important;
-    color: #FFFFFF !important;
-    font-weight: 800 !important;
-    font-size: 0.8125rem !important;
-    padding: 6px 16px !important;
-    border-radius: 9999px !important;
-    text-decoration: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    box-shadow: 0 2px 10px rgba(13, 148, 136, 0.45) !important;
-    transition: all 0.22s ease !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-    white-space: nowrap !important;
-  }
-
-  .cf-row2-btn:hover {
-    background: linear-gradient(135deg, #0369A1 0%, #0F766E 100%) !important;
-    box-shadow: 0 4px 16px rgba(13, 148, 136, 0.7) !important;
-    transform: translateY(-1px) !important;
-    color: #FFFFFF !important;
-  }
-
-  /* Translator in Row 2 */
-  .cf-row2-lang-wrapper {
-    background: rgba(255, 255, 255, 0.12) !important;
-    padding: 4px 10px !important;
-    border-radius: 20px !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 4px !important;
-    transition: all 0.2s ease !important;
-  }
-
-  .cf-row2-lang-wrapper:hover {
-    background: rgba(255, 255, 255, 0.22) !important;
-    border-color: #38BDF8 !important;
-  }
-
-  .cf-row2-lang-wrapper i.bi-globe2 {
-    font-size: 0.8rem !important;
-    color: #38BDF8 !important;
-  }
-
-  .cf-row2-lang-select {
-    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
-    font-size: 0.78rem !important;
-    font-weight: 700 !important;
-    color: #FFFFFF !important;
-    cursor: pointer !important;
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    padding-right: 12px !important;
-    appearance: none !important;
-    -webkit-appearance: none !important;
-  }
-
-  .cf-row2-lang-select option {
-    background: #0B2545 !important;
-    color: #FFFFFF !important;
-  }
-
-  .cf-row2-lang-chevron {
-    position: absolute !important;
-    right: 8px !important;
-    font-size: 0.55rem !important;
-    color: #CBD5E1 !important;
-    pointer-events: none !important;
-  }
-
-  @media (max-width: 991.98px) {
-    .cf-header-row-contact {
-      padding: 6px 0 !important;
-    }
-    .cf-contact-left .d-hide-mob,
-    .cf-contact-right .cf-contact-socials {
-      display: none !important;
-    }
-    .cf-contact-inner {
-      justify-content: space-between !important;
-    }
-  }
-
-
-  /* ===== ROW 3: Main Navigation Bar (Subtle Pearl & Ice-Blue Gradient) ===== */
-  .cf-header-row-nav {
-    background-color: #F4F8FC !important;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F3F8FC 60%, #E8F2FA 100%) !important;
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 1030 !important;
-    transition: all 0.3s ease !important;
-    border-bottom: 2px solid rgba(2, 132, 199, 0.22) !important;
-    box-shadow: 0 4px 20px -2px rgba(8, 28, 51, 0.08) !important;
-  }
-
-  .cf-header-row-nav.is-sticky {
-    background: rgba(244, 248, 252, 0.98) !important;
-    backdrop-filter: blur(14px) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
-    box-shadow: 0 6px 25px -2px rgba(8, 28, 51, 0.12) !important;
-    border-bottom: 2px solid rgba(2, 132, 199, 0.3) !important;
-  }
-
-  .cf-navbar-inner {
-    height: 78px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    transition: height 0.3s ease !important;
-  }
-
-  .cf-header-row-nav.is-sticky .cf-navbar-inner {
-    height: 66px !important;
-  }
-
-  /* Logo (Sharp, High Resolution, Premium Frame) */
-  .cf-logo {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    text-decoration: none !important;
-    flex-shrink: 0 !important;
-  }
-
-  .cf-logo-frame {
-    width: 48px !important;
-    height: 48px !important;
-    border-radius: 50% !important;
-    overflow: hidden !important;
-    border: 2px solid #0284C7 !important;
-    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.25) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background: #FFFFFF !important;
-    transition: all 0.3s ease !important;
-    flex-shrink: 0 !important;
-    padding: 2px !important;
-  }
-
-  .cf-header-row-nav.is-sticky .cf-logo-frame {
-    width: 40px !important;
-    height: 40px !important;
-  }
-
-  .cf-logo-img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    border-radius: 50% !important;
-    image-rendering: -webkit-optimize-contrast !important;
-    image-rendering: crisp-edges !important;
-  }
-
-  .cf-logo-text {
-    display: flex !important;
-    flex-direction: column !important;
-  }
-
-  .cf-logo-title {
-    font-family: var(--cf-font-head, 'Outfit', sans-serif) !important;
-    font-weight: 800 !important;
-    font-size: 1.55rem !important;
-    color: #081C33 !important;
-    line-height: 1 !important;
-    letter-spacing: -0.02em !important;
-  }
-
-  .cf-header-row-nav.is-sticky .cf-logo-title {
-    font-size: 1.35rem !important;
-  }
-
-  .cf-logo-accent {
-    color: #0D9488 !important;
-  }
-
-  .cf-logo-subtitle {
-    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
-    font-size: 0.72rem !important;
-    font-weight: 800 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 1.6px !important;
-    color: #0583C2 !important;
-    margin-top: 3px !important;
-  }
-
-  /* Nav Links (Deep Navy & Electric Blue Hover) */
-  .cf-nav-menu {
-    display: flex !important;
-    align-items: center !important;
-    gap: 22px !important;
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .cf-nav-link {
-    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
-    font-weight: 700 !important;
-    font-size: 0.95rem !important;
-    color: #0B2545 !important;
-    text-decoration: none !important;
-    padding: 8px 4px !important;
-    position: relative !important;
-    transition: all 0.22s ease !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    white-space: nowrap !important;
-  }
-
-  .cf-nav-link::after {
-    content: '' !important;
-    position: absolute !important;
-    bottom: -6px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    width: 0% !important;
-    height: 3px !important;
-    background: #0284C7 !important;
-    border-radius: 4px !important;
-    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  }
-
-  .cf-nav-link:hover {
-    color: #0284C7 !important;
-    transform: translateY(-1px) !important;
-  }
-
-  .cf-nav-link:hover::after {
-    width: 80% !important;
-  }
-
-  .cf-nav-link.active {
-    color: #0284C7 !important;
-    font-weight: 800 !important;
-  }
-
-  .cf-nav-link.active::after {
-    width: 22px !important;
-    background: #0284C7 !important;
-  }
-
-  .cf-nav-link i.bi-chevron-down {
-    font-size: 0.7rem !important;
-    margin-top: 1px !important;
-    transition: transform 0.25s ease, color 0.2s ease !important;
-    color: #64748B !important;
-  }
-
-  .cf-nav-item:hover .cf-nav-link i.bi-chevron-down {
-    transform: rotate(180deg) !important;
-    color: #0284C7 !important;
-  }
-
-  /* Treatments 2-Column Mega Menu */
-  .cf-mega-dropdown {
-    position: absolute !important;
-    top: calc(100% + 8px) !important;
-    left: 50% !important;
-    transform: translateX(-50%) translateY(12px) !important;
-    min-width: 580px !important;
-    background: #FFFFFF !important;
-    border-radius: 18px !important;
-    box-shadow: 0 20px 45px -4px rgba(11, 37, 69, 0.18), 0 6px 18px rgba(0, 0, 0, 0.04) !important;
-    padding: 16px !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s !important;
-    border: 1px solid #E2E8F0 !important;
-    z-index: 1050 !important;
-  }
-
-  .cf-nav-item:hover .cf-mega-dropdown {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: translateX(-50%) translateY(0) !important;
-  }
-
-  .cf-mega-grid {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px 16px !important;
-  }
-
-  .cf-dropdown-menu-regular {
-    position: absolute !important;
-    top: calc(100% + 8px) !important;
-    left: -15px !important;
-    min-width: 270px !important;
-    background: #FFFFFF !important;
-    border-radius: 16px !important;
-    box-shadow: 0 16px 40px -4px rgba(11, 37, 69, 0.16), 0 4px 12px rgba(0, 0, 0, 0.04) !important;
-    padding: 10px !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    transform: translateY(12px) !important;
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s !important;
-    border: 1px solid #E2E8F0 !important;
-    z-index: 1050 !important;
-  }
-
-  .cf-nav-item:hover .cf-dropdown-menu-regular {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: translateY(0) !important;
-  }
-
-  .cf-menu-item-link {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    padding: 9px 12px !important;
-    color: #1E293B !important;
-    text-decoration: none !important;
-    border-radius: 10px !important;
-    transition: all 0.18s ease !important;
-  }
-
-  .cf-menu-item-link:hover {
-    background-color: #F0F9FF !important;
-    color: #0284C7 !important;
-    transform: translateX(3px) !important;
-  }
-
-  .cf-menu-item-icon {
-    font-size: 1.15rem !important;
-    color: #0284C7 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 28px !important;
-    flex-shrink: 0 !important;
-    transition: transform 0.2s ease !important;
-  }
-
-  .cf-menu-item-link:hover .cf-menu-item-icon {
-    transform: scale(1.15) !important;
-    color: #0369A1 !important;
-  }
-
-  .cf-menu-item-name {
-    font-weight: 600 !important;
-    font-size: 0.92rem !important;
-    color: #1E293B !important;
-    line-height: 1.3 !important;
-  }
-
-  .cf-menu-item-link:hover .cf-menu-item-name {
-    color: #0284C7 !important;
-    font-weight: 700 !important;
-  }
-
-  .cf-mega-footer {
-    grid-column: 1 / -1 !important;
-    margin-top: 10px !important;
-    padding-top: 10px !important;
-    border-top: 1px solid #F1F5F9 !important;
-  }
-
-  .cf-mega-footer-btn {
-    background: #F0F9FF !important;
-    color: #0284C7 !important;
-    border: 1px solid rgba(2, 132, 199, 0.2) !important;
-    border-radius: 10px !important;
-    padding: 8px 14px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    text-decoration: none !important;
-    font-weight: 700 !important;
-    font-size: 0.885rem !important;
-    transition: all 0.2s ease !important;
-  }
-
-  .cf-mega-footer-btn:hover {
-    background: #E0F2FE !important;
-    color: #0369A1 !important;
-    transform: translateY(-1px) !important;
-  }
-
-  /* Mobile Toggle */
-  .cf-mobile-toggle {
-    background: rgba(255, 255, 255, 0.12) !important;
-    border: 1.5px solid rgba(56, 189, 248, 0.5) !important;
-    border-radius: 10px !important;
-    font-size: 1.5rem !important;
-    color: #38BDF8 !important;
-    display: none !important;
-    cursor: pointer !important;
-    width: 42px !important;
-    height: 42px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    line-height: 1 !important;
-    transition: all 0.2s ease !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
-  }
-
-  .cf-mobile-toggle:hover {
-    background: #0284C7 !important;
-    border-color: #38BDF8 !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5) !important;
-  }
-
-  @media (max-width: 991.98px) {
-    .cf-header-row-contact {
-      padding: 5px 0 !important;
-    }
-    .cf-contact-item.d-hide-mob,
-    .cf-contact-socials,
-    #row2-lang-form {
-      display: none !important;
-    }
-    .cf-contact-inner {
-      justify-content: space-between !important;
-      gap: 8px !important;
-    }
-    .cf-nav-menu {
-      display: none !important;
-    }
-    .cf-mobile-toggle {
-      display: inline-flex !important;
-    }
-    .cf-navbar-inner {
-      height: 64px !important;
-    }
-    .cf-logo-title {
-      font-size: 1.35rem !important;
-    }
-    .cf-logo-subtitle {
-      font-size: 0.65rem !important;
-    }
-  }
-
-  /* Sleek Mobile Offcanvas Drawer */
-  .offcanvas.cf-offcanvas {
-    position: fixed !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    left: auto !important;
-    width: 320px !important;
-    max-width: 85vw !important;
-    background-color: #FFFFFF !important;
-    z-index: 1065 !important;
-    box-shadow: -5px 0 30px rgba(8, 28, 51, 0.25) !important;
-    transform: translateX(100%) !important;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  }
-  .offcanvas.cf-offcanvas.show,
-  .offcanvas.cf-offcanvas.showing {
-    transform: translateX(0) !important;
-    visibility: visible !important;
-  }
-
-  .cf-offcanvas-header {
-    background: #081C33 !important;
-    color: #FFFFFF !important;
-    padding: 16px 20px !important;
-    border-bottom: 2px solid #0284C7 !important;
-  }
-
-  .cf-offcanvas-body {
-    padding: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    height: 100% !important;
-    overflow-y: auto !important;
-  }
-
-  .cf-mobile-ticker {
-    background: #0B2545 !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  }
-
-  .cf-mobile-nav {
-    list-style: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  .cf-mobile-link {
-    display: flex !important;
-    align-items: center !important;
-    padding: 14px 20px !important;
-    font-size: 0.95rem !important;
-    font-weight: 600 !important;
-    color: #1E293B !important;
-    text-decoration: none !important;
-    border-bottom: 1px solid #F1F5F9 !important;
-    transition: all 0.2s ease !important;
-  }
-
-  .cf-mobile-link:hover,
-  .cf-mobile-link.active {
-    background-color: #F0F9FF !important;
-    color: #0284C7 !important;
-  }
-
-  .cf-mobile-footer {
-    margin-top: auto !important;
-    padding: 18px 20px !important;
-    background-color: #F8FAFC !important;
-    border-top: 1px solid #E2E8F0 !important;
-  }
-
-  .cf-mobile-cta-btn {
-    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
-    font-size: 0.95rem !important;
-    padding: 12px 20px !important;
-    border-radius: 9999px !important;
-    text-decoration: none !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3) !important;
-  }
-</style>
-
-
-
 <!-- =========================================================================
-     ROW 2: Deep Navy Utility Contact & Action Bar
+     ROW 1: Top Utility Bar (Clean Deep Navy, No Icons)
      ========================================================================= -->
-<div class="cf-header-row-contact">
-  <div class="container cf-contact-inner">
-    
-    <!-- Left: Timings, Emergency Phone, Email -->
-    <div class="cf-contact-left">
-      <div class="cf-contact-item">
-        <i class="bi bi-clock-history"></i>
-        <span>{% trans "Daily: 7:15 AM – 8:00 PM" %}</span>
-        
+<div class="nd-topbar">
+  <div class="container-fluid px-3 px-lg-5">
+    <div class="nd-topbar-inner d-flex justify-content-between align-items-center">
+      
+      <!-- Left: Clinic Hours, Contact Numbers & Email -->
+      <div class="nd-topbar-left d-flex align-items-center gap-3 gap-md-4">
+        <span class="nd-topbar-item">
+          <span class="nd-status-dot"></span>
+          <span>{% trans "Open Daily: 7:30 AM – 7:30 PM" %}</span>
+        </span>
+
+        <span class="nd-topbar-sep d-none d-md-inline">|</span>
+
+        <a href="tel:091591181" class="nd-topbar-link d-none d-sm-inline">
+          <span>091-591181</span>
+        </a>
+        <a href="tel:9812646607" class="nd-topbar-link d-none d-md-inline">
+          <span>981-2646607</span>
+        </a>
+
+        <span class="nd-topbar-sep d-none d-lg-inline">|</span>
+
+        <a href="mailto:info@nikodental.com.np" class="nd-topbar-link d-none d-lg-inline">
+          <span>info@nikodental.com.np</span>
+        </a>
       </div>
 
-      <a href="tel:091591181" class="cf-contact-item" aria-label="Call Clinic">
-        <i class="bi bi-telephone-fill"></i>
-        <span>091-591181 / 981-2646607 / 984-8631371</span>
-      </a>
+      <!-- Right: Social Links, Staff Portal & Language -->
+      <div class="nd-topbar-right d-flex align-items-center gap-2 gap-md-3">
+        <!-- Quick Social Text Links (Desktop) -->
+        <div class="nd-topbar-socials d-none d-xl-flex align-items-center gap-2">
+          <a href="https://wa.me/9779812646607" target="_blank" rel="noopener noreferrer" class="nd-topbar-soc-link">WhatsApp</a>
+          <span class="nd-topbar-sep">•</span>
+          <a href="{{ site_settings.facebook_url|default:'https://www.facebook.com' }}" target="_blank" rel="noopener noreferrer" class="nd-topbar-soc-link">Facebook</a>
+          <span class="nd-topbar-sep">•</span>
+          <a href="{{ site_settings.instagram_url|default:'https://instagram.com' }}" target="_blank" rel="noopener noreferrer" class="nd-topbar-soc-link">Instagram</a>
+        </div>
 
-      <a href="mailto:Info@nikodental.com.np" class="cf-contact-item d-hide-mob" aria-label="Email Clinic">
-        <i class="bi bi-envelope-fill"></i>
-        <span>Info@nikodental.com.np</span>
-      </a>
+        <a href="{% url 'dashboard:home' %}" class="nd-topbar-portal d-none d-sm-inline-flex" target="_blank" rel="noopener noreferrer">
+          {% trans "Staff Portal" %}
+        </a>
+
+        <!-- Language Selector -->
+        <div class="nd-topbar-lang position-relative">
+          {% get_current_language as LANGUAGE_CODE %}
+          <select class="nd-lang-select" onchange="cfSwitchLang(this.value);" aria-label="Select Language">
+            <option value="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>GB EN</option>
+            <option value="ne"{% if LANGUAGE_CODE == 'ne' %} selected{% endif %}>NP NE</option>
+          </select>
+        </div>
+      </div>
+
     </div>
-
-    <!-- Right: Socials (WhatsApp, FB, Insta), Book Appointment Pill & Language Switcher -->
-    <div class="cf-contact-right">
-      <div class="cf-contact-socials">
-        <a href="https://wa.me/9779812646607" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="cf-social-link cf-social-whatsapp" title="WhatsApp">
-          <i class="bi bi-whatsapp"></i>
-        </a>
-        <a href="{{ site_settings.facebook_url|default:'https://www.facebook.com' }}" target="_blank" rel="noopener noreferrer" class="cf-social-link cf-social-facebook" aria-label="Facebook" title="Facebook">
-          <i class="bi bi-facebook"></i>
-        </a>
-        <a href="{{ site_settings.tiktok_url|default:'https://www.tiktok.com' }}" target="_blank" rel="noopener noreferrer" class="cf-social-link cf-social-tiktok" aria-label="TikTok" title="TikTok">
-          <i class="bi bi-tiktok"></i>
-        </a>
-        <a href="{{ site_settings.instagram_url|default:'https://instagram.com' }}" target="_blank" rel="noopener noreferrer" class="cf-social-link cf-social-instagram" aria-label="Instagram" title="Instagram">
-          <i class="bi bi-instagram"></i>
-        </a>
-      </div>
-
-      <a href="{% url 'appointments:book' %}" class="cf-row2-btn">
-        <i class="bi bi-calendar2-check-fill"></i>
-        <span>{% trans "Book Appointment" %}</span>
-      </a>
-
-      <div class="cf-row2-lang-wrapper position-relative d-none d-sm-inline-flex">
-        <i class="bi bi-translate text-info"></i>
-        {% get_current_language as LANGUAGE_CODE %}
-        <select class="cf-row2-lang-select" onchange="cfSwitchLang(this.value);" aria-label="Language Selector">
-          <option value="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>🇬🇧 EN</option>
-          <option value="ne"{% if LANGUAGE_CODE == 'ne' %} selected{% endif %}>🇳🇵 नेपाली</option>
-        </select>
-        <i class="bi bi-chevron-down cf-row2-lang-chevron"></i>
-      </div>
-    </div>
-
   </div>
 </div>
 
 <!-- =========================================================================
-     ROW 3: Main Navigation Bar (Logo on Left + Navigation Menu)
+     ROW 2: Main Navigation Bar (Clean White, No Icons)
      ========================================================================= -->
-<header class="cf-header-row-nav" id="cfHeaderNav">
-  <nav class="container-fluid px-3 px-lg-5 cf-navbar-inner" aria-label="Primary Navigation">
-    
-    <!-- Logo on Far Left -->
-    <a href="{% url 'main:home' %}" class="cf-logo" aria-label="Niko Dental and Health Care Dhangadhi - Home">
-      <div class="cf-logo-frame">
-        <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental and Health Care" class="cf-logo-img">
-      </div>
-      <div class="cf-logo-text">
-        <span class="cf-logo-title">Niko<span class="cf-logo-accent">Dental</span></span>
-        <span class="cf-logo-subtitle">Health Care Dhangadhi</span>
-      </div>
-    </a>
-
-    <!-- Desktop Navigation Menu -->
-    <ul class="cf-nav-menu d-none d-lg-flex">
-      <li>
-        <a href="{% url 'main:home' %}" class="cf-nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
-          {% trans "Home" %}
-        </a>
-      </li>
+<header class="nd-navbar-header" id="cfHeaderNav">
+  <div class="container-fluid px-3 px-lg-5">
+    <nav class="nd-navbar d-flex align-items-center justify-content-between" aria-label="Primary Navigation">
       
-      <!-- About Us (Single Direct Section Link) -->
-      <li>
-        <a href="{% url 'main:about' %}" class="cf-nav-link {% if request.resolver_match.url_name in 'about,clinic,why_choose' %}active{% endif %}">
-          {% trans "About Us" %}
-        </a>
-      </li>
+      <!-- Brand Logo on Far Left -->
+      <a href="{% url 'main:home' %}" class="nd-brand d-flex align-items-center gap-3 text-decoration-none" aria-label="Niko Dental and Health Care Dhangadhi">
+        <div class="nd-brand-logo-frame">
+          <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental" width="46" height="46" class="nd-brand-logo-img">
+        </div>
+        <div class="nd-brand-text d-flex flex-column">
+          <span class="nd-brand-name">Niko<span class="nd-brand-accent">Dental</span></span>
+          <span class="nd-brand-sub">HEALTH CARE DHANGADHI</span>
+        </div>
+      </a>
 
-      <!-- Treatments 2-Column Mega Menu -->
-      <li class="cf-nav-item position-relative">
-        <a href="{% url 'main:services_list' %}" class="cf-nav-link {% if 'service' in request.resolver_match.url_name %}active{% endif %}">
-          {% trans "Services" %} <i class="bi bi-chevron-down"></i>
-        </a>
-        <div class="cf-mega-dropdown">
-          <div class="cf-mega-grid">
+      <!-- Desktop Navigation Menu (No Icons) -->
+      <ul class="nd-nav-list d-none d-lg-flex align-items-center list-unstyled mb-0">
+        <li>
+          <a href="{% url 'main:home' %}" class="nd-nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            {% trans "Home" %}
+          </a>
+        </li>
+        
+        <li>
+          <a href="{% url 'main:about' %}" class="nd-nav-link {% if request.resolver_match.url_name in 'about,clinic,why_choose' %}active{% endif %}">
+            {% trans "About Us" %}
+          </a>
+        </li>
+
+        <!-- Services Mega Menu -->
+        <li class="nd-nav-item position-relative">
+          <a href="{% url 'main:services_list' %}" class="nd-nav-link nd-nav-dropdown-toggle {% if 'service' in request.resolver_match.url_name %}active{% endif %}">
+            {% trans "Services" %} <span class="nd-dropdown-arrow">▾</span>
+          </a>
+          
+          <div class="nd-mega-menu">
+            <div class="nd-mega-header pb-2 mb-3 border-bottom">
+              <span class="nd-mega-title">{% trans "Specialized Dental Treatments" %}</span>
+              <p class="nd-mega-desc mb-0">{% trans "State-of-the-art painless procedures performed by certified specialists" %}</p>
+            </div>
             
-            <!-- Column 1 -->
-            <div class="d-flex flex-column gap-1">
-              <a href="{% url 'main:service_detail' 'general-dentistry' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-heart-pulse"></i></span>
-                <span class="cf-menu-item-name">{% trans "General Dentistry" %}</span>
-              </a>
-              <a href="{% url 'main:service_detail' 'dental-filling' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-bandaid"></i></span>
-                <span class="cf-menu-item-name">{% trans "Dental Filling" %}</span>
-              </a>
-              <a href="{% url 'main:service_detail' 'root-canal-treatment' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-droplet-half"></i></span>
-                <span class="cf-menu-item-name">{% trans "Root Canal Treatment" %}</span>
-              </a>
-              <a href="{% url 'main:service_detail' 'crowns-and-bridges' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-shield-check"></i></span>
-                <span class="cf-menu-item-name">{% trans "Crowns & Bridges" %}</span>
-              </a>
-              <a href="{% url 'main:service_detail' 'orthodontic-treatment-braces' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-bezier2"></i></span>
-                <span class="cf-menu-item-name">{% trans "Orthodontic Treatment (Braces)" %}</span>
-              </a>
-              <a href="{% url 'main:service_detail' 'dental-implants' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-gear-fill"></i></span>
-                <span class="cf-menu-item-name">{% trans "Dental Implants" %}</span>
-              </a>
+            <div class="nd-mega-grid">
+              <!-- Column 1 -->
+              <div class="nd-mega-col d-flex flex-column">
+                <a href="{% url 'main:service_detail' 'general-dentistry' %}" class="nd-mega-link">{% trans "General Dentistry" %}</a>
+                <a href="{% url 'main:service_detail' 'dental-filling' %}" class="nd-mega-link">{% trans "Dental Filling" %}</a>
+                <a href="{% url 'main:service_detail' 'root-canal-treatment' %}" class="nd-mega-link">{% trans "Root Canal Treatment (RCT)" %}</a>
+                <a href="{% url 'main:service_detail' 'crowns-and-bridges' %}" class="nd-mega-link">{% trans "Crowns & Bridges" %}</a>
+                <a href="{% url 'main:service_detail' 'orthodontic-treatment-braces' %}" class="nd-mega-link">{% trans "Orthodontic Braces & Aligners" %}</a>
+                <a href="{% url 'main:service_detail' 'dental-implants' %}" class="nd-mega-link">{% trans "Dental Implants" %}</a>
+              </div>
+
+              <!-- Column 2 -->
+              <div class="nd-mega-col d-flex flex-column">
+                <a href="{% url 'main:service_detail' 'digital-dental-x-ray' %}" class="nd-mega-link">{% trans "Digital Dental RVG X-Ray" %}</a>
+                <a href="{% url 'main:service_detail' 'scaling-and-polishing' %}" class="nd-mega-link">{% trans "Scaling & Polishing" %}</a>
+                <a href="{% url 'main:service_detail' 'tooth-extraction' %}" class="nd-mega-link">{% trans "Wisdom Tooth & Extraction" %}</a>
+                <a href="{% url 'main:service_detail' 'dentures' %}" class="nd-mega-link">{% trans "Complete & Partial Dentures" %}</a>
+                <a href="{% url 'main:service_detail' 'periodontal-treatment-gum' %}" class="nd-mega-link">{% trans "Periodontal Gum Treatment" %}</a>
+              </div>
             </div>
 
-            <!-- Column 2 -->
-            <div class="d-flex flex-column gap-1">
-              <a href="{% url 'main:service_detail' 'digital-dental-x-ray' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-camera-fill"></i></span>
-                <span class="cf-menu-item-name">{% trans "Digital Dental X-Ray" %}</span>
-              </a>
-              <a href="{% url 'main:service_detail' 'scaling-and-polishing' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-stars"></i></span>
-                <span class="cf-menu-item-name">{% trans "Scaling & Polishing" %}</span>
-              </a>
-              <a href="{% url 'main:service_detail' 'tooth-extraction' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-scissors"></i></span>
-                <span class="cf-menu-item-name">{% trans "Tooth Extraction" %}</span>
-              </a>
-              <a href="{% url 'main:service_detail' 'dentures' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-layers-fill"></i></span>
-                <span class="cf-menu-item-name">{% trans "Dentures" %}</span>
-              </a>
-              <a href="{% url 'main:service_detail' 'periodontal-treatment-gum' %}" class="cf-menu-item-link">
-                <span class="cf-menu-item-icon"><i class="bi bi-flower1"></i></span>
-                <span class="cf-menu-item-name">{% trans "Periodontal Treatment (Gum)" %}</span>
+            <div class="nd-mega-footer mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
+              <span class="text-muted small">{% trans "Hospital-grade Class-B sterilization for every visit" %}</span>
+              <a href="{% url 'main:services_list' %}" class="nd-mega-all-link">
+                {% trans "View All 11 Treatments & Pricing →" %}
               </a>
             </div>
-
-            <!-- Full-Width Bottom Action -->
-            <div class="cf-mega-footer">
-              <a href="{% url 'main:services_list' %}" class="cf-mega-footer-btn">
-                <span><i class="bi bi-grid-fill me-2"></i>{% trans "View All Treatments & Pricing" %}</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-
           </div>
-        </div>
-      </li>
+        </li>
 
-      <!-- Our Doctors -->
-      <li>
-        <a href="{% url 'main:doctors' %}" class="cf-nav-link {% if request.resolver_match.url_name == 'doctors' %}active{% endif %}">
-          {% trans "Our Doctors" %}
-        </a>
-      </li>
-
-      <!-- Smile Gallery Dropdown -->
-      <li class="cf-nav-item position-relative">
-        <a href="{% url 'main:clinic_gallery' %}" class="cf-nav-link {% if 'gallery' in request.resolver_match.url_name or 'transformation' in request.resolver_match.url_name %}active{% endif %}">
-          {% trans "Smile Gallery" %} <i class="bi bi-chevron-down"></i>
-        </a>
-        <div class="cf-dropdown-menu-regular">
-          <a href="{% url 'main:clinic_gallery' %}" class="cf-menu-item-link">
-            <span class="cf-menu-item-icon"><i class="bi bi-images"></i></span>
-            <span class="cf-menu-item-name">{% trans "Clinic Tour" %}</span>
+        <li>
+          <a href="{% url 'main:doctors' %}" class="nd-nav-link {% if request.resolver_match.url_name == 'doctors' %}active{% endif %}">
+            {% trans "Our Doctors" %}
           </a>
-          <a href="{% url 'main:smile_transformations' %}" class="cf-menu-item-link">
-            <span class="cf-menu-item-icon"><i class="bi bi-magic"></i></span>
-            <span class="cf-menu-item-name">{% trans "Before & After" %}</span>
+        </li>
+
+        <!-- Smile Gallery Dropdown -->
+        <li class="nd-nav-item position-relative">
+          <a href="{% url 'main:clinic_gallery' %}" class="nd-nav-link nd-nav-dropdown-toggle {% if 'gallery' in request.resolver_match.url_name or 'transformation' in request.resolver_match.url_name %}active{% endif %}">
+            {% trans "Smile Gallery" %} <span class="nd-dropdown-arrow">▾</span>
           </a>
-        </div>
-      </li>
+          <div class="nd-simple-dropdown">
+            <a href="{% url 'main:clinic_gallery' %}" class="nd-dropdown-item">{% trans "Clinic Tour" %}</a>
+            <a href="{% url 'main:smile_transformations' %}" class="nd-dropdown-item">{% trans "Smile Transformations" %}</a>
+          </div>
+        </li>
 
-      <!-- Videos -->
-      <li>
-        <a href="{% url 'media_center:video_list' %}" class="cf-nav-link {% if 'video' in request.resolver_match.url_name %}active{% endif %}">
-          {% trans "Video" %}
+        <li>
+          <a href="{% url 'media_center:video_list' %}" class="nd-nav-link {% if 'video' in request.resolver_match.url_name %}active{% endif %}">
+            {% trans "Video" %}
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'main:pricing' %}" class="nd-nav-link {% if request.resolver_match.url_name == 'pricing' %}active{% endif %}">
+            {% trans "Pricing" %}
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'blogs:blog_list' %}" class="nd-nav-link {% if 'blog' in request.resolver_match.url_name %}active{% endif %}">
+            {% trans "Blog" %}
+          </a>
+        </li>
+
+        <li>
+          <a href="{% url 'main:contact' %}" class="nd-nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+            {% trans "Contact" %}
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right Action CTA (Book Appointment Pill, No Icons) -->
+      <div class="d-flex align-items-center gap-3">
+        <a href="{% url 'appointments:book' %}" class="nd-btn-book d-none d-sm-inline-flex">
+          {% trans "Book Appointment" %}
         </a>
-      </li>
 
-      <!-- Pricing -->
-      <li>
-        <a href="{% url 'main:pricing' %}" class="cf-nav-link {% if request.resolver_match.url_name == 'pricing' %}active{% endif %}">
-          {% trans "Pricing" %}
-        </a>
-      </li>
+        <!-- Mobile Hamburger Button (CSS 3-bars, No Icon) -->
+        <button class="nd-mobile-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#cfMobileMenu" aria-controls="cfMobileMenu" aria-label="Toggle navigation">
+          <span class="nd-hamburger-bar"></span>
+          <span class="nd-hamburger-bar"></span>
+          <span class="nd-hamburger-bar"></span>
+        </button>
+      </div>
 
-      <!-- Blog -->
-      <li>
-        <a href="{% url 'blogs:blog_list' %}" class="cf-nav-link {% if 'blog' in request.resolver_match.url_name %}active{% endif %}">
-          {% trans "Blog" %}
-        </a>
-      </li>
-
-      <!-- Contact -->
-      <li>
-        <a href="{% url 'main:contact' %}" class="cf-nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
-          {% trans "Contact" %}
-        </a>
-      </li>
-    </ul>
-
-    <!-- Mobile Hamburger Toggle -->
-    <button class="cf-mobile-toggle ms-auto d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#cfMobileMenu" aria-controls="cfMobileMenu" aria-label="Toggle navigation">
-      <i class="bi bi-list"></i>
-    </button>
-
-  </nav>
+    </nav>
+  </div>
 </header>
 
-<!-- Mobile Drawer Offcanvas -->
-<div class="offcanvas offcanvas-end cf-offcanvas" tabindex="-1" id="cfMobileMenu" aria-labelledby="cfMobileMenuLabel">
-  <div class="cf-offcanvas-header d-flex justify-content-between align-items-center">
-    <a href="{% url 'main:home' %}" class="cf-logo text-decoration-none d-inline-flex align-items-center gap-2">
-      <div class="cf-logo-frame me-1" style="width: 40px; height: 40px; background: #FFFFFF; border-radius: 50%; padding: 2px; border: 2px solid #0284C7;">
-        <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%;">
+<!-- =========================================================================
+     Mobile Drawer Offcanvas (Clean, No Icons)
+     ========================================================================= -->
+<div class="offcanvas offcanvas-end nd-offcanvas" tabindex="-1" id="cfMobileMenu" aria-labelledby="cfMobileMenuLabel">
+  <div class="nd-offcanvas-header d-flex justify-content-between align-items-center">
+    <a href="{% url 'main:home' %}" class="d-inline-flex align-items-center gap-2 text-decoration-none">
+      <div class="nd-brand-logo-frame" style="width: 38px; height: 38px;">
+        <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental" width="38" height="38" class="nd-brand-logo-img">
       </div>
-      <div class="cf-logo-text">
-        <span class="cf-logo-title fs-5 text-white">Niko<span style="color: #38BDF8;">Dental</span></span>
-        <span style="font-size: 0.65rem; color: #BAE6FD; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">HEALTH CARE DHANGADHI</span>
+      <div class="d-flex flex-column">
+        <span class="text-white fw-bold fs-6">Niko<span class="nd-brand-accent">Dental</span></span>
+        <span class="nd-brand-sub" style="font-size: 0.6rem;">HEALTH CARE DHANGADHI</span>
       </div>
     </a>
     <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
   </div>
   
-  <div class="cf-offcanvas-body">
-    <div class="cf-mobile-ticker py-2 px-3">
-      <i class="bi bi-star-fill text-warning me-1"></i> <small class="text-white-50">{% trans "Your Smile, Our Priority" %}</small>
+  <div class="nd-offcanvas-body">
+    <div class="nd-mobile-hours py-2 px-3">
+      <small class="text-white-50">{% trans "Open Daily: 7:30 AM – 7:30 PM" %}</small>
     </div>
 
-    <ul class="cf-mobile-nav">
-      <li><a href="{% url 'main:home' %}" class="cf-mobile-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">{% trans "Home" %}</a></li>
-      
-      <li><a href="{% url 'main:about' %}" class="cf-mobile-link {% if request.resolver_match.url_name in 'about,clinic,why_choose' %}active{% endif %}"><i class="bi bi-info-circle text-primary me-2"></i>{% trans "About Us" %}</a></li>
-
+    <ul class="nd-mobile-nav list-unstyled mb-0">
       <li>
-        <a class="cf-mobile-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#mobTreatments" role="button" aria-expanded="false" aria-controls="mobTreatments">
-          <span><i class="bi bi-heart-pulse text-danger me-2"></i>{% trans "Treatments" %}</span>
-          <i class="bi bi-chevron-down text-secondary" style="font-size: 0.8rem;"></i>
+        <a href="{% url 'main:home' %}" class="nd-mobile-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+          {% trans "Home" %}
+        </a>
+      </li>
+      
+      <li>
+        <a href="{% url 'main:about' %}" class="nd-mobile-link {% if request.resolver_match.url_name in 'about,clinic,why_choose' %}active{% endif %}">
+          {% trans "About Us" %}
+        </a>
+      </li>
+
+      <!-- Collapsible Treatments for Mobile -->
+      <li>
+        <a class="nd-mobile-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#mobTreatments" role="button" aria-expanded="false" aria-controls="mobTreatments">
+          <span>{% trans "Treatments" %}</span>
+          <span class="small text-muted">▾</span>
         </a>
         <div class="collapse" id="mobTreatments">
-          <div class="px-3 pb-2 bg-light">
-            <a href="{% url 'main:service_detail' 'general-dentistry' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "General Dentistry" %}</a>
-            <a href="{% url 'main:service_detail' 'dental-filling' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Dental Filling" %}</a>
-            <a href="{% url 'main:service_detail' 'root-canal-treatment' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Root Canal Treatment" %}</a>
-            <a href="{% url 'main:service_detail' 'crowns-and-bridges' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Crowns & Bridges" %}</a>
-            <a href="{% url 'main:service_detail' 'orthodontic-treatment-braces' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Orthodontic Treatment (Braces)" %}</a>
-            <a href="{% url 'main:service_detail' 'dental-implants' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Dental Implants" %}</a>
-            <a href="{% url 'main:service_detail' 'digital-dental-x-ray' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Digital Dental X-Ray" %}</a>
-            <a href="{% url 'main:service_detail' 'scaling-and-polishing' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Scaling & Polishing" %}</a>
-            <a href="{% url 'main:service_detail' 'tooth-extraction' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Tooth Extraction" %}</a>
-            <a href="{% url 'main:service_detail' 'dentures' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Dentures" %}</a>
-            <a href="{% url 'main:service_detail' 'periodontal-treatment-gum' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Periodontal Treatment (Gum)" %}</a>
-            <a href="{% url 'main:services_list' %}" class="cf-dropdown-link py-2 text-primary fw-bold">{% trans "View All Treatments" %} &rarr;</a>
+          <div class="nd-mobile-sublist px-3 py-2">
+            <a href="{% url 'main:service_detail' 'general-dentistry' %}" class="nd-mobile-sublink">{% trans "General Dentistry" %}</a>
+            <a href="{% url 'main:service_detail' 'dental-filling' %}" class="nd-mobile-sublink">{% trans "Dental Filling" %}</a>
+            <a href="{% url 'main:service_detail' 'root-canal-treatment' %}" class="nd-mobile-sublink">{% trans "Root Canal Treatment" %}</a>
+            <a href="{% url 'main:service_detail' 'crowns-and-bridges' %}" class="nd-mobile-sublink">{% trans "Crowns & Bridges" %}</a>
+            <a href="{% url 'main:service_detail' 'orthodontic-treatment-braces' %}" class="nd-mobile-sublink">{% trans "Orthodontic (Braces)" %}</a>
+            <a href="{% url 'main:service_detail' 'dental-implants' %}" class="nd-mobile-sublink">{% trans "Dental Implants" %}</a>
+            <a href="{% url 'main:service_detail' 'digital-dental-x-ray' %}" class="nd-mobile-sublink">{% trans "Digital Dental X-Ray" %}</a>
+            <a href="{% url 'main:service_detail' 'scaling-and-polishing' %}" class="nd-mobile-sublink">{% trans "Scaling & Polishing" %}</a>
+            <a href="{% url 'main:service_detail' 'tooth-extraction' %}" class="nd-mobile-sublink">{% trans "Tooth Extraction" %}</a>
+            <a href="{% url 'main:service_detail' 'dentures' %}" class="nd-mobile-sublink">{% trans "Dentures" %}</a>
+            <a href="{% url 'main:service_detail' 'periodontal-treatment-gum' %}" class="nd-mobile-sublink">{% trans "Periodontal Treatment" %}</a>
+            <a href="{% url 'main:services_list' %}" class="nd-mobile-sublink fw-bold text-primary">{% trans "View All Treatments →" %}</a>
           </div>
         </div>
       </li>
 
-      <li><a href="{% url 'main:doctors' %}" class="cf-mobile-link {% if request.resolver_match.url_name == 'doctors' %}active{% endif %}"><i class="bi bi-person-badge text-purple me-2"></i>{% trans "Our Doctors" %}</a></li>
-      
       <li>
-        <a class="cf-mobile-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#mobGallery" role="button" aria-expanded="false" aria-controls="mobGallery">
-          <span><i class="bi bi-images text-info me-2"></i>{% trans "Smile Gallery" %}</span>
-          <i class="bi bi-chevron-down text-secondary" style="font-size: 0.8rem;"></i>
+        <a href="{% url 'main:doctors' %}" class="nd-mobile-link {% if request.resolver_match.url_name == 'doctors' %}active{% endif %}">
+          {% trans "Our Doctors" %}
+        </a>
+      </li>
+      
+      <!-- Collapsible Smile Gallery for Mobile -->
+      <li>
+        <a class="nd-mobile-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#mobGallery" role="button" aria-expanded="false" aria-controls="mobGallery">
+          <span>{% trans "Smile Gallery" %}</span>
+          <span class="small text-muted">▾</span>
         </a>
         <div class="collapse" id="mobGallery">
-          <div class="px-3 pb-2 bg-light">
-            <a href="{% url 'main:clinic_gallery' %}" class="cf-dropdown-link py-2 border-bottom">{% trans "Clinic Tour" %}</a>
-            <a href="{% url 'main:smile_transformations' %}" class="cf-dropdown-link py-2">{% trans "Before & After" %}</a>
+          <div class="nd-mobile-sublist px-3 py-2">
+            <a href="{% url 'main:clinic_gallery' %}" class="nd-mobile-sublink">{% trans "Clinic Tour" %}</a>
+            <a href="{% url 'main:smile_transformations' %}" class="nd-mobile-sublink">{% trans "Smile Transformations" %}</a>
           </div>
         </div>
       </li>
 
-      <li><a href="{% url 'media_center:video_list' %}" class="cf-mobile-link {% if 'video' in request.resolver_match.url_name %}active{% endif %}"><i class="bi bi-play-circle text-danger me-2"></i>{% trans "Video" %}</a></li>
-      <li><a href="{% url 'main:pricing' %}" class="cf-mobile-link {% if request.resolver_match.url_name == 'pricing' %}active{% endif %}"><i class="bi bi-cash-stack text-success me-2"></i>{% trans "Pricing" %}</a></li>
-      <li><a href="{% url 'blogs:blog_list' %}" class="cf-mobile-link {% if 'blog' in request.resolver_match.url_name %}active{% endif %}"><i class="bi bi-newspaper text-warning me-2"></i>{% trans "Blog" %}</a></li>
-      <li><a href="{% url 'main:contact' %}" class="cf-mobile-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"><i class="bi bi-telephone text-primary me-2"></i>{% trans "Contact" %}</a></li>
+      <li>
+        <a href="{% url 'media_center:video_list' %}" class="nd-mobile-link {% if 'video' in request.resolver_match.url_name %}active{% endif %}">
+          {% trans "Video" %}
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'main:pricing' %}" class="nd-mobile-link {% if request.resolver_match.url_name == 'pricing' %}active{% endif %}">
+          {% trans "Pricing" %}
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'blogs:blog_list' %}" class="nd-mobile-link {% if 'blog' in request.resolver_match.url_name %}active{% endif %}">
+          {% trans "Blog" %}
+        </a>
+      </li>
+
+      <li>
+        <a href="{% url 'main:contact' %}" class="nd-mobile-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+          {% trans "Contact" %}
+        </a>
+      </li>
 
       <!-- Mobile Language Switcher -->
       <li class="p-3 bg-light border-top border-bottom my-2">
         <div class="d-flex align-items-center justify-content-between">
-          <span class="small fw-bold text-dark"><i class="bi bi-translate text-primary me-1"></i> {% trans "Language" %}</span>
+          <span class="small fw-bold text-dark">{% trans "Language" %}</span>
           {% get_current_language as LANGUAGE_CODE %}
-          <select class="form-select form-select-sm fw-bold border-primary" style="max-width: 170px;" onchange="cfSwitchLang(this.value);" aria-label="Mobile Language Selector">
-            <option value="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>🇬🇧 English</option>
-            <option value="ne"{% if LANGUAGE_CODE == 'ne' %} selected{% endif %}>🇳🇵 नेपाली (Nepali)</option>
+          <select class="form-select form-select-sm fw-bold border-secondary" style="max-width: 160px;" onchange="cfSwitchLang(this.value);" aria-label="Mobile Language Selector">
+            <option value="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>GB English</option>
+            <option value="ne"{% if LANGUAGE_CODE == 'ne' %} selected{% endif %}>NP नेपाली</option>
           </select>
         </div>
       </li>
     </ul>
     
     <!-- Mobile Bottom CTA -->
-    <div class="cf-mobile-footer">
-      <a href="{% url 'appointments:book' %}" class="cf-mobile-cta-btn mb-2">
-        <i class="bi bi-calendar2-check"></i> {% trans "Book Appointment" %}
+    <div class="nd-mobile-footer mt-auto p-3">
+      <a href="{% url 'appointments:book' %}" class="nd-btn-book w-100 text-center mb-2 d-block py-2">
+        {% trans "Book Appointment" %}
       </a>
       <div class="d-flex gap-2">
-        <a href="tel:091591181" class="btn btn-outline-secondary btn-sm flex-fill py-2">
-          <i class="bi bi-telephone-fill"></i> {% trans "Call Clinic" %}
+        <a href="tel:091591181" class="btn btn-outline-secondary btn-sm flex-fill py-2 fw-semibold">
+          091-591181
         </a>
-        <a href="https://wa.me/9779812646607" target="_blank" rel="noopener" class="btn btn-outline-success btn-sm flex-fill py-2">
-          <i class="bi bi-whatsapp"></i> WhatsApp
+        <a href="https://wa.me/9779812646607" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm flex-fill py-2 fw-semibold">
+          WhatsApp
         </a>
       </div>
     </div>
@@ -969,7 +343,6 @@ function cfSwitchLang(targetLang) {
     } else {
         newPath = '/' + targetLang + (path.startsWith('/') ? path : '/' + path);
     }
-    // Also persist django_language cookie for session permanence
     document.cookie = "django_language=" + targetLang + ";path=/;max-age=31536000";
     window.location.href = newPath + window.location.search + window.location.hash;
 }
