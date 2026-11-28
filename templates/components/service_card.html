@@ -4,9 +4,7 @@
 <div class="service-card-premium">
   <div class="sc-img-wrap position-relative overflow-hidden">
     {% if service.is_popular %}
-    <div class="sc-popular-badge">
-      <i class="bi bi-star-fill text-warning me-1"></i> {% trans "Most Popular" %}
-    </div>
+ 
     {% endif %}
     {% if service.slug == 'root-canal-treatment' %}
     <img loading="lazy" src="{% static 'niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
