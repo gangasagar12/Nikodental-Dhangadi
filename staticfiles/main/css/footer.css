@@ -1,27 +1,357 @@
 /* ==========================================================================
-   Niko Dental and Health Care - Footer Styling
+   Niko Dental and Health Care - Modern Footer Stylesheet
    ========================================================================== */
 
 .nd-footer {
-  background-color: var(--cf-navy, #0D1A31);
-  background: linear-gradient(180deg, #0D1A31 0%, #081426 100%);
-  border-top: 4px solid var(--cf-teal, #0D9488);
+  background: linear-gradient(180deg, #0B1E36 0%, #061120 100%);
   color: #FFFFFF;
+  margin-top: auto;
+  border-top: 3px solid #0284C7;
+  position: relative;
+  font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif);
+}
+
+/* 1. Top Trust Ribbon */
+.footer-trust-ribbon {
+  background: rgba(2, 132, 199, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.trust-ribbon-item {
+  padding: 0.25rem 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.trust-ribbon-item:hover {
+  transform: translateY(-2px);
+}
+
+.trust-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #38BDF8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.trust-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.trust-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: #94A3B8;
+  line-height: 1.2;
+}
+
+/* 2. Main Footer Content */
+.nd-footer-col {
+  position: relative;
+}
+
+.footer-brand-title {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: #FFFFFF;
+  letter-spacing: -0.3px;
+}
+
+.footer-brand-title span {
+  color: #38BDF8;
+}
+
+.footer-brand-sub {
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  font-size: 0.72rem;
+  color: #BAE6FD;
+  display: block;
+}
+
+.footer-logo-frame {
+  width: 52px;
+  height: 52px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  padding: 3px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  border: 2px solid #0284C7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.footer-logo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.footer-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #CBD5E1;
+}
+
+.footer-sub-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94A3B8;
+  display: block;
+}
+
+/* Social Buttons */
+.cf-foot-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #FFFFFF !important;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.cf-social-wa { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important; }
+.cf-social-fb { background: linear-gradient(135deg, #1877F2 0%, #0D65D9 100%) !important; }
+.cf-social-tt { background: linear-gradient(135deg, #000000 0%, #1E232A 100%) !important; border: 1px solid rgba(255, 255, 255, 0.2); }
+.cf-social-ig { background: linear-gradient(45deg, #F58529 0%, #FEDA77 15%, #DD2A7B 50%, #8134AF 80%, #515BD4 100%) !important; }
+.cf-social-yt { background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%) !important; }
+
+.cf-foot-social:hover {
+  transform: translateY(-3px) scale(1.08);
+  filter: brightness(1.15);
+}
+
+/* Portal Pill & Language */
+.footer-portal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.footer-portal-pill:hover {
+  background: rgba(2, 132, 199, 0.2);
+  border-color: #38BDF8;
+  color: #38BDF8;
+  transform: translateY(-1px);
+}
+
+.footer-lang-select {
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.footer-lang-select:focus {
+  border-color: #38BDF8;
+}
+
+/* 3. Column Headings & Links */
+.footer-col-title {
+  color: #FFFFFF;
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+.text-cyan {
+  color: #38BDF8 !important;
 }
 
 .footer-links li {
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.55rem;
 }
 
 .footer-links a {
-  color: rgba(255, 255, 255, 0.85);
+  color: #CBD5E1;
   text-decoration: none;
-  transition: all 0.25s ease;
-  font-size: 0.9375rem;
-  display: inline-block;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-links a i.bi-chevron-right {
+  font-size: 0.65rem;
+  color: #38BDF8;
+  opacity: 0.6;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .footer-links a:hover {
   color: #38BDF8;
-  padding-left: 5px;
+  transform: translateX(3px);
+}
+
+.footer-links a:hover i.bi-chevron-right {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.footer-highlight-link {
+  font-weight: 700 !important;
+  color: #38BDF8 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  font-size: 0.88rem !important;
+}
+
+.footer-highlight-link:hover {
+  color: #7DD3FC !important;
+}
+
+/* 4. Clinic Visit Card */
+.footer-clinic-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-clinic-card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.15);
+}
+
+.clinic-status-badge {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34D399;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.live-status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10B981;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px #10B981;
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.clinic-hours-tag {
+  font-size: 0.78rem;
+  color: #94A3B8;
+  font-weight: 600;
+}
+
+.clinic-addr-text strong {
+  font-size: 0.9rem;
+  color: #FFFFFF;
+}
+
+.footer-call-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.85rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.footer-call-pill i {
+  color: #38BDF8;
+  font-size: 0.95rem;
+}
+
+.footer-call-pill:hover {
+  background: rgba(2, 132, 199, 0.2);
+  border-color: #38BDF8;
+  color: #38BDF8;
+  transform: translateX(3px);
+}
+
+.btn-directions {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  border: none;
+  color: #FFFFFF;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+  text-decoration: none;
+}
+
+.btn-directions:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #075985 100%);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
+}
+
+/* 5. Bottom Sub-Bar */
+.footer-bottom {
+  background: rgba(3, 10, 20, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  /* Clearance on mobile so floating beacon / buttons don't overlap */
+  padding-bottom: 5.5rem !important;
+}
+
+@media (min-width: 992px) {
+  .footer-bottom {
+    padding-bottom: 2rem !important;
+  }
 }

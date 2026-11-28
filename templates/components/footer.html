@@ -1,140 +1,213 @@
 {% load static i18n %}
-<footer class="nd-footer mt-auto">
-  <div class="footer-top py-5">
+<footer class="nd-footer mt-auto" role="contentinfo">
+  <!-- Top Trust Ribbon -->
+  <div class="footer-trust-ribbon py-3">
     <div class="container">
-      <div class="row g-4 g-lg-5">
+      <div class="row g-3 g-md-2 align-items-center justify-content-between">
+        <div class="col-6 col-lg-3">
+          <div class="trust-ribbon-item d-flex align-items-center gap-2">
+            <span class="trust-icon"><i class="bi bi-shield-check"></i></span>
+            <div>
+              <span class="trust-title">Class-B Sterilization</span>
+              <span class="trust-sub">100% Hospital Hygiene</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="trust-ribbon-item d-flex align-items-center gap-2">
+            <span class="trust-icon"><i class="bi bi-person-badge"></i></span>
+            <div>
+              <span class="trust-title">NMC Specialists</span>
+              <span class="trust-sub">Certified Dental Surgeons</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="trust-ribbon-item d-flex align-items-center gap-2">
+            <span class="trust-icon"><i class="bi bi-cpu"></i></span>
+            <div>
+              <span class="trust-title">Digital RVG X-Ray</span>
+              <span class="trust-sub">Ultra-low Radiation</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="trust-ribbon-item d-flex align-items-center gap-2">
+            <span class="trust-icon"><i class="bi bi-clock-history"></i></span>
+            <div>
+              <span class="trust-title">Open 7 Days a Week</span>
+              <span class="trust-sub">7:30 AM – 7:30 PM Daily</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <!-- Col 1: Brand Info & Clinic Mission (4 cols) -->
-        <div class="col-lg-4 col-md-6">
-          <div class="footer-brand mb-4 d-flex align-items-center">
-            <div class="footer-logo-frame me-3 d-flex align-items-center justify-content-center" style="width: 58px; height: 58px; background: #FFFFFF; border-radius: 50%; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.2); border: 2px solid #0284C7;">
-              <img loading="lazy" src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental and Health Care Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%;">
+  <!-- Main Footer Body -->
+  <div class="footer-main py-5">
+    <div class="container">
+      <div class="row g-4 g-xl-5">
+
+        <!-- Col 1: Clinic Identity & Mission (Col 4) -->
+        <div class="col-lg-4 col-md-6 nd-footer-col">
+          <div class="footer-brand mb-3 d-flex align-items-center gap-3">
+            <div class="footer-logo-frame">
+              <img loading="lazy" src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental and Health Care" width="54" height="54">
             </div>
             <div>
-              <h4 class="mb-0 text-white" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); font-weight: 800; font-size: 1.35rem; line-height: 1.15;">
-                Niko<span style="color: #38BDF8;">Dental</span>
-              </h4>
-              <span class="fw-bold text-uppercase" style="letter-spacing: 1.5px; font-size: 0.8rem; color: #BAE6FD;">DENTAL & HEALTH CARE</span>
+              <h4 class="footer-brand-title mb-0">Niko<span>Dental</span></h4>
+              <span class="footer-brand-sub">DENTAL &amp; HEALTH CARE DHANGADHI</span>
             </div>
           </div>
-          
-          
-          <p class="text-white mb-4" style="font-size: 0.92rem; line-height: 1.75; opacity: 0.88;">
-            {% trans "Dhangadhi's state-of-the-art dental care center at Campus Chowk, Campus Road. Dedicated to providing painless, precise, and international-standard treatments with advanced digital imaging and Class-B autoclave sterilization." %}
+
+          <p class="footer-desc mb-3">
+            {% trans "Dhangadhi's premier modern dental facility at Campus Chowk, dedicated to pain-free, precise treatments with advanced digital diagnostics, international sterilisation protocols, and compassionate patient care." %}
           </p>
 
-          
-
-          <!-- Social Links -->
-          <h6 class="text-white fw-bold mb-3" style="font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase;">{% trans "Connect With Us" %}</h6>
-          <div class="footer-social mb-3 d-flex align-items-center flex-wrap gap-2">
-            <a href="https://wa.me/9779812646607" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="cf-foot-social cf-social-wa" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-            <a href="{{ site_settings.facebook_url|default:'https://www.facebook.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="cf-foot-social cf-social-fb" title="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="{{ site_settings.tiktok_url|default:'https://www.tiktok.com' }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="cf-foot-social cf-social-tt" title="TikTok"><i class="bi bi-tiktok"></i></a>
-            <a href="{{ site_settings.instagram_url|default:'https://www.instagram.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="cf-foot-social cf-social-ig" title="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="{{ site_settings.youtube_url|default:'https://www.youtube.com' }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="cf-foot-social cf-social-yt" title="YouTube"><i class="bi bi-youtube"></i></a>
-          </div>
-        </div>
-
-        <!-- Col 2: Clinical Treatments & Explore Links (3 cols) -->
-        <div class="col-lg-3 col-md-6">
-          <div class="row g-3">
-            <div class="col-6 col-lg-12">
-              <h5 class="text-white fw-bold mb-3" style="font-size: 1rem; font-family: var(--cf-font-head, 'Outfit', sans-serif); letter-spacing: 0.5px; text-transform: uppercase;">
-                <i class="bi bi-tooth text-white"></i>{% trans "Treatments" %}
-              </h5>
-              <ul class="list-unstyled footer-links mb-4">
-                <li><a href="{% url 'main:services_list' %}">{% trans "Dental Implants" %}</a></li>
-                <li><a href="{% url 'main:services_list' %}">{% trans "Root Canal (RCT)" %}</a></li>
-                <li><a href="{% url 'main:services_list' %}">{% trans "Braces & Aligners" %}</a></li>
-                <li><a href="{% url 'main:services_list' %}">{% trans "Teeth Whitening" %}</a></li>
-                <li><a href="{% url 'main:services_list' %}">{% trans "Dental Crowns" %}</a></li>
-                <li><a href="{% url 'main:services_list' %}">{% trans "Tooth Extraction" %}</a></li>
-                <li><a href="{% url 'main:services_list' %}">{% trans "Digital RVG X-Ray" %}</a></li>
-                <a href="{% url 'dashboard:home' %}" class="btn btn-sm d-inline-flex align-items-center gap-1 text-white-50 px-2 py-1 text-decoration-none border border-secondary border-opacity-25 rounded-pill" style="background-color: rgba(255, 255, 255, 0.06); font-size: 1.90 rem; transition: all 0.2s ease;" target="_blank" rel="noopener noreferrer" title="{% trans "Staff & Doctor Portal" %}">
-          <span>{% trans "Staff Portal" %}</span>
-        </a>
-                <li><a href="{% url 'main:services_list' %}" class="fw-bold text-warning">{% trans "All 11 Treatments →" %}</a></li>
-              </ul>
-            </div>
-
-            <div class="col-6 col-lg-12">
-              <h5 class="text-white fw-bold mb-2" style="font-size: 0.95rem; font-family: var(--cf-font-head, 'Outfit', sans-serif); letter-spacing: 0.5px; text-transform: uppercase;">
-                {% trans "Language" %}
-              </h5>
-              <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center mb-0">
-                {% csrf_token %}
-                <input name="next" type="hidden" value="{{ request.get_full_path|default:'/' }}">
-                <select name="language" class="form-select border-0 shadow-sm fw-bold py-1 px-3" onchange="this.form.submit()"
-                  style="cursor: pointer; background-color: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.25) !important; font-size: 0.85rem; border-radius: 20px; max-width: 180px;">
-                  {% get_current_language as LANGUAGE_CODE %}
-                  {% get_available_languages as LANGUAGES %}
-                  {% get_language_info_list for LANGUAGES as languages %}
-                  {% for language in languages %}
-                    <option value="{{ language.code }}" class="text-dark"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>
-                      {% if language.code == 'en' %}🇬🇧 English{% elif language.code == 'ne' %}🇳🇵 नेपाली{% else %}{{ language.name_local }}{% endif %}
-                    </option>
-                  {% endfor %}
-                </select>
-              </form>
-            </div>
-          </div>
-        </div>
-
-        <!-- Col 3: Dhangadhi Location & Wide Map Card (5 cols) -->
-        <div class="col-lg-5 col-md-12">
-          <div class="footer-location-container p-4 rounded-4" style="background: rgba(255, 255, 255, 0.05); border: 1.5px solid rgba(255, 255, 255, 0.12); box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="text-white fw-bold mb-0" style="font-size: 1.1rem; font-family: var(--cf-font-head, 'Outfit', sans-serif);">
-                <i class="bi bi-geo-alt-fill text-warning me-2"></i>{% trans "Niko Dental and Health Care — Dhangadhi" %}
-              </h5>
-              <span class="badge bg-success px-3 py-1 rounded-pill" style="font-size: 0.75rem;">{% trans "Open Daily" %}</span>
-            </div>
-
-            <div class="row g-2 mb-3 text-white">
-              <div class="col-sm-7">
-                <div class="d-flex align-items-start gap-2">
-                 
-                  <span style="font-size: 0.88rem; line-height: 1.5;">
-                    Campus Chowk, Campus Road, Dhangadhi 10900<br>
-                    <small class="text-white-50">Campus Chowk, Dhangadhi</small>
-                  </span>
-                </div>
-              </div>
-              <div class="col-sm-5">
-                <div class="d-flex align-items-start gap-2">
-                  <i class="bi bi-telephone-fill text-warning mt-1"></i>
-                  <span style="font-size: 0.88rem; line-height: 1.5;">
-                    <a href="tel:091591181" class="text-white text-decoration-none fw-bold">091-591181</a><br>
-                    <a href="tel:9812646607" class="text-white-50 text-decoration-none">981-2646607</a><br>
-                    <a href="tel:9848631371" class="text-white-50 text-decoration-none">984-8631371</a>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mb-3 text-white">
-              <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-envelope-fill text-warning"></i>
-                <a href="mailto:Info@nikodental.com.np" class="text-white-50 text-decoration-none small">Info@nikodental.com.np</a>
-              </div>
-            </div>
-
-            <!-- Wide Google Maps Embed -->
-            <div class="footer-wide-map-card overflow-hidden rounded-3 border border-white border-opacity-25 shadow">
-              <iframe
-                title="Google Maps Location for Niko Dental and Health Care Dhangadhi"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14065.123456789!2d80.58!3d28.70!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sCampus%20Chowk%2C%20Dhangadhi!5e0!3m2!1sen!2snp!4v1700000000000!5m2!1sen!2snp"
-                width="100%" height="210" style="border: 0; display: block;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
-              </iframe>
-            </div>
-
-            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-white border-opacity-10">
-              <span class="text-white-50 small"><i class="bi bi-clock text-warning me-1"></i> 7:30 AM – 7:30 PM (Mon – Sun)</span>
-              <a href="https://maps.google.com/?q=Campus+Chowk,+Campus+Road,+Dhangadhi" target="_blank" rel="noopener" class="text-warning fw-bold text-decoration-none small d-inline-flex align-items-center gap-1">
-                <span>{% trans "Open Full Map" %}</span> <i class="bi bi-box-arrow-up-right"></i>
+          <!-- Social Media Links -->
+          <div class="footer-social-wrap mb-4">
+            <span class="footer-sub-label">{% trans "Connect With Us" %}</span>
+            <div class="footer-social-icons d-flex align-items-center gap-2 mt-2">
+              <a href="https://wa.me/9779812646607" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="cf-foot-social cf-social-wa" title="WhatsApp">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="{{ site_settings.facebook_url|default:'https://www.facebook.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="cf-foot-social cf-social-fb" title="Facebook">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="{{ site_settings.tiktok_url|default:'https://www.tiktok.com' }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="cf-foot-social cf-social-tt" title="TikTok">
+                <i class="bi bi-tiktok"></i>
+              </a>
+              <a href="{{ site_settings.instagram_url|default:'https://www.instagram.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="cf-foot-social cf-social-ig" title="Instagram">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="{{ site_settings.youtube_url|default:'https://www.youtube.com' }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="cf-foot-social cf-social-yt" title="YouTube">
+                <i class="bi bi-youtube"></i>
               </a>
             </div>
+          </div>
+
+          <!-- Staff Portal & Language Switcher -->
+          <div class="footer-meta-actions d-flex align-items-center gap-3 flex-wrap">
+            <a href="{% url 'dashboard:home' %}" class="footer-portal-pill" target="_blank" rel="noopener noreferrer" title="{% trans 'Staff & Doctor Portal' %}">
+              <i class="bi bi-shield-lock"></i>
+              <span>{% trans "Staff Portal" %}</span>
+            </a>
+
+            <form action="{% url 'set_language' %}" method="post" class="d-inline-flex m-0">
+              {% csrf_token %}
+              <input name="next" type="hidden" value="{{ request.get_full_path|default:'/' }}">
+              <select name="language" class="footer-lang-select" onchange="this.form.submit()" aria-label="Select Language">
+                {% get_current_language as LANGUAGE_CODE %}
+                {% get_available_languages as LANGUAGES %}
+                {% get_language_info_list for LANGUAGES as languages %}
+                {% for language in languages %}
+                  <option value="{{ language.code }}" class="text-dark"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>
+                    {% if language.code == 'en' %}🇬🇧 EN{% elif language.code == 'ne' %}🇳🇵 NE{% else %}{{ language.name_local }}{% endif %}
+                  </option>
+                {% endfor %}
+              </select>
+            </form>
+          </div>
+        </div>
+
+        <!-- Col 2: Treatments & Services (Col 3) -->
+        <div class="col-lg-3 col-6 nd-footer-col">
+          <h5 class="footer-col-title">
+            <i class="bi bi-heart-pulse text-cyan me-2"></i>{% trans "Treatments" %}
+          </h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Dental Implants" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Root Canal (RCT)" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Clear Aligners & Braces" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Teeth Whitening" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Dental Crowns & Bridges" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Tooth Extraction" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Digital RVG X-Ray" %}</a></li>
+            <li class="pt-1">
+              <a href="{% url 'main:services_list' %}" class="footer-highlight-link">
+                <span>{% trans "View All 11 Treatments" %}</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Patient Care & Quick Explore (Col 2) -->
+        <div class="col-lg-2 col-6 nd-footer-col">
+          <h5 class="footer-col-title">
+            <i class="bi bi-compass text-cyan me-2"></i>{% trans "Patient Care" %}
+          </h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="{% url 'main:about' %}"><i class="bi bi-chevron-right"></i>{% trans "About Clinic" %}</a></li>
+            <li><a href="{% url 'main:doctors' %}"><i class="bi bi-chevron-right"></i>{% trans "Our Doctors" %}</a></li>
+            <li><a href="{% url 'main:smile_transformations' %}"><i class="bi bi-chevron-right"></i>{% trans "Transformations" %}</a></li>
+            <li><a href="{% url 'main:clinic_gallery' %}"><i class="bi bi-chevron-right"></i>{% trans "Clinic Gallery" %}</a></li>
+            <li><a href="{% url 'main:pricing' %}"><i class="bi bi-chevron-right"></i>{% trans "Fair Pricing" %}</a></li>
+            <li><a href="{% url 'media_center:video_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Video Library" %}</a></li>
+            <li><a href="{% url 'blogs:blog_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Dental Blog" %}</a></li>
+            <li class="pt-1">
+              <a href="{% url 'appointments:book' %}" class="footer-highlight-link text-warning">
+                <span>{% trans "Book Appointment" %}</span>
+                <i class="bi bi-calendar2-check"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Clinic Visit & Contact Card (Col 3) -->
+        <div class="col-lg-3 col-md-12 nd-footer-col">
+          <div class="footer-clinic-card">
+            <div class="clinic-card-header d-flex align-items-center justify-content-between mb-3">
+              <span class="clinic-status-badge d-inline-flex align-items-center gap-2">
+                <span class="live-status-dot"></span>
+                <span>{% trans "Open Daily" %}</span>
+              </span>
+              <span class="clinic-hours-tag">7:30 AM – 7:30 PM</span>
+            </div>
+
+            <div class="clinic-location-body mb-3">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <i class="bi bi-geo-alt-fill text-warning fs-6 mt-1"></i>
+                <div class="clinic-addr-text">
+                  <strong>Niko Dental &amp; Health Care</strong>
+                  <p class="mb-0 text-white-50 small">Campus Chowk, Campus Road, Dhangadhi 10900</p>
+                </div>
+              </div>
+
+              <!-- Direct Tap-to-Call Buttons -->
+              <div class="clinic-phones mt-3 d-flex flex-column gap-2">
+                <a href="tel:091591181" class="footer-call-pill">
+                  <i class="bi bi-telephone-fill"></i>
+                  <span>091-591181</span>
+                  <small class="ms-auto text-white-50">Landline</small>
+                </a>
+                <a href="tel:9812646607" class="footer-call-pill">
+                  <i class="bi bi-phone-fill"></i>
+                  <span>981-2646607</span>
+                  <small class="ms-auto text-white-50">Direct</small>
+                </a>
+                <a href="tel:9848631371" class="footer-call-pill">
+                  <i class="bi bi-whatsapp"></i>
+                  <span>984-8631371</span>
+                  <small class="ms-auto text-white-50">WhatsApp</small>
+                </a>
+              </div>
+
+              <div class="clinic-email mt-3 pt-2 border-top border-white border-opacity-10">
+                <a href="mailto:info@nikodental.com.np" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none small">
+                  <i class="bi bi-envelope-fill text-warning"></i>
+                  <span>info@nikodental.com.np</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Get Directions Action Button -->
+            <a href="https://maps.google.com/?q=Campus+Chowk,+Campus+Road,+Dhangadhi" target="_blank" rel="noopener noreferrer" class="btn btn-directions w-100 d-flex align-items-center justify-content-center gap-2">
+              <i class="bi bi-pin-map-fill"></i>
+              <span>{% trans "Get Directions on Google Maps" %}</span>
+              <i class="bi bi-box-arrow-up-right small"></i>
+            </a>
           </div>
         </div>
 
@@ -142,92 +215,15 @@
     </div>
   </div>
 
-  <!-- Footer Bottom Sub-bar -->
-  <div class="footer-bottom py-3 text-center" style="border-top: 1px solid rgba(255, 255, 255, 0.1); background: rgba(8, 28, 51, 0.95);">
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-      <p class="mb-0 text-white-50" style="font-size: 0.85rem;">
-        &copy; {% now "Y" %} <strong>Niko Dental and Health Care</strong>. {% trans "All Rights Reserved." %}
+  <!-- Bottom Bar with Clearance -->
+  <div class="footer-bottom py-3">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0 text-white-50 small text-center text-md-start">
+        &copy; {% now "Y" %} <strong class="text-white">Niko Dental and Health Care</strong>. {% trans "All Rights Reserved." %}
       </p>
-      
-      <div class="d-flex align-items-center gap-2 flex-wrap justify-content-center">
-        <span class="text-white-50 small">Developed by <a href="" target="_blank" rel="noopener noreferrer" class="text-warning fw-bold text-decoration-none">Strataflow Technologies Pvt.Ltd.</a></span>
-
-
+      <div class="text-white-50 small text-center text-md-end">
+        <span>Developed by <a href="#" class="text-warning fw-semibold text-decoration-none">Strataflow Technologies Pvt. Ltd.</a></span>
       </div>
     </div>
   </div>
 </footer>
-
-<style>
-  .nd-footer {
-    background: linear-gradient(180deg, #0B2545 0%, #081C33 100%);
-    color: #FFFFFF;
-    margin-top: auto;
-    border-top: 4px solid #0284C7;
-  }
-  .footer-links li { margin-bottom: 9px; }
-  .footer-links a {
-    color: rgba(255, 255, 255, 0.82);
-    text-decoration: none;
-    transition: color 0.25s ease, padding-left 0.25s ease;
-    display: inline-block;
-    font-size: 0.9rem;
-  }
-  .footer-links a:hover {
-    color: #38BDF8;
-    padding-left: 5px;
-  }
-  .footer-social .cf-foot-social {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    color: #FFFFFF !important;
-    text-decoration: none;
-    font-size: 1.2rem;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, filter 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  }
-
-  .footer-social .cf-social-wa {
-    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;
-    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
-  }
-  .footer-social .cf-social-fb {
-    background: linear-gradient(135deg, #1877F2 0%, #0D65D9 100%) !important;
-    box-shadow: 0 4px 14px rgba(24, 119, 242, 0.35);
-  }
-  .footer-social .cf-social-ig {
-    background: linear-gradient(45deg, #F58529 0%, #FEDA77 15%, #DD2A7B 50%, #8134AF 80%, #515BD4 100%) !important;
-    box-shadow: 0 4px 14px rgba(221, 42, 123, 0.35);
-  }
-  .footer-social .cf-social-tt {
-    background: linear-gradient(135deg, #000000 0%, #1E232A 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-  }
-  .footer-social .cf-social-yt {
-    background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%) !important;
-    box-shadow: 0 4px 14px rgba(255, 0, 0, 0.4);
-  }
-
-  .footer-social .cf-foot-social:hover {
-    transform: translateY(-4px) scale(1.08);
-    filter: brightness(1.1);
-  }
-  .footer-social .cf-social-wa:hover { box-shadow: 0 8px 22px rgba(37, 211, 102, 0.55) !important; }
-  .footer-social .cf-social-fb:hover { box-shadow: 0 8px 22px rgba(24, 119, 242, 0.55) !important; }
-  .footer-social .cf-social-ig:hover { box-shadow: 0 8px 22px rgba(221, 42, 123, 0.55) !important; }
-  .footer-social .cf-social-tt:hover { box-shadow: 0 8px 22px rgba(255, 255, 255, 0.25) !important; }
-  .footer-social .cf-social-yt:hover { box-shadow: 0 8px 22px rgba(255, 0, 0, 0.6) !important; }
-
-  .footer-location-container {
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  .footer-location-container:hover {
-    border-color: rgba(2, 132, 199, 0.5) !important;
-    box-shadow: 0 15px 40px rgba(2, 132, 199, 0.15) !important;
-  }
-</style>
