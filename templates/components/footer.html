@@ -1,59 +1,15 @@
 {% load static i18n %}
 <footer class="nd-footer mt-auto" role="contentinfo">
-  <!-- Top Trust Ribbon -->
-  <div class="footer-trust-ribbon py-3">
-    <div class="container">
-      <div class="row g-3 g-md-2 align-items-center justify-content-between">
-        <div class="col-6 col-lg-3">
-          <div class="trust-ribbon-item d-flex align-items-center gap-2">
-            <span class="trust-icon"><i class="bi bi-shield-check"></i></span>
-            <div>
-              <span class="trust-title">Class-B Sterilization</span>
-              <span class="trust-sub">100% Hospital Hygiene</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="trust-ribbon-item d-flex align-items-center gap-2">
-            <span class="trust-icon"><i class="bi bi-person-badge"></i></span>
-            <div>
-              <span class="trust-title">NMC Specialists</span>
-              <span class="trust-sub">Certified Dental Surgeons</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="trust-ribbon-item d-flex align-items-center gap-2">
-            <span class="trust-icon"><i class="bi bi-cpu"></i></span>
-            <div>
-              <span class="trust-title">Digital RVG X-Ray</span>
-              <span class="trust-sub">Ultra-low Radiation</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="trust-ribbon-item d-flex align-items-center gap-2">
-            <span class="trust-icon"><i class="bi bi-clock-history"></i></span>
-            <div>
-              <span class="trust-title">Open 7 Days a Week</span>
-              <span class="trust-sub">7:30 AM – 7:30 PM Daily</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Main Footer Body -->
   <div class="footer-main py-5">
     <div class="container">
       <div class="row g-4 g-xl-5">
 
-        <!-- Col 1: Clinic Identity & Mission (Col 4) -->
+        <!-- Col 1: Clinic Identity & Mission -->
         <div class="col-lg-4 col-md-6 nd-footer-col">
           <div class="footer-brand mb-3 d-flex align-items-center gap-3">
             <div class="footer-logo-frame">
-              <img loading="lazy" src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental and Health Care" width="54" height="54">
+              <img loading="lazy" src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental and Health Care" width="52" height="52">
             </div>
             <div>
               <h4 class="footer-brand-title mb-0">Niko<span>Dental</span></h4>
@@ -89,8 +45,7 @@
 
           <!-- Staff Portal & Language Switcher -->
           <div class="footer-meta-actions d-flex align-items-center gap-3 flex-wrap">
-            <a href="{% url 'dashboard:home' %}" class="footer-portal-pill" target="_blank" rel="noopener noreferrer" title="{% trans 'Staff & Doctor Portal' %}">
-              <i class="bi bi-shield-lock"></i>
+            <a href="{% url 'dashboard:home' %}" class="footer-portal-pill" target="_blank" rel="noopener noreferrer">
               <span>{% trans "Staff Portal" %}</span>
             </a>
 
@@ -103,7 +58,7 @@
                 {% get_language_info_list for LANGUAGES as languages %}
                 {% for language in languages %}
                   <option value="{{ language.code }}" class="text-dark"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>
-                    {% if language.code == 'en' %}🇬🇧 EN{% elif language.code == 'ne' %}🇳🇵 NE{% else %}{{ language.name_local }}{% endif %}
+                    {% if language.code == 'en' %}GB EN{% elif language.code == 'ne' %}NP NE{% else %}{{ language.name_local }}{% endif %}
                   </option>
                 {% endfor %}
               </select>
@@ -111,103 +66,81 @@
           </div>
         </div>
 
-        <!-- Col 2: Treatments & Services (Col 3) -->
+        <!-- Col 2: Treatments & Services -->
         <div class="col-lg-3 col-6 nd-footer-col">
-          <h5 class="footer-col-title">
-            <i class="bi bi-heart-pulse text-cyan me-2"></i>{% trans "Treatments" %}
-          </h5>
+          <h5 class="footer-col-title">{% trans "Treatments" %}</h5>
           <ul class="list-unstyled footer-links">
-            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Dental Implants" %}</a></li>
-            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Root Canal (RCT)" %}</a></li>
-            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Clear Aligners & Braces" %}</a></li>
-            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Teeth Whitening" %}</a></li>
-            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Dental Crowns & Bridges" %}</a></li>
-            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Tooth Extraction" %}</a></li>
-            <li><a href="{% url 'main:services_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Digital RVG X-Ray" %}</a></li>
-            <li class="pt-1">
+            <li><a href="{% url 'main:services_list' %}">{% trans "Dental Implants" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}">{% trans "Root Canal (RCT)" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}">{% trans "Clear Aligners & Braces" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}">{% trans "Teeth Whitening" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}">{% trans "Dental Crowns & Bridges" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}">{% trans "Tooth Extraction" %}</a></li>
+            <li><a href="{% url 'main:services_list' %}">{% trans "Digital RVG X-Ray" %}</a></li>
+            <li class="pt-2">
               <a href="{% url 'main:services_list' %}" class="footer-highlight-link">
-                <span>{% trans "View All 11 Treatments" %}</span>
-                <i class="bi bi-arrow-right"></i>
+                {% trans "View All 11 Treatments →" %}
               </a>
             </li>
           </ul>
         </div>
 
-        <!-- Col 3: Patient Care & Quick Explore (Col 2) -->
+        <!-- Col 3: Patient Care & Navigation -->
         <div class="col-lg-2 col-6 nd-footer-col">
-          <h5 class="footer-col-title">
-            <i class="bi bi-compass text-cyan me-2"></i>{% trans "Patient Care" %}
-          </h5>
+          <h5 class="footer-col-title">{% trans "Patient Care" %}</h5>
           <ul class="list-unstyled footer-links">
-            <li><a href="{% url 'main:about' %}"><i class="bi bi-chevron-right"></i>{% trans "About Clinic" %}</a></li>
-            <li><a href="{% url 'main:doctors' %}"><i class="bi bi-chevron-right"></i>{% trans "Our Doctors" %}</a></li>
-            <li><a href="{% url 'main:smile_transformations' %}"><i class="bi bi-chevron-right"></i>{% trans "Transformations" %}</a></li>
-            <li><a href="{% url 'main:clinic_gallery' %}"><i class="bi bi-chevron-right"></i>{% trans "Clinic Gallery" %}</a></li>
-            <li><a href="{% url 'main:pricing' %}"><i class="bi bi-chevron-right"></i>{% trans "Fair Pricing" %}</a></li>
-            <li><a href="{% url 'media_center:video_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Video Library" %}</a></li>
-            <li><a href="{% url 'blogs:blog_list' %}"><i class="bi bi-chevron-right"></i>{% trans "Dental Blog" %}</a></li>
-            <li class="pt-1">
+            <li><a href="{% url 'main:about' %}">{% trans "About Clinic" %}</a></li>
+            <li><a href="{% url 'main:doctors' %}">{% trans "Our Doctors" %}</a></li>
+            <li><a href="{% url 'main:smile_transformations' %}">{% trans "Transformations" %}</a></li>
+            <li><a href="{% url 'main:clinic_gallery' %}">{% trans "Clinic Gallery" %}</a></li>
+            <li><a href="{% url 'main:pricing' %}">{% trans "Fair Pricing" %}</a></li>
+            <li><a href="{% url 'media_center:video_list' %}">{% trans "Video Library" %}</a></li>
+            <li><a href="{% url 'blogs:blog_list' %}">{% trans "Dental Blog" %}</a></li>
+            <li class="pt-2">
               <a href="{% url 'appointments:book' %}" class="footer-highlight-link text-warning">
-                <span>{% trans "Book Appointment" %}</span>
-                <i class="bi bi-calendar2-check"></i>
+                {% trans "Book Appointment →" %}
               </a>
             </li>
           </ul>
         </div>
 
-        <!-- Col 4: Clinic Visit & Contact Card (Col 3) -->
+        <!-- Col 4: Clinic Visit & Contact (Seamless, without separate card, without icons) -->
         <div class="col-lg-3 col-md-12 nd-footer-col">
-          <div class="footer-clinic-card">
-            <div class="clinic-card-header d-flex align-items-center justify-content-between mb-3">
-              <span class="clinic-status-badge d-inline-flex align-items-center gap-2">
-                <span class="live-status-dot"></span>
-                <span>{% trans "Open Daily" %}</span>
+          <h5 class="footer-col-title">{% trans "Clinic & Contact" %}</h5>
+          <div class="footer-contact-info">
+            <p class="mb-3">
+              <strong class="text-white d-block mb-1" style="font-size: 0.95rem;">Niko Dental &amp; Health Care</strong>
+              <span class="text-white-50" style="font-size: 0.88rem; line-height: 1.6;">
+                Campus Chowk, Campus Road,<br>Dhangadhi 10900, Nepal
               </span>
-              <span class="clinic-hours-tag">7:30 AM – 7:30 PM</span>
+            </p>
+
+            <div class="mb-3">
+              <span class="footer-contact-label">{% trans "Hours" %}</span>
+              <span class="text-white d-block" style="font-size: 0.88rem;">
+                7:30 AM – 7:30 PM ({% trans "Open Daily" %})
+              </span>
             </div>
 
-            <div class="clinic-location-body mb-3">
-              <div class="d-flex align-items-start gap-2 mb-2">
-                <i class="bi bi-geo-alt-fill text-warning fs-6 mt-1"></i>
-                <div class="clinic-addr-text">
-                  <strong>Niko Dental &amp; Health Care</strong>
-                  <p class="mb-0 text-white-50 small">Campus Chowk, Campus Road, Dhangadhi 10900</p>
-                </div>
-              </div>
-
-              <!-- Direct Tap-to-Call Buttons -->
-              <div class="clinic-phones mt-3 d-flex flex-column gap-2">
-                <a href="tel:091591181" class="footer-call-pill">
-                  <i class="bi bi-telephone-fill"></i>
-                  <span>091-591181</span>
-                  <small class="ms-auto text-white-50">Landline</small>
-                </a>
-                <a href="tel:9812646607" class="footer-call-pill">
-                  <i class="bi bi-phone-fill"></i>
-                  <span>981-2646607</span>
-                  <small class="ms-auto text-white-50">Direct</small>
-                </a>
-                <a href="tel:9848631371" class="footer-call-pill">
-                  <i class="bi bi-whatsapp"></i>
-                  <span>984-8631371</span>
-                  <small class="ms-auto text-white-50">WhatsApp</small>
-                </a>
-              </div>
-
-              <div class="clinic-email mt-3 pt-2 border-top border-white border-opacity-10">
-                <a href="mailto:info@nikodental.com.np" class="d-inline-flex align-items-center gap-2 text-white-50 text-decoration-none small">
-                  <i class="bi bi-envelope-fill text-warning"></i>
-                  <span>info@nikodental.com.np</span>
-                </a>
+            <div class="mb-3">
+              <span class="footer-contact-label">{% trans "Phone" %}</span>
+              <div class="d-flex flex-column gap-1">
+                <a href="tel:091591181" class="footer-contact-link">091-591181</a>
+                <a href="tel:9812646607" class="footer-contact-link">981-2646607</a>
+                <a href="tel:9848631371" class="footer-contact-link">984-8631371</a>
               </div>
             </div>
 
-            <!-- Get Directions Action Button -->
-            <a href="https://maps.google.com/?q=Campus+Chowk,+Campus+Road,+Dhangadhi" target="_blank" rel="noopener noreferrer" class="btn btn-directions w-100 d-flex align-items-center justify-content-center gap-2">
-              <i class="bi bi-pin-map-fill"></i>
-              <span>{% trans "Get Directions on Google Maps" %}</span>
-              <i class="bi bi-box-arrow-up-right small"></i>
-            </a>
+            <div class="mb-3">
+              <span class="footer-contact-label">{% trans "Email" %}</span>
+              <a href="mailto:info@nikodental.com.np" class="footer-contact-link">info@nikodental.com.np</a>
+            </div>
+
+            <div class="pt-2">
+              <a href="https://maps.google.com/?q=Campus+Chowk,+Campus+Road,+Dhangadhi" target="_blank" rel="noopener noreferrer" class="footer-highlight-link">
+                {% trans "Get Directions on Google Maps →" %}
+              </a>
+            </div>
           </div>
         </div>
 
