@@ -52,9 +52,22 @@ from .models import Branch, Testimonial, ClinicGallery, FAQ
 
 @admin.register(Branch)
 class BranchAdmin(ModelAdmin, TranslationAdmin):
-    list_display = ('name', 'location', 'order')
-    list_editable = ('order',)
-    ordering = ('order', 'name')
+    list_display = ('name', 'location', 'phone', 'is_main_branch', 'is_active', 'order')
+    list_editable = ('is_main_branch', 'is_active', 'order')
+    list_filter = ('is_main_branch', 'is_active')
+    search_fields = ('name', 'location', 'phone', 'short_description')
+    ordering = ('-is_main_branch', 'order', 'name')
+    fieldsets = (
+        (None, {
+            'fields': ('name', 'location', 'image', 'short_description', 'is_main_branch', 'is_active', 'order')
+        }),
+        ('Contact & Schedule', {
+            'fields': ('phone', 'email', 'opening_hours', 'contact_url')
+        }),
+        ('Location Map & Services', {
+            'fields': ('map_url', 'map_embed_url', 'services_list')
+        }),
+    )
 
 @admin.register(Testimonial)
 class TestimonialAdmin(ModelAdmin, TranslationAdmin):

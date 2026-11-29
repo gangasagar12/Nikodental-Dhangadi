@@ -168,12 +168,14 @@ def home(request):
         google_reviews_schema = build_google_reviews_schema(request, google_business, google_reviews)
     
     testimonials = Testimonial.objects.filter(is_active=True)
+    branches = Branch.objects.filter(is_active=True).order_by('-is_main_branch', 'order')
 
     context = {
         'doctors': doctors_qs,
         'latest_posts': latest_posts,
         'services': services,
         'pricing_items': pricing_items,
+        'branches': branches,
         'latest_videos': latest_videos,
         'google_business': google_business,
         'google_reviews': google_reviews,
@@ -236,7 +238,7 @@ def build_google_reviews_schema(request, business, reviews):
 def about_us(request):
     context = {
         'settings': AboutPageSettings.objects.first(),
-        'branches': Branch.objects.all(),
+        'branches': Branch.objects.filter(is_active=True).order_by('-is_main_branch', 'order'),
         'core_values': CoreValue.objects.all(),
         'technologies': Technology.objects.all(),
         'testimonials': Testimonial.objects.filter(is_active=True),

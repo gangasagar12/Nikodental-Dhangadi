@@ -13,13 +13,13 @@ from django.core.paginator import Paginator
 from appointments.models import Appointment
 from appointments.reminder_services import get_upcoming_reminders_summary, send_24h_appointment_reminders
 from appointments.whatsapp_services import generate_whatsapp_templates
-from main.models import Service, Doctor, PricingCategory, PricingItem, SpecialOffer, Testimonial, SiteSettings, ContactMessage, HeroSlide, ClinicGallery
+from main.models import Service, Doctor, PricingCategory, PricingItem, SpecialOffer, Testimonial, SiteSettings, ContactMessage, HeroSlide, ClinicGallery, Branch
 from media_center.models import Video
 
 from blogs.models import Category, Post
 from .forms import (
     AppointmentForm, ServiceForm, DoctorForm,
-    PricingItemForm, SpecialOfferForm, TestimonialForm, VideoForm, SiteSettingsForm,
+    PricingItemForm, BranchForm, SpecialOfferForm, TestimonialForm, VideoForm, SiteSettingsForm,
     HeroSlideForm, ClinicGalleryForm, BlogPostForm, BlogCategoryForm
 )
 
@@ -575,6 +575,66 @@ def pricing_item_delete(request, pk):
     item.delete()
     messages.success(request, f"Pricing item '{name}' deleted.")
     return redirect('dashboard:pricing')
+
+
+# ── Branch Management ──────────────────────────────────────────────────────────
+
+@user_passes_test(is_staff_user, login_url='/dashboard/login/')
+def branch_list(request):
+    branches = Branch.objects.all().order_by('-is_main_branch', 'order', 'name')
+    return render(request, 'dashboard/branches.html', {
+        'title': 'Clinic Branches & Locations',
+        'active_page': 'branches',
+        'branches': branches,
+    })
+
+
+@user_passes_test(is_staff_user, login_url='/dashboard/login/')
+def branch_create(request):
+    if request.method == 'POST':
+        form = BranchForm(request.POST, request.FILES)
+        if form.is_valid():
+            branch = form.save()
+            messages.success(request, f"Branch '{branch.name}' created.")
+            return redirect('dashboard:branch_list')
+    else:
+        form = BranchForm()
+
+    return render(request, 'dashboard/form_generic.html', {
+        'title': 'Add New Clinic Branch',
+        'active_page': 'branches',
+        'form': form,
+        'back_url': 'dashboard:branch_list',
+    })
+
+
+@user_passes_test(is_staff_user, login_url='/dashboard/login/')
+def branch_edit(request, pk):
+    branch = get_object_or_404(Branch, pk=pk)
+    if request.method == 'POST':
+        form = BranchForm(request.POST, request.FILES, instance=branch)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f"Branch '{branch.name}' updated.")
+            return redirect('dashboard:branch_list')
+    else:
+        form = BranchForm(instance=branch)
+
+    return render(request, 'dashboard/form_generic.html', {
+        'title': f"Edit Branch: {branch.name}",
+        'active_page': 'branches',
+        'form': form,
+        'back_url': 'dashboard:branch_list',
+    })
+
+
+@user_passes_test(is_staff_user, login_url='/dashboard/login/')
+def branch_delete(request, pk):
+    branch = get_object_or_404(Branch, pk=pk)
+    name = branch.name
+    branch.delete()
+    messages.success(request, f"Branch '{name}' deleted.")
+    return redirect('dashboard:branch_list')
 
 
 # ── Special Offers ─────────────────────────────────────────────────────────────

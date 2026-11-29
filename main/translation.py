@@ -34,7 +34,7 @@ class AboutPageSettingsTranslationOptions(TranslationOptions):
 
 @register(Branch)
 class BranchTranslationOptions(TranslationOptions):
-    fields = ('name', 'location', 'short_description', 'services_list')
+    fields = ('name', 'location', 'short_description', 'services_list', 'opening_hours')
 
 @register(CoreValue)
 class CoreValueTranslationOptions(TranslationOptions):

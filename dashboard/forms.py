@@ -1,6 +1,9 @@
 from django import forms
 from appointments.models import Appointment
-from main.models import Service, Doctor, PricingCategory, PricingItem, SpecialOffer, Testimonial, SiteSettings, ContactMessage, HeroSlide, ClinicGallery
+from main.models import (
+    Service, Doctor, PricingCategory, PricingItem, SpecialOffer, Testimonial,
+    SiteSettings, ContactMessage, HeroSlide, ClinicGallery, Branch
+)
 from media_center.models import Video
 from blogs.models import Category, Post
 
@@ -83,6 +86,36 @@ class PricingItemForm(BootstrapFormMixin, forms.ModelForm):
             'price_usd': 'Price in USD ($) (Optional: calculated automatically if empty)',
             'order': 'Display Order / S.N.',
             'is_active': 'Active in Price List',
+        }
+
+
+class BranchForm(BootstrapFormMixin, forms.ModelForm):
+    class Meta:
+        model = Branch
+        fields = [
+            'name', 'location', 'image', 'short_description', 'phone', 'email',
+            'opening_hours', 'map_url', 'map_embed_url', 'services_list',
+            'is_main_branch', 'is_active', 'order'
+        ]
+        labels = {
+            'name': 'Branch Name',
+            'location': 'Branch Address / Location',
+            'image': 'Branch Photo',
+            'short_description': 'Short Description / Overview',
+            'phone': 'Phone Number(s)',
+            'email': 'Email Address',
+            'opening_hours': 'Opening Schedule',
+            'map_url': 'Google Maps Directions Link',
+            'map_embed_url': 'Google Maps Embed URL / iframe src',
+            'services_list': 'Available Services (one per line)',
+            'is_main_branch': 'Main / Central Branch',
+            'is_active': 'Active on Website',
+            'order': 'Display Order'
+        }
+        widgets = {
+            'short_description': forms.Textarea(attrs={'rows': 3}),
+            'services_list': forms.Textarea(attrs={'rows': 4}),
+            'map_embed_url': forms.Textarea(attrs={'rows': 2}),
         }
 
 

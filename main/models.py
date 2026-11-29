@@ -336,17 +336,23 @@ class AboutPageSettings(models.Model):
         return "About Page Settings"
 
 class Branch(models.Model):
-    name = models.CharField(max_length=150, help_text="e.g. Campus Chowk, Dhangadhi Central Clinic")
-    location = models.CharField(max_length=200, help_text="e.g. Campus Chowk, Dhangadhi")
-    image = models.ImageField(upload_to='branches/', blank=True, null=True)
-    short_description = models.TextField(blank=True)
-    map_url = models.URLField(blank=True)
-    contact_url = models.URLField(blank=True)
-    services_list = models.TextField(help_text="One service per line")
+    name = models.CharField(max_length=150, help_text="e.g. Niko Dental - Campus Chowk Central Clinic")
+    location = models.CharField(max_length=200, help_text="e.g. Campus Chowk, Campus Road, Dhangadhi")
+    image = models.ImageField(upload_to='branches/', blank=True, null=True, help_text="Branch photo/exterior/interior")
+    short_description = models.TextField(blank=True, help_text="Short overview of the branch facilities and services")
+    phone = models.CharField(max_length=100, blank=True, default="091-591181 / 981-2646607", help_text="Contact numbers")
+    email = models.EmailField(blank=True, default="info@nikodental.com.np")
+    opening_hours = models.CharField(max_length=100, blank=True, default="7:30 AM – 7:30 PM (Sun – Sat)", help_text="Operating schedule")
+    map_url = models.URLField(blank=True, default="https://maps.google.com/?q=Campus+Chowk,+Campus+Road,+Dhangadhi", help_text="Google Maps Directions link")
+    map_embed_url = models.TextField(blank=True, help_text="Google Maps Embed URL or iframe src")
+    contact_url = models.URLField(blank=True, help_text="Direct booking or appointment link")
+    services_list = models.TextField(blank=True, help_text="One service per line (e.g. Dental Implants, Root Canal, RVG X-ray)")
+    is_main_branch = models.BooleanField(default=False, help_text="Mark as Head / Central Branch")
+    is_active = models.BooleanField(default=True, help_text="Display on website")
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
-        ordering = ['order', 'name']
+        ordering = ['-is_main_branch', 'order', 'name']
         verbose_name = "Branch"
         verbose_name_plural = "Branches"
 
@@ -354,6 +360,8 @@ class Branch(models.Model):
         return self.name
 
     def get_services(self):
+        if not self.services_list:
+            return []
         return [s.strip() for s in self.services_list.splitlines() if s.strip()]
 
 class CoreValue(models.Model):

@@ -47,6 +47,12 @@ urlpatterns = [
     path('pricing/item/<int:pk>/edit/', views.pricing_item_edit, name='pricing_item_edit'),
     path('pricing/item/<int:pk>/delete/', views.pricing_item_delete, name='pricing_item_delete'),
     
+    # Branches
+    path('branches/', views.branch_list, name='branch_list'),
+    path('branches/new/', views.branch_create, name='branch_create'),
+    path('branches/<int:pk>/edit/', views.branch_edit, name='branch_edit'),
+    path('branches/<int:pk>/delete/', views.branch_delete, name='branch_delete'),
+
     # Offers
     path('offers/', views.offers_list, name='offers'),
     path('offers/new/', views.offer_create, name='offer_create'),
