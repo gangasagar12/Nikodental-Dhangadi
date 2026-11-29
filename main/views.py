@@ -11,7 +11,7 @@ from django_ratelimit.decorators import ratelimit
 from django_ratelimit.exceptions import Ratelimited
 from appointments.forms import AppointmentForm
 from .forms import ContactMessageForm
-from .models import Doctor, Service, PricingCategory, AboutPageSettings, Branch, CoreValue, Technology, Testimonial, ClinicGallery, FAQ, GoogleBusiness, GoogleReview
+from .models import Doctor, Service, PricingCategory, PricingItem, AboutPageSettings, Branch, CoreValue, Technology, Testimonial, ClinicGallery, FAQ, GoogleBusiness, GoogleReview
 from blogs.models import Post
 from .services.recaptcha import verify_recaptcha_token, get_client_ip
 
@@ -139,7 +139,6 @@ def home(request):
     doctors_qs = Doctor.objects.filter(is_active=True)[:4]
     latest_posts = Post.objects.filter(is_published=True).order_by('-published_date')[:3]
     services = Service.objects.filter(is_active=True).order_by('order')
-    from .models import PricingItem
     pricing_items = PricingItem.objects.filter(is_active=True).order_by('order', 'id')
     from media_center.models import Video
         
