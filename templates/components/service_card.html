@@ -1,11 +1,7 @@
-
 {% load i18n static %}
 
 <div class="service-card-premium">
   <div class="sc-img-wrap position-relative overflow-hidden">
-    {% if service.is_popular %}
- 
-    {% endif %}
     {% if service.slug == 'root-canal-treatment' %}
     <img loading="lazy" src="{% static 'niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp' %}" class="sc-img" alt="{{ service.title }}">
     {% elif service.slug == 'dental-implants' %}
@@ -33,18 +29,17 @@
     {% else %}
     <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" class="sc-img" alt="{{ service.title }}">
     {% endif %}
-    <div class="sc-icon"><i class="bi {{ service.icon|default:'bi-patch-check-fill' }}"></i></div>
   </div>
   <div class="sc-body">
     <span class="sc-category">{{ service.category_label|default:service.get_category_display }}</span>
     <h4 class="sc-title">{{ service.title }}</h4>
     <ul class="sc-features list-unstyled">
       {% for feature in service.get_features_list|slice:":3" %}
-      <li><i class="bi bi-check-circle-fill text-primary me-2"></i> {{ feature }}</li>
+      <li><span class="text-primary me-2">•</span> {{ feature }}</li>
       {% empty %}
-      <li><i class="bi bi-check-circle-fill text-primary me-2"></i> {% trans "Expert Diagnosis & Care" %}</li>
-      <li><i class="bi bi-check-circle-fill text-primary me-2"></i> {% trans "Comfortable & Pain-Free" %}</li>
-      <li><i class="bi bi-check-circle-fill text-primary me-2"></i> {% trans "Transparent Pricing" %}</li>
+      <li><span class="text-primary me-2">•</span> {% trans "Expert Diagnosis & Care" %}</li>
+      <li><span class="text-primary me-2">•</span> {% trans "Comfortable & Pain-Free" %}</li>
+      <li><span class="text-primary me-2">•</span> {% trans "Transparent Pricing" %}</li>
       {% endfor %}
     </ul>
   </div>
@@ -54,7 +49,7 @@
       <strong>{% if service.get_dynamic_price %}NPR {{ service.get_dynamic_price }}{% elif service.starting_price %}NPR {{ service.starting_price }}{% else %}{% trans "Consultation" %}{% endif %}</strong>
     </div>
     <a href="{% url 'main:service_detail' service.slug %}" class="sc-learn-more">
-      <span>{% trans "Learn More" %}</span> <i class="bi bi-arrow-right"></i>
+      <span>{% trans "Learn More →" %}</span>
     </a>
   </div>
 </div>

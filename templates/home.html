@@ -6,59 +6,99 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<link rel="stylesheet" href="{% static 'main/css/pricing_table.css' %}?v=2.1">
-<link rel="stylesheet" href="{% static 'main/css/services.css' %}?v=5.0">
-<link rel="stylesheet" href="{% static 'main/css/about.css' %}?v=1.1">
+<link rel="stylesheet" href="{% static 'main/css/pricing_table.css' %}?v=2.2">
+<link rel="stylesheet" href="{% static 'main/css/services.css' %}?v=5.1">
+<link rel="stylesheet" href="{% static 'main/css/about.css' %}?v=1.2">
 <link rel="stylesheet" href="{% static 'main/css/google_reviews.css' %}">
-<link rel="stylesheet" href="{% static 'main/css/gallery.css' %}?v=1.2">
+<link rel="stylesheet" href="{% static 'main/css/gallery.css' %}?v=1.3">
 {% if google_reviews_schema %}
 <script type="application/ld+json">{{ google_reviews_schema|safe }}</script>
 {% endif %}
+
 <style>
-  /* ── Niko Dental Brand Buttons & Accents (Matched to Logo) ── */
+  /* ── Niko Dental Modern Minimalist Theme (Clean, Professional, Icon-Free) ── */
+  :root {
+    --nd-navy: #0B1E36;
+    --nd-navy-deep: #061120;
+    --nd-blue: #0284C7;
+    --nd-blue-hover: #0369A1;
+    --nd-teal: #0D9488;
+    --nd-slate: #64748B;
+    --nd-border: #E2E8F0;
+    --nd-bg-subtle: #F8FAFC;
+  }
+
+  /* Global Section Heading Size Constraint (Maximum 2rem Everywhere) */
+  .cf-hero-title,
+  .cf-section-title {
+    font-size: clamp(1.5rem, 2.8vw, 2rem) !important;
+    font-weight: 800 !important;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif) !important;
+    color: #081C33 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .cf-hero-title {
+    color: #FFFFFF !important;
+  }
+
+  .cf-section-subtitle {
+    font-size: 0.95rem !important;
+    color: #64748B !important;
+    max-width: 680px;
+    margin: 8px auto 0;
+    line-height: 1.6;
+  }
+
+  .cf-eyebrow-badge {
+    display: inline-block;
+    color: #0284C7;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* Buttons */
   .cf-btn-primary,
   .nd-btn-primary {
-    background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%) !important;
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
-    border-radius: 50px !important;
-    padding: 12px 28px !important;
+    border-radius: 999px !important;
+    padding: 10px 24px !important;
     font-weight: 700 !important;
-    font-size: 0.95rem !important;
+    font-size: 0.92rem !important;
     font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
-    box-shadow: 0 4px 16px rgba(13, 148, 136, 0.35) !important;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28) !important;
+    transition: all 0.25s ease !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
     text-decoration: none !important;
     white-space: nowrap !important;
   }
   .cf-btn-primary:hover,
   .nd-btn-primary:hover {
-    background: linear-gradient(135deg, #0369A1 0%, #0F766E 100%) !important;
+    background: linear-gradient(135deg, #0369A1 0%, #075985 100%) !important;
     color: #FFFFFF !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.45) !important;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4) !important;
   }
 
   .cf-btn-outline {
     background: rgba(255, 255, 255, 0.12) !important;
     color: #FFFFFF !important;
     border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
-    border-radius: 50px !important;
-    padding: 11px 26px !important;
+    border-radius: 999px !important;
+    padding: 10px 22px !important;
     font-weight: 700 !important;
-    font-size: 0.95rem !important;
-    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    transition: all 0.3s ease !important;
+    font-size: 0.92rem !important;
+    transition: all 0.25s ease !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
     text-decoration: none !important;
     white-space: nowrap !important;
   }
@@ -67,323 +107,168 @@
     color: #081C33 !important;
     border-color: #FFFFFF !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
   }
 
   .cf-btn-outline-primary {
     background: transparent !important;
     color: #0284C7 !important;
     border: 1.5px solid #0284C7 !important;
-    border-radius: 50px !important;
-    padding: 10px 24px !important;
+    border-radius: 999px !important;
+    padding: 9px 22px !important;
     font-weight: 700 !important;
-    font-size: 0.92rem !important;
-    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
-    transition: all 0.3s ease !important;
+    font-size: 0.9rem !important;
+    transition: all 0.25s ease !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
     text-decoration: none !important;
     white-space: nowrap !important;
   }
   .cf-btn-outline-primary:hover {
     background: #0284C7 !important;
     color: #FFFFFF !important;
-    border-color: #0284C7 !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.25) !important;
   }
 
-  .section-py { padding: 80px 0; }
-  .section-py-sm { padding: 50px 0; }
-  @media (max-width: 991.98px) {
-    .section-py { padding: 55px 0; }
-    .section-py-sm { padding: 35px 0; }
-  }
+  .section-py { padding: 75px 0; }
+  .section-py-sm { padding: 45px 0; }
 
-  /* Eyebrow Pill Badges */
-  .cf-eyebrow-badge,
-  .nd-eyebrow {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    background: rgba(2, 132, 199, 0.1) !important;
-    color: #0284C7 !important;
-    padding: 6px 16px !important;
-    border-radius: 50px !important;
-    font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif) !important;
-    font-size: 0.8rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 1px !important;
-    text-transform: uppercase !important;
-    border: 1px solid rgba(2, 132, 199, 0.25) !important;
-    margin-bottom: 14px !important;
-  }
-
-  /* Headings & Subtitles */
-  .nd-section-title,
-  .cf-section-title {
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-    font-weight: 800;
-    color: #081C33;
-    font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    line-height: 1.25;
-    margin-bottom: 0.6rem;
-    letter-spacing: -0.02em;
-  }
-  .nd-section-title .accent,
-  .cf-section-title .accent {
-    color: #0284C7;
-  }
-  .nd-section-subtitle,
-  .cf-section-subtitle {
-    font-size: 1.05rem;
-    color: #64748B !important;
-    max-width: 700px;
-    margin: 0 auto;
-    line-height: 1.65;
-    font-weight: 400;
-  }
-
-  /* Feature Bullet */
-  .cf-feature-bullet {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #0284C7;
-    margin-bottom: 12px;
-  }
-
-  /* Card Elevate */
-  .cf-card-hover {
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-  }
-  .cf-card-hover:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 45px rgba(8, 28, 51, 0.10) !important;
-    border-color: rgba(2, 132, 199, 0.35) !important;
-  }
-
-  /* ── 1. HERO SECTION ── */
+  /* 1. HERO SECTION */
   .cf-hero-wrapper {
     position: relative;
-    padding: 65px 0 50px;
-    min-height: calc(100vh - 85px);
-    display: flex;
-    align-items: center;
+    padding: 80px 0 70px;
+    background: #0B1E36;
     overflow: hidden;
   }
   .cf-hero-bg-img {
     position: absolute;
     inset: 0;
-    background: url('{% static "niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp" %}') center/cover no-repeat;
-    z-index: 0;
+    background-image: url('{% static "niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp" %}');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.22;
+    filter: saturate(0.85);
   }
   .cf-hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(8, 28, 51, 0.88) 0%, rgba(11, 37, 69, 0.75) 55%, rgba(3, 105, 161, 0.60) 100%);
-    z-index: 1;
+    background: linear-gradient(135deg, rgba(6, 17, 32, 0.92) 0%, rgba(11, 30, 54, 0.88) 100%);
   }
-
   .cf-hero-content {
     position: relative;
     z-index: 3;
-    width: 100%;
   }
   .cf-hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 5px 14px;
-    border-radius: 50px;
-    color: #F8FAFC;
-    font-size: 0.8rem;
+    display: inline-block;
+    background: rgba(2, 132, 199, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 4px 14px;
+    border-radius: 999px;
+    color: #BAE6FD;
+    font-size: 0.78rem;
     font-weight: 700;
-    backdrop-filter: blur(10px);
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
   }
-  .cf-hero-title {
-    font-size: clamp(1.65rem, 2.8vw, 2rem);
-    font-weight: 800;
-    font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    color: #FFFFFF;
-    line-height: 1.18;
-    letter-spacing: -0.02em;
-    margin: 12px 0 14px;
-  }
   .cf-hero-lead {
-    font-size: 1.02rem;
-    color: rgba(255, 255, 255, 0.90);
-    max-width: 560px;
-    line-height: 1.6;
-    margin-bottom: 20px;
+    font-size: 0.98rem;
+    color: #CBD5E1;
+    max-width: 580px;
+    line-height: 1.65;
   }
 
-  .cf-hero-checklist {
+  .cf-hero-metrics {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 24px;
-    margin-bottom: 35px;
+    gap: 16px 28px;
+    margin-top: 24px;
   }
-  .cf-hero-check-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  .cf-metric-item {
+    border-left: 2px solid #0284C7;
+    padding-left: 10px;
+  }
+  .cf-metric-val {
+    font-size: 1.05rem;
+    font-weight: 800;
     color: #FFFFFF;
-    font-size: 0.92rem;
+    display: block;
+    line-height: 1.2;
+  }
+  .cf-metric-lbl {
+    font-size: 0.75rem;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
     font-weight: 600;
   }
-  .cf-hero-check-item i {
-    color: #38BDF8;
-    font-size: 1.1rem;
-  }
 
-  /* Hero Floating Card */
+  /* Hero Inquiry Card */
   .cf-hero-form-card {
     background: #FFFFFF;
-    border-radius: 20px;
+    border-radius: 16px;
     padding: 24px 22px;
-    box-shadow: 0 20px 50px rgba(8, 28, 51, 0.25);
-    border: 1.5px solid #E2E8F0;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    border: 1px solid #E2E8F0;
     position: relative;
     z-index: 3;
   }
   .cf-hero-form-header h4 {
     color: #081C33;
     font-weight: 800;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    margin-bottom: 3px;
-  }
-
-  /* ── 2. TRUST STATS STRIP ── */
-  .cf-stats-strip {
-    position: relative;
-    z-index: 10;
-    margin-top: -50px;
-  }
-  .cf-stats-container {
-    background: #FFFFFF;
-    border-radius: 20px;
-    box-shadow: 0 15px 45px rgba(8, 28, 51, 0.08);
-    border: 1px solid #E2E8F0;
-    padding: 24px 30px;
-  }
-  .cf-stat-box {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 10px 18px;
-  }
-  .cf-stat-box:not(:last-child) {
-    border-right: 1px solid #F1F5F9;
-  }
-  .cf-stat-icon-wrap {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: rgba(2, 132, 199, 0.08);
-    color: #0284C7;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    flex-shrink: 0;
-  }
-  .cf-stat-num {
-    font-size: 1.65rem;
-    font-weight: 800;
-    color: #081C33;
-    font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    line-height: 1.1;
     margin-bottom: 2px;
   }
-  .cf-stat-lbl {
-    font-size: 0.84rem;
-    color: #64748B;
-    font-weight: 600;
-    margin: 0;
-  }
 
-  /* ── 3. INTRO SECTION ── */
-  .cf-intro-img-stack {
-    position: relative;
-    height: 100%;
-    min-height: 100%;
-    display: flex;
+  /* 2. TOP CLINICAL TRUST BAR */
+  .nd-trust-bar {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 20px 0;
   }
-  .cf-intro-main-img {
-    width: 100%;
-    height: 100%;
-    min-height: 480px;
-    object-fit: cover;
-    border-radius: 24px;
-    box-shadow: 0 20px 50px rgba(8, 28, 51, 0.12);
+  .nd-trust-item {
+    padding: 6px 12px;
+    border-left: 3px solid #0284C7;
   }
-  .cf-intro-director-card {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 14px 18px;
-    box-shadow: 0 15px 35px rgba(8, 28, 51, 0.16);
-    border: 1px solid rgba(226, 232, 240, 0.9);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    max-width: 320px;
-  }
-  .cf-director-avatar {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #0284C7;
-  }
-  .cf-director-info h6 {
-    font-size: 0.95rem;
+  .nd-trust-title {
     font-weight: 800;
+    font-size: 0.9rem;
     color: #081C33;
-    margin: 0 0 2px 0;
+    display: block;
+    line-height: 1.2;
   }
-  .cf-director-info small {
+  .nd-trust-sub {
     font-size: 0.78rem;
-    color: #0284C7;
-    font-weight: 700;
+    color: #64748B;
     display: block;
   }
 
+  /* 3. ABOUT SECTION */
+  .cf-intro-main-img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 10px 30px rgba(8, 28, 51, 0.08);
+  }
   .cf-intro-feature-pill {
     background: #F8FAFC;
     border: 1px solid #E2E8F0;
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 16px;
     height: 100%;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
   }
   .cf-intro-feature-pill:hover {
     background: #FFFFFF;
-    border-color: #BAE6FD;
-    box-shadow: 0 8px 25px rgba(2, 132, 199, 0.10);
-    transform: translateY(-3px);
-  }
-  .cf-intro-feature-icon {
-    font-size: 1.4rem;
-    color: #0284C7;
-    margin-bottom: 8px;
-    display: inline-block;
+    border-color: #0284C7;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08);
+    transform: translateY(-2px);
   }
   .cf-intro-feature-title {
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: #081C33;
     margin-bottom: 4px;
@@ -395,75 +280,58 @@
     margin: 0;
   }
 
-  /* ── 4. CLINICAL PILLARS ── */
+  /* 4. CLINICAL PILLARS (Numbered Minimalist Cards) */
   .cf-pillar-card {
     background: #FFFFFF;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 20px;
-    padding: 32px 26px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 28px 24px;
     height: 100%;
-    box-shadow: 0 6px 20px rgba(8, 28, 51, 0.03);
-    transition: all 0.35s ease;
+    box-shadow: 0 4px 14px rgba(8, 28, 51, 0.03);
+    transition: all 0.3s ease;
+    position: relative;
   }
   .cf-pillar-card:hover {
     border-color: #0284C7;
-    transform: translateY(-8px);
-    box-shadow: 0 20px 45px rgba(2, 132, 199, 0.12);
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(2, 132, 199, 0.1);
   }
-  .cf-pillar-icon-box {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(2, 132, 199, 0.12) 0%, rgba(3, 105, 161, 0.06) 100%);
+  .cf-pillar-num {
+    font-size: 1.15rem;
+    font-weight: 800;
     color: #0284C7;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-    margin-bottom: 20px;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    margin-bottom: 12px;
+    display: inline-block;
+    background: #F0F9FF;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    padding: 2px 10px;
+    border-radius: 6px;
   }
   .cf-pillar-title {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 800;
     color: #081C33;
     font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .cf-pillar-text {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #64748B;
     line-height: 1.6;
     margin: 0;
   }
 
-  /* ── Continuous Services Flow (Right to Left Marquee) ── */
+  /* Continuous Flow Marquee Track */
   .cf-services-marquee-wrapper {
     position: relative;
     width: 100%;
     overflow: hidden;
-    padding: 15px 0 25px;
-  }
-  .cf-services-marquee-wrapper::before,
-  .cf-services-marquee-wrapper::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 120px;
-    z-index: 5;
-    pointer-events: none;
-  }
-  .cf-services-marquee-wrapper::before {
-    left: 0;
-    background: linear-gradient(to right, #F8FAFC 0%, transparent 100%);
-  }
-  .cf-services-marquee-wrapper::after {
-    right: 0;
-    background: linear-gradient(to left, #F8FAFC 0%, transparent 100%);
+    padding: 10px 0 20px;
   }
   .cf-services-track {
     display: flex;
-    gap: 26px;
+    gap: 22px;
     width: max-content;
     animation: marqueeServices 50s linear infinite;
   }
@@ -475,90 +343,77 @@
     100% { transform: translateX(-50%); }
   }
 
-  /* Redesigned Service Flow Card */
   .cf-service-flow-card {
-    width: 370px;
+    width: 350px;
     background: #FFFFFF;
-    border-radius: 22px;
+    border-radius: 16px;
     overflow: hidden;
-    border: 1.5px solid #E2E8F0;
-    box-shadow: 0 10px 30px rgba(8, 28, 51, 0.05);
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 6px 20px rgba(8, 28, 51, 0.04);
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   }
   .cf-service-flow-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 45px rgba(2, 132, 199, 0.16);
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(2, 132, 199, 0.12);
     border-color: #0284C7;
   }
   .cf-sfc-thumb-wrap {
     position: relative;
     width: 100%;
-    height: 195px;
-    background: #081C33;
-    overflow: hidden;
+    height: 180px;
+    background: #0B1E36;
   }
   .cf-sfc-thumb {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
-    display: block;
-  }
-  .cf-service-flow-card:hover .cf-sfc-thumb {
-    transform: scale(1.06);
   }
   .cf-sfc-cat-badge {
     position: absolute;
-    top: 14px;
-    left: 14px;
-    background: rgba(8, 28, 51, 0.85);
+    top: 10px;
+    left: 10px;
+    background: rgba(8, 28, 51, 0.9);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(8px);
-    border-radius: 50px;
-    padding: 4px 12px;
     font-size: 0.72rem;
     font-weight: 700;
-    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
     letter-spacing: 0.5px;
-    z-index: 2;
+    text-transform: uppercase;
   }
   .cf-sfc-price-pill {
     position: absolute;
-    bottom: 12px;
-    right: 14px;
-    background: #0284C7;
-    color: #FFFFFF;
-    border-radius: 50px;
-    padding: 4px 14px;
-    font-size: 0.78rem;
+    bottom: 10px;
+    right: 10px;
+    background: #FFFFFF;
+    color: #0284C7;
+    font-size: 0.76rem;
     font-weight: 800;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    z-index: 2;
+    padding: 3px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   }
   .cf-sfc-body {
-    padding: 22px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    background: #FFFFFF;
   }
   .cf-sfc-title {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 800;
     color: #081C33;
     font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    margin-bottom: 8px;
-    line-height: 1.35;
+    margin-bottom: 6px;
   }
   .cf-sfc-desc {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: #64748B;
-    line-height: 1.55;
-    margin-bottom: 16px;
+    line-height: 1.5;
+    margin-bottom: 12px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -567,306 +422,102 @@
   .cf-sfc-features {
     list-style: none;
     padding: 0;
-    margin: 0 0 20px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+    margin: 0 0 14px 0;
   }
   .cf-sfc-features li {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: #334155;
-    font-weight: 600;
+    margin-bottom: 4px;
     display: flex;
     align-items: center;
-    gap: 8px;
-  }
-  .cf-sfc-features li i {
-    color: #0284C7;
-    font-size: 0.95rem;
   }
   .cf-sfc-actions {
     margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid #F1F5F9;
     display: flex;
-    gap: 10px;
-    align-items: center;
+    gap: 8px;
   }
   .cf-sfc-btn-book {
     flex: 1;
-    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+    background: #0284C7;
     color: #FFFFFF !important;
-    border: none;
-    border-radius: 50px;
-    padding: 10px 14px;
-    font-size: 0.84rem;
+    text-decoration: none;
+    font-size: 0.82rem;
     font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
     text-align: center;
-    text-decoration: none !important;
-    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-    transition: all 0.25s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+    transition: background 0.2s ease;
   }
   .cf-sfc-btn-book:hover {
-    background: linear-gradient(135deg, #0369A1 0%, #075985 100%);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+    background: #0369A1;
   }
   .cf-sfc-btn-detail {
-    background: #F8FAFC;
+    background: #F1F5F9;
     color: #081C33 !important;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 50px;
-    padding: 9px 16px;
-    font-size: 0.84rem;
+    text-decoration: none;
+    font-size: 0.82rem;
     font-weight: 700;
-    text-decoration: none !important;
-    transition: all 0.25s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
   }
   .cf-sfc-btn-detail:hover {
-    background: #F1F5F9;
-    border-color: #CBD5E1;
-    color: #0284C7 !important;
+    background: #E2E8F0;
   }
 
-  /* ── Dark Overlay Service Grid Cards (Screenshot Style) ── */
-  .cf-dark-service-card {
-    position: relative;
-    border-radius: 22px;
-    overflow: hidden;
-    min-height: 290px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    box-shadow: 0 10px 30px rgba(8, 28, 51, 0.08);
-    border: 1.5px solid rgba(226, 232, 240, 0.8);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-  }
-  .cf-dark-service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 45px rgba(2, 132, 199, 0.22);
-    border-color: #0284C7;
-  }
-  .cf-dsc-bg {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 1;
-  }
-  .cf-dark-service-card:hover .cf-dsc-bg {
-    transform: scale(1.08);
-  }
-  .cf-dsc-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(8, 28, 51, 0.95) 0%, rgba(8, 28, 51, 0.65) 55%, rgba(8, 28, 51, 0.2) 100%);
-    z-index: 2;
-    transition: background 0.3s ease;
-  }
-  .cf-dark-service-card:hover .cf-dsc-overlay {
-    background: linear-gradient(to top, rgba(8, 28, 51, 0.98) 0%, rgba(3, 105, 161, 0.65) 60%, rgba(8, 28, 51, 0.15) 100%);
-  }
-  .cf-dsc-content {
-    position: relative;
-    z-index: 3;
-    padding: 26px 24px;
-    display: flex;
-    flex-direction: column;
-  }
-  .cf-dsc-cat {
-    align-self: flex-start;
-    background: rgba(255, 255, 255, 0.15);
-    color: #38BDF8;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    backdrop-filter: blur(8px);
-    font-size: 0.7rem;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 50px;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .cf-dsc-title {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #FFFFFF;
-    font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    margin-bottom: 8px;
-    line-height: 1.3;
-  }
-  .cf-dsc-desc {
-    font-size: 0.88rem;
-    color: rgba(255, 255, 255, 0.78);
-    line-height: 1.55;
-    margin-bottom: 16px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .cf-dsc-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    padding-top: 12px;
-  }
-  .cf-dsc-link {
-    color: #FFFFFF;
-    font-weight: 800;
-    font-size: 0.85rem;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: color 0.2s ease, gap 0.2s ease;
-  }
-  .cf-dark-service-card:hover .cf-dsc-link {
-    color: #38BDF8;
-    gap: 10px;
-  }
-  .cf-dsc-price {
-    background: rgba(2, 132, 199, 0.9);
-    color: #FFFFFF;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 50px;
-  }
-
-  /* ── Video Library Card Styles ── */
+  /* Video Cards */
   .cf-video-card {
     background: #FFFFFF;
-    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
     overflow: hidden;
-    border: 1.5px solid #E2E8F0;
-    box-shadow: 0 8px 24px rgba(8, 28, 51, 0.06);
     display: flex;
     flex-direction: column;
     height: 100%;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: all 0.25s ease;
     text-decoration: none !important;
   }
   .cf-video-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 45px rgba(2, 132, 199, 0.18);
     border-color: #0284C7;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(2, 132, 199, 0.1);
   }
   .cf-video-thumb-wrap {
     position: relative;
-    width: 100%;
-    height: 220px;
-    background: #081C33;
-    overflow: hidden;
+    height: 190px;
+    background: #0B1E36;
   }
   .cf-video-thumb {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
-    display: block;
   }
-  .cf-video-card:hover .cf-video-thumb {
-    transform: scale(1.06);
-  }
-  .cf-platform-pill {
+  .cf-video-platform-tag {
     position: absolute;
-    top: 14px;
-    left: 14px;
-    background: #FFFFFF !important;
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    border-radius: 50px;
-    padding: 5px 14px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-  .cf-platform-pill.youtube {
-    color: #E50914 !important;
-  }
-  .cf-platform-pill.youtube i {
-    color: #E50914 !important;
-    font-size: 1rem;
-  }
-  .cf-platform-pill.instagram {
-    color: #E1306C !important;
-  }
-  .cf-platform-pill.instagram i {
-    color: #E1306C !important;
-    font-size: 1rem;
-  }
-  .cf-video-play-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(8, 28, 51, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2;
-    transition: background 0.3s ease;
-  }
-  .cf-video-card:hover .cf-video-play-overlay {
-    background: rgba(2, 132, 199, 0.4);
-  }
-  .cf-play-btn-circle {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.95);
-    color: #0284C7;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.6rem;
-    padding-left: 4px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
-  }
-  .cf-video-card:hover .cf-play-btn-circle {
-    transform: scale(1.15);
-    background: #0284C7;
+    top: 10px;
+    left: 10px;
+    background: rgba(8, 28, 51, 0.9);
     color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
   }
   .cf-video-content {
-    padding: 24px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    background: #FFFFFF;
   }
   .cf-video-title {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 800;
     color: #081C33;
     font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    line-height: 1.38;
-    margin-bottom: 10px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    transition: color 0.25s ease;
-  }
-  .cf-video-card:hover .cf-video-title {
-    color: #0284C7;
-  }
-  .cf-video-desc {
-    font-size: 0.88rem;
-    color: #64748B;
-    line-height: 1.6;
-    margin-bottom: 20px;
+    line-height: 1.35;
+    margin-bottom: 8px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -874,48 +525,68 @@
   }
   .cf-video-footer {
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 10px;
     border-top: 1px solid #F1F5F9;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-  }
-  .cf-watch-link {
-    color: #0284C7;
-    font-weight: 700;
-    font-size: 0.85rem;
-    display: inline-flex;
     align-items: center;
-    gap: 6px;
-  }
-  .cf-video-date {
-    color: #94A3B8;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: 0.8rem;
   }
 
-  @media (max-width: 991px) {
-    .cf-stat-box { flex: 1 1 45%; margin-bottom: 12px; border-right: none !important; }
-    .cf-hero-wrapper { padding: 110px 0 70px; min-height: auto; }
-    .cf-intro-director-card { position: static; margin-top: 20px; max-width: 100%; }
-    .cf-service-flow-card { width: 320px; }
+  /* Lightbox Clean Controls */
+  .nd-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 17, 32, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1060;
+  }
+  .nd-lightbox.open {
+    display: flex;
+  }
+  .lb-close, .lb-prev, .lb-next {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .lb-close:hover, .lb-prev:hover, .lb-next:hover {
+    background: #0284C7;
+  }
+  .lb-close { top: 20px; right: 20px; }
+  .lb-prev { left: 20px; }
+  .lb-next { right: 20px; }
+  #lbImg {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   }
 </style>
 {% endblock %}
 
 {% block content %}
 
-<!-- 1. HERO BANNER WITH SINGLE AUTHENTIC NIKO DENTAL CLINIC IMAGE -->
+<!-- 1. HERO BANNER WITH CLINICAL PHOTOGRAPHY (CLEAN & ICON-FREE) -->
 <section class="cf-hero-wrapper">
-  <!-- Single Static Niko Dental Image Background -->
   <div class="cf-hero-bg-img"></div>
   <div class="cf-hero-overlay"></div>
 
-  <!-- Hero Content Grid -->
   <div class="container cf-hero-content">
-    <div class="row align-items-center g-4">
+    <div class="row align-items-center g-4 g-lg-5">
       <div class="col-lg-7">
-        <div class="cf-hero-badge mb-2">
+        <div class="cf-hero-badge mb-3">
           {% trans "Dhangadhi's Trusted Dental & Health Care Center" %}
         </div>
         
@@ -925,30 +596,43 @@
         <p class="cf-hero-lead mb-3">
           {% trans "Experience world-class, pain-free dentistry at Campus Chowk, Campus Road, Dhangadhi. From dental implants to cosmetic smile makeovers, our certified specialists deliver gentle and precise treatments." %}
         </p>
+
+        <!-- 3 Reassuring Clinical Metrics -->
+        <div class="cf-hero-metrics">
+          <div class="cf-metric-item">
+            <span class="cf-metric-val">100% Sterile</span>
+            <span class="cf-metric-lbl">Class-B Autoclave</span>
+          </div>
+          <div class="cf-metric-item">
+            <span class="cf-metric-val">NMC Certified</span>
+            <span class="cf-metric-lbl">Specialist Surgeons</span>
+          </div>
+          <div class="cf-metric-item">
+            <span class="cf-metric-val">7:30 AM – 7:30 PM</span>
+            <span class="cf-metric-lbl">Open 7 Days a Week</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Quick Inquiry / Send a Message Column -->
+      <!-- Quick Inquiry Card -->
       <div class="col-lg-5 col-xl-4 ms-auto">
         <div class="cf-hero-form-card">
-          <div class="cf-hero-form-header text-center mb-2">
-            <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-circle mb-1" style="width: 38px; height: 38px; font-size: 1.1rem;">
-              <i class="bi bi-chat-dots-fill"></i>
-            </div>
-            <h4 class="fw-bold mb-0" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); color: var(--cf-navy, #0B2545); font-size: 1.18rem;">{% trans "Have a Question?" %}</h4>
-            <p class="text-muted mb-0" style="font-size: 0.78rem;">{% trans "Send a quick message to our clinic reception" %}</p>
+          <div class="cf-hero-form-header text-center mb-3">
+            <h4 class="mb-1">{% trans "Have a Question?" %}</h4>
+            <p class="text-muted mb-0 small">{% trans "Send a quick message to our clinic reception" %}</p>
           </div>
 
           <form method="POST" action="{% url 'main:home' %}" id="cfHomeQuickInquiryForm">
             {% csrf_token %}
             <input type="hidden" name="form_type" value="contact">
 
-            <!-- 1. Honeypot Field (Invisible to human users, traps automated bots) -->
+            <!-- Honeypot Field -->
             <div style="position: absolute; left: -9999px; top: -9999px; height: 0; width: 0; overflow: hidden; opacity: 0; pointer-events: none;" aria-hidden="true">
               <label for="homeWebsiteCheck">Do not fill this field</label>
               <input type="text" name="website_url_check" id="homeWebsiteCheck" tabindex="-1" autocomplete="off" value="">
             </div>
 
-            <!-- 2. reCAPTCHA v3 / Security Token Carrier -->
+            <!-- reCAPTCHA v3 Token Carrier -->
             <input type="hidden" name="g-recaptcha-response" id="gRecaptchaResponseHome" value="">
 
             {% if CLOUDFLARE_TURNSTILE_SITE_KEY %}
@@ -958,27 +642,26 @@
             {% endif %}
             
             <div class="mb-2">
-              <label class="form-label fw-bold text-secondary mb-1" style="font-size: 0.76rem;">{% trans "Your Name *" %}</label>
-              <input type="text" name="name" class="form-control rounded-3 py-1.5 px-3" style="font-size: 0.85rem;" placeholder="{% trans "e.g. Ramesh Shrestha" %}" required>
+              <label class="form-label fw-bold text-secondary mb-1 small">{% trans "Your Name *" %}</label>
+              <input type="text" name="name" class="form-control rounded-3 py-2 px-3 small" placeholder="{% trans 'e.g. Ramesh Shrestha' %}" required>
             </div>
 
             <div class="mb-2">
-              <label class="form-label fw-bold text-secondary mb-1" style="font-size: 0.76rem;">{% trans "Email Address *" %}</label>
-              <input type="email" name="email" class="form-control rounded-3 py-1.5 px-3" style="font-size: 0.85rem;" placeholder="name@example.com" required>
+              <label class="form-label fw-bold text-secondary mb-1 small">{% trans "Email Address *" %}</label>
+              <input type="email" name="email" class="form-control rounded-3 py-2 px-3 small" placeholder="name@example.com" required>
             </div>
 
-            <!-- Anti-Bot Renamed Payload Field -->
-            <div class="mb-2">
-              <label class="form-label fw-bold text-secondary mb-1" style="font-size: 0.76rem;">{% trans "Your Question / Symptoms *" %}</label>
-              <textarea name="patient_message_content" class="form-control rounded-3 py-1.5 px-3" style="font-size: 0.85rem;" rows="2" placeholder="{% trans "Ask about treatment cost, tooth pain, doctor availability..." %}" required></textarea>
+            <div class="mb-3">
+              <label class="form-label fw-bold text-secondary mb-1 small">{% trans "Your Question / Symptoms *" %}</label>
+              <textarea name="patient_message_content" class="form-control rounded-3 py-2 px-3 small" rows="2" placeholder="{% trans 'Ask about treatment cost, tooth pain, doctor availability...' %}" required></textarea>
             </div>
 
-            <button type="submit" class="cf-btn-primary w-100 justify-content-center py-2 shadow-sm" style="font-size: 0.88rem;" id="cfHomeSubmitBtn">
-              <i class="bi bi-send-fill me-1.5"></i> {% trans "Send Message" %}
+            <button type="submit" class="cf-btn-primary w-100 justify-content-center py-2" id="cfHomeSubmitBtn">
+              {% trans "Send Message →" %}
             </button>
 
-            <div class="text-center mt-2 pt-1 border-top">
-              <a href="{% url 'appointments:book' %}" class="fw-bold text-primary text-decoration-none" style="font-size: 0.75rem;">
+            <div class="text-center mt-3 pt-2 border-top">
+              <a href="{% url 'appointments:book' %}" class="fw-bold text-primary text-decoration-none small">
                 {% trans "Need an appointment? Open Booking Desk →" %}
               </a>
             </div>
@@ -989,75 +672,96 @@
   </div>
 </section>
 
-
-
-
-<!-- 3. REDESIGNED INTRODUCTION: ABOUT Niko Dental and Health Care -->
-<section class="section-py bg-white" id="about">
+<!-- 2. TOP CLINICAL TRUST BAR -->
+<div class="nd-trust-bar">
   <div class="container">
-    <div class="row g-4 g-lg-5 align-items-stretch">
-      <!-- Left: High-Impact Visual Stack with Director Badge -->
-      <div class="col-lg-6 d-flex">
-        <div class="cf-intro-img-stack pe-lg-2 flex-grow-1">
-          <img src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="Niko Dental and Health Care Modern Operatory" class="cf-intro-main-img">
-    
-        
+    <div class="row g-3 align-items-center">
+      <div class="col-6 col-lg-3">
+        <div class="nd-trust-item">
+          <span class="nd-trust-title">Class-B Sterilization</span>
+          <span class="nd-trust-sub">100% Hospital Hygiene</span>
         </div>
       </div>
+      <div class="col-6 col-lg-3">
+        <div class="nd-trust-item">
+          <span class="nd-trust-title">NMC Specialists</span>
+          <span class="nd-trust-sub">Certified Dental Surgeons</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="nd-trust-item">
+          <span class="nd-trust-title">Digital RVG X-Ray</span>
+          <span class="nd-trust-sub">Ultra-low Radiation</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="nd-trust-item">
+          <span class="nd-trust-title">Open 7 Days a Week</span>
+          <span class="nd-trust-sub">7:30 AM – 7:30 PM Daily</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-      <!-- Right: Clinic Story & Key Clinical Highlights -->
-      <div class="col-lg-6 d-flex flex-column justify-content-between">
-        <div>
-          <div class="cf-eyebrow-badge mb-3">
-            {% trans "ABOUT NIKO DENTAL AND HEALTH CARE" %}
+<!-- 3. ABOUT NIKO DENTAL -->
+<section class="section-py bg-white" id="about">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <img src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="Niko Dental Modern Operatory" class="cf-intro-main-img">
+      </div>
+
+      <div class="col-lg-6">
+        <div class="cf-eyebrow-badge mb-2">
+          {% trans "ABOUT NIKO DENTAL AND HEALTH CARE" %}
+        </div>
+        
+        <h2 class="cf-section-title mb-3">
+          {% trans "We Create Healthy, Long-Lasting Smiles With Modern Gentle Care." %}
+        </h2>
+
+        <p class="text-muted fs-6 mb-4" style="line-height: 1.75;">
+          {% trans "Located at Campus Chowk, Campus Road, Dhangadhi, Niko Dental and Health Care is a premier dental practice dedicated to providing painless, personalized, and clinically advanced treatments. Combining digital imaging, modern dental equipment, and rigorous multi-stage autoclave sterilization, we ensure every patient receives top-tier dental solutions in a relaxed, comfortable environment." %}
+        </p>
+
+        <!-- 4 Grid Value Highlights -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6">
+            <div class="cf-intro-feature-pill">
+              <h5 class="cf-intro-feature-title">{% trans "Pain-Free Anesthesia" %}</h5>
+              <p class="cf-intro-feature-desc">{% trans "Gentle techniques designed to eliminate dental anxiety during all treatments." %}</p>
+            </div>
           </div>
-          
-          <h2 class="cf-section-title mb-3">
-            {% trans "We Create Healthy, Long-Lasting Smiles With Modern Gentle Care." %}
-          </h2>
 
-          <p class="text-muted fs-6 mb-4" style="line-height: 1.8;">
-            {% trans "Located at Campus Chowk, Campus Road, Dhangadhi, Niko Dental and Health Care is a premier dental practice dedicated to providing painless, personalized, and clinically advanced treatments. Combining digital imaging, modern dental equipment, and rigorous multi-stage autoclave sterilization, we ensure every patient receives top-tier dental solutions in a relaxed, comfortable environment." %}
-          </p>
-
-          <!-- 4 Grid Value Highlights -->
-          <div class="row g-3 mb-4">
-            <div class="col-sm-6">
-              <div class="cf-intro-feature-pill">
-                <h5 class="cf-intro-feature-title">{% trans "Pain-Free Anesthesia" %}</h5>
-                <p class="cf-intro-feature-desc">{% trans "Gentle techniques designed to eliminate dental anxiety during all treatments." %}</p>
-              </div>
+          <div class="col-sm-6">
+            <div class="cf-intro-feature-pill">
+              <h5 class="cf-intro-feature-title">{% trans "Class-B Autoclave" %}</h5>
+              <p class="cf-intro-feature-desc">{% trans "Strict sterilization protocols following international hospital standards." %}</p>
             </div>
+          </div>
 
-            <div class="col-sm-6">
-              <div class="cf-intro-feature-pill">
-                <h5 class="cf-intro-feature-title">{% trans "Class-B Autoclave" %}</h5>
-                <p class="cf-intro-feature-desc">{% trans "Strict sterilization protocols following international hospital standards." %}</p>
-              </div>
+          <div class="col-sm-6">
+            <div class="cf-intro-feature-pill">
+              <h5 class="cf-intro-feature-title">{% trans "Digital RVG & OPG" %}</h5>
+              <p class="cf-intro-feature-desc">{% trans "Instant low-radiation digital radiography for accurate diagnosis." %}</p>
             </div>
+          </div>
 
-            <div class="col-sm-6">
-              <div class="cf-intro-feature-pill">
-                <h5 class="cf-intro-feature-title">{% trans "Digital RVG & OPG" %}</h5>
-                <p class="cf-intro-feature-desc">{% trans "Instant low-radiation digital radiography for accurate diagnosis." %}</p>
-              </div>
-            </div>
-
-            <div class="col-sm-6">
-              <div class="cf-intro-feature-pill">
-                <h5 class="cf-intro-feature-title">{% trans "Open Daily (7:30am – 7:30pm)" %}</h5>
-                <p class="cf-intro-feature-desc">{% trans "Flexible appointments 7 days a week, including routine and emergency care." %}</p>
-              </div>
+          <div class="col-sm-6">
+            <div class="cf-intro-feature-pill">
+              <h5 class="cf-intro-feature-title">{% trans "Open Daily (7:30am – 7:30pm)" %}</h5>
+              <p class="cf-intro-feature-desc">{% trans "Flexible appointments 7 days a week, including routine and emergency care." %}</p>
             </div>
           </div>
         </div>
 
-        <div class="d-flex flex-wrap gap-3 align-items-center pt-2">
+        <div class="d-flex flex-wrap gap-3 align-items-center">
           <a href="{% url 'main:about' %}" class="cf-btn-primary">
-            {% trans "Read Our Full Story" %}
+            {% trans "Read Our Full Story →" %}
           </a>
           <a href="{% url 'main:doctors' %}" class="cf-btn-outline-primary">
-            {% trans "Meet All Doctors" %}
+            {% trans "Meet All Doctors →" %}
           </a>
         </div>
       </div>
@@ -1081,25 +785,19 @@
     </div>
   </div>
 
-  <!-- Continuous Flow Marquee Track (Right to Left) -->
+  <!-- Continuous Flow Marquee Track -->
   <div class="cf-services-marquee-wrapper">
     <div class="cf-services-track">
-      <!-- Set 1: All Services -->
       {% for service in services %}
       <div class="cf-service-flow-card">
         <div class="cf-sfc-thumb-wrap">
           <span class="cf-sfc-cat-badge">
             {{ service.category_label|default:service.get_category_display }}
           </span>
-          {% if service.get_dynamic_price %}
           <span class="cf-sfc-price-pill">
-            <i class="bi bi-tag-fill me-1"></i>NPR {{ service.get_dynamic_price }}
+            {% if service.get_dynamic_price %}NPR {{ service.get_dynamic_price }}{% else %}{% trans "Consultation" %}{% endif %}
           </span>
-          {% else %}
-          <span class="cf-sfc-price-pill">
-            {% trans "Consultation" %}
-          </span>
-          {% endif %}
+
           {% if service.slug == 'root-canal-treatment' %}
           <img src="{% static 'niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
           {% elif service.slug == 'dental-implants' %}
@@ -1135,42 +833,37 @@
 
           <ul class="cf-sfc-features">
             {% for feature in service.get_features_list|slice:":3" %}
-            <li><span style="color:#0284C7; font-size:1.1rem; line-height:1; margin-right:6px;">•</span> <span>{{ feature }}</span></li>
+            <li><span class="text-primary me-2">•</span> <span>{{ feature }}</span></li>
             {% empty %}
-            <li><span style="color:#0284C7; font-size:1.1rem; line-height:1; margin-right:6px;">•</span> <span>{% trans "Painless Anesthesia Protocol" %}</span></li>
-            <li><span style="color:#0284C7; font-size:1.1rem; line-height:1; margin-right:6px;">•</span> <span>{% trans "Class-B Sterile Equipment" %}</span></li>
-            <li><span style="color:#0284C7; font-size:1.1rem; line-height:1; margin-right:6px;">•</span> <span>{% trans "Digital Diagnosis & Planning" %}</span></li>
+            <li><span class="text-primary me-2">•</span> <span>{% trans "Painless Anesthesia Protocol" %}</span></li>
+            <li><span class="text-primary me-2">•</span> <span>{% trans "Class-B Sterile Equipment" %}</span></li>
+            <li><span class="text-primary me-2">•</span> <span>{% trans "Digital Diagnosis & Planning" %}</span></li>
             {% endfor %}
           </ul>
 
           <div class="cf-sfc-actions">
-            <a href="#appointment" class="cf-sfc-btn-book">
-              <i class="bi bi-calendar-check-fill"></i> {% trans "Book Slot" %}
+            <a href="{% url 'appointments:book' %}" class="cf-sfc-btn-book">
+              {% trans "Book Slot →" %}
             </a>
             <a href="{% url 'main:service_detail' service.slug %}" class="cf-sfc-btn-detail">
-              <span>{% trans "Details" %}</span>
+              {% trans "Details" %}
             </a>
           </div>
         </div>
       </div>
       {% endfor %}
 
-      <!-- Set 2: Seamless Infinite Duplicate -->
+      <!-- Seamless Loop Duplicate -->
       {% for service in services %}
       <div class="cf-service-flow-card">
         <div class="cf-sfc-thumb-wrap">
           <span class="cf-sfc-cat-badge">
             {{ service.category_label|default:service.get_category_display }}
           </span>
-          {% if service.get_dynamic_price %}
           <span class="cf-sfc-price-pill">
-            <i class="bi bi-tag-fill me-1"></i>NPR {{ service.get_dynamic_price }}
+            {% if service.get_dynamic_price %}NPR {{ service.get_dynamic_price }}{% else %}{% trans "Consultation" %}{% endif %}
           </span>
-          {% else %}
-          <span class="cf-sfc-price-pill">
-            {% trans "Consultation" %}
-          </span>
-          {% endif %}
+
           {% if service.slug == 'root-canal-treatment' %}
           <img src="{% static 'niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp' %}" class="cf-sfc-thumb" alt="{{ service.title }}" loading="lazy">
           {% elif service.slug == 'dental-implants' %}
@@ -1206,20 +899,20 @@
 
           <ul class="cf-sfc-features">
             {% for feature in service.get_features_list|slice:":3" %}
-            <li><span style="color:#0284C7; font-size:1.1rem; line-height:1; margin-right:6px;">•</span> <span>{{ feature }}</span></li>
+            <li><span class="text-primary me-2">•</span> <span>{{ feature }}</span></li>
             {% empty %}
-            <li><span style="color:#0284C7; font-size:1.1rem; line-height:1; margin-right:6px;">•</span> <span>{% trans "Painless Anesthesia Protocol" %}</span></li>
-            <li><span style="color:#0284C7; font-size:1.1rem; line-height:1; margin-right:6px;">•</span> <span>{% trans "Class-B Sterile Equipment" %}</span></li>
-            <li><span style="color:#0284C7; font-size:1.1rem; line-height:1; margin-right:6px;">•</span> <span>{% trans "Digital Diagnosis & Planning" %}</span></li>
+            <li><span class="text-primary me-2">•</span> <span>{% trans "Painless Anesthesia Protocol" %}</span></li>
+            <li><span class="text-primary me-2">•</span> <span>{% trans "Class-B Sterile Equipment" %}</span></li>
+            <li><span class="text-primary me-2">•</span> <span>{% trans "Digital Diagnosis & Planning" %}</span></li>
             {% endfor %}
           </ul>
 
           <div class="cf-sfc-actions">
-            <a href="#appointment" class="cf-sfc-btn-book">
-              <i class="bi bi-calendar-check-fill"></i> {% trans "Book Slot" %}
+            <a href="{% url 'appointments:book' %}" class="cf-sfc-btn-book">
+              {% trans "Book Slot →" %}
             </a>
             <a href="{% url 'main:service_detail' service.slug %}" class="cf-sfc-btn-detail">
-              <span>{% trans "Details" %}</span>
+              {% trans "Details" %}
             </a>
           </div>
         </div>
@@ -1228,13 +921,13 @@
     </div>
   </div>
 
-  <!-- 4B. ALL 11 PROCEDURES GRID -->
-  <div class="container mt-5 pt-5 border-top" style="border-color: #E2E8F0 !important;">
+  <!-- ALL 11 PROCEDURES GRID -->
+  <div class="container mt-5 pt-4 border-top" style="border-color: #E2E8F0 !important;">
     <div class="text-center mb-5">
       <div class="cf-eyebrow-badge justify-content-center mb-2">
         {% trans "ALL 11 SPECIALIZED PROCEDURES" %}
       </div>
-      <h3 class="cf-section-title mb-2" style="font-size: 2rem;">
+      <h3 class="cf-section-title mb-2">
         {% trans "Explore All Clinical Treatments" %}
       </h3>
       <p class="cf-section-subtitle">
@@ -1252,18 +945,17 @@
 
     <div class="text-center mt-5">
       <a href="{% url 'main:services_list' %}" class="cf-btn-primary px-5 py-3 shadow">
-        {% trans "View Complete Treatment Directory & Packages" %}
+        {% trans "View Complete Treatment Directory & Packages →" %}
       </a>
     </div>
   </div>
 </section>
 
-<!-- 5. WHY PATIENTS CHOOSE Niko Dental -->
+<!-- 5. WHY PATIENTS TRUST NIKO DENTAL (CLEAN NUMBERED PILLARS) -->
 <section class="section-py bg-white">
   <div class="container">
     <div class="text-center mb-5">
-      <div class="cf-eyebrow-badge
-       justify-content-center mb-2">
+      <div class="cf-eyebrow-badge justify-content-center mb-2">
         {% trans "THE NIKO DENTAL STANDARD" %}
       </div>
       <h2 class="cf-section-title">
@@ -1277,8 +969,7 @@
     <div class="row g-4">
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-          
-         
+          <span class="cf-pillar-num">01</span>
           <h3 class="cf-pillar-title">{% trans "Senior Specialist Team" %}</h3>
           <p class="cf-pillar-text">{% trans "Treatments led by Niko Dental Specialist Team and NMC-certified specialists with extensive clinical experience in endodontics, prosthodontics, and implantology." %}</p>
         </div>
@@ -1286,7 +977,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-          
+          <span class="cf-pillar-num">02</span>
           <h3 class="cf-pillar-title">{% trans "Modern Digital Technology" %}</h3>
           <p class="cf-pillar-text">{% trans "Equipped with digital RVG sensors, ultrasonic scaling units, apex locators, and rotary endodontic systems for pinpoint treatment accuracy." %}</p>
         </div>
@@ -1294,7 +985,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-         
+          <span class="cf-pillar-num">03</span>
           <h3 class="cf-pillar-title">{% trans "Zero Dental Anxiety" %}</h3>
           <p class="cf-pillar-text">{% trans "We specialize in gentle, pain-free techniques and clear patient communication to make every visit calm and stress-free." %}</p>
         </div>
@@ -1302,7 +993,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-         
+          <span class="cf-pillar-num">04</span>
           <h3 class="cf-pillar-title">{% trans "Hospital-Grade Sterilization" %}</h3>
           <p class="cf-pillar-text">{% trans "Strict 6-step infection control using Class-B autoclaves, ultrasonic cleaning, and individual sterile packaging for every patient." %}</p>
         </div>
@@ -1310,7 +1001,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-        
+          <span class="cf-pillar-num">05</span>
           <h3 class="cf-pillar-title">{% trans "100% Transparent Fees" %}</h3>
           <p class="cf-pillar-text">{% trans "No hidden costs. Comprehensive written treatment plans and clear cost estimates in NPR and USD before starting any procedure." %}</p>
         </div>
@@ -1318,7 +1009,7 @@
 
       <div class="col-md-6 col-lg-4">
         <div class="cf-pillar-card">
-         
+          <span class="cf-pillar-num">06</span>
           <h3 class="cf-pillar-title">{% trans "Prime Dhangadhi Location" %}</h3>
           <p class="cf-pillar-text">{% trans "Conveniently located at Campus Chowk, Campus Road, Dhangadhi 10900, easily accessible with parking, open 7 days a week from 7:30 AM to 7:30 PM." %}</p>
         </div>
@@ -1356,14 +1047,14 @@
 
     <div class="text-center mt-5">
       <a href="{% url 'main:doctors' %}" class="cf-btn-primary px-5 py-3 shadow">
-        {% trans "View Full Clinical Profiles" %}
+        {% trans "View Full Clinical Profiles →" %}
       </a>
     </div>
   </div>
 </section>
 
 <!-- 7. TRANSPARENT PRICING PREVIEW -->
-<section class="section-py position-relative" style="background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 250, 252, 0.92) 100%), background-size: cover; background-position: center; background-attachment: fixed;">
+<section class="section-py position-relative" style="background: #FFFFFF;">
   <div class="container">
     <div class="text-center mb-5 mx-auto" style="max-width: 760px;">
       <div class="cf-eyebrow-badge justify-content-center mb-2">
@@ -1380,18 +1071,15 @@
     <div class="row justify-content-center">
       <div class="col-lg-9">
         <!-- Currency Switcher -->
-        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mb-4 gap-3 bg-white p-3 rounded-4 shadow-sm border">
-          <div class="d-flex align-items-center gap-2">
-          
-            <span class="fw-bold text-dark">{% trans "Standard Treatment Fees" %}</span>
-          </div>
-          <div class="currency-toggle bg-light border rounded-pill p-1 d-inline-flex align-items-center">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mb-4 gap-3 bg-light p-3 rounded-4 border">
+          <span class="fw-bold text-dark">{% trans "Standard Treatment Fees" %}</span>
+          <div class="currency-toggle bg-white border rounded-pill p-1 d-inline-flex align-items-center shadow-sm">
             <button class="btn btn-sm rounded-pill px-4 py-2 fw-bold" id="btn-npr" style="color: #081C33; background: #E2E8F0; transition: all 0.3s;">NPR (रु)</button>
             <button class="btn btn-sm rounded-pill px-4 py-2 fw-bold text-muted" id="btn-usd" style="background: transparent; transition: all 0.3s;">USD ($)</button>
           </div>
         </div>
 
-        <div class="price-list-container shadow-lg border-0 rounded-4 mb-4 bg-white overflow-hidden">
+        <div class="price-list-container shadow-sm border rounded-4 mb-4 bg-white overflow-hidden">
           <table class="table price-list-table mb-0">
             <tbody>
               {% for cat in pricing_categories|slice:":3" %}
@@ -1418,7 +1106,7 @@
 
         <div class="text-center mt-4">
           <a href="{% url 'main:pricing' %}" class="cf-btn-primary px-5 py-3 shadow">
-            {% trans "View Complete Price List & Tourism Packages" %}
+            {% trans "View Complete Price List & Tourism Packages →" %}
           </a>
         </div>
       </div>
@@ -1428,7 +1116,7 @@
 
 <!-- 8. MEDIA & PATIENT EDUCATION VIDEOS -->
 {% if latest_videos %}
-<section class="section-py bg-white" id="videos">
+<section class="section-py" style="background: #F8FAFC;" id="videos">
   <div class="container">
     <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-5 gap-3">
       <div>
@@ -1440,7 +1128,7 @@
       </div>
       <div>
         <a href="{% url 'media_center:video_list' %}" class="cf-btn-outline-primary">
-          {% trans "Explore All Videos" %}
+          {% trans "Explore All Videos →" %}
         </a>
       </div>
     </div>
@@ -1448,28 +1136,26 @@
     <div class="row g-4 justify-content-center row-cols-1 row-cols-md-2 row-cols-lg-3" id="cfHomeVideosGrid">
       {% for video in latest_videos %}
       <div class="col {% if forloop.counter > 6 %}cf-extra-home-video d-none{% endif %}">
-        <a href="{% url 'media_center:video_detail' video.slug %}" class="cf-video-card" style="text-decoration: none;">
+        <a href="{% url 'media_center:video_detail' video.slug %}" class="cf-video-card">
           <div class="cf-video-thumb-wrap">
             {% if video.platform == 'youtube' %}
-            <span class="cf-platform-pill youtube"><i class="bi bi-youtube me-1"></i> YouTube</span>
+            <span class="cf-video-platform-tag">YouTube</span>
             {% elif video.platform == 'instagram' %}
-            <span class="cf-platform-pill instagram"><i class="bi bi-instagram me-1"></i> Instagram</span>
+            <span class="cf-video-platform-tag">Instagram</span>
             {% endif %}
-            <div class="cf-video-play-overlay">
-              <div class="cf-play-btn-circle"><i class="bi bi-play-fill"></i></div>
-            </div>
+
             {% if video.get_thumbnail %}
             <img src="{{ video.get_thumbnail }}" class="cf-video-thumb" alt="{{ video.title }}" loading="lazy">
             {% else %}
-            <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white-50"><i class="bi bi-camera-video fs-1"></i></div>
+            <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white-50 small">Video Preview</div>
             {% endif %}
           </div>
           <div class="cf-video-content">
             <h3 class="cf-video-title">{{ video.title }}</h3>
-            <p class="cf-video-desc">{{ video.short_description|default:"Patient educational video guide from Niko Dental." }}</p>
+            <p class="cf-video-desc text-muted small mb-3">{{ video.short_description|default:"Patient educational video guide from Niko Dental." }}</p>
             <div class="cf-video-footer">
-              <span class="cf-watch-link"><i class="bi bi-play-circle-fill"></i> {% trans "Watch Video" %}</span>
-              <span class="cf-video-date">{{ video.published_date|date:"M d, Y" }}</span>
+              <span class="text-primary fw-bold">{% trans "Watch Video →" %}</span>
+              <span class="text-muted">{{ video.published_date|date:"M d, Y" }}</span>
             </div>
           </div>
         </a>
@@ -1480,7 +1166,7 @@
     {% if latest_videos|length > 6 %}
     <div class="text-center mt-5" id="cfVideoLoadMoreWrap">
       <button type="button" class="cf-btn-outline-primary shadow-sm" id="cfBtnLoadMoreVideos" onclick="toggleMoreHomeVideos()">
-         {% trans "View More Videos" %}
+         {% trans "View More Videos →" %}
       </button>
     </div>
     {% endif %}
@@ -1489,7 +1175,7 @@
 {% endif %}
 
 <!-- 9. INTERACTIVE GALLERY & SMILE TRANSFORMATIONS -->
-<section class="section-py" style="background: #F8FAFC;">
+<section class="section-py bg-white">
   <div class="container">
     <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-5 gap-4">
       <div>
@@ -1500,7 +1186,7 @@
         <p class="cf-section-subtitle mb-0">{% trans "Explore our state-of-the-art clinic spaces and before/after smile makeovers." %}</p>
       </div>
 
-      <div class="gallery-tabs p-2 rounded-pill d-inline-flex bg-white border shadow-sm">
+      <div class="gallery-tabs p-2 rounded-pill d-inline-flex bg-light border shadow-sm">
         <button class="btn rounded-pill px-4 py-2 fw-bold active-tab" data-target="#clinic-images-pane" style="background: #0284C7; color: #fff;">
           {% trans "Clinic Spaces" %}
         </button>
@@ -1521,8 +1207,8 @@
   </div>
 </section>
 
-<!-- 11. LATEST DENTAL HEALTH ARTICLES -->
-<section class="section-py" style="background: #FFFFFF;">
+<!-- 10. LATEST DENTAL HEALTH ARTICLES -->
+<section class="section-py" style="background: #F8FAFC;">
   <div class="container">
     <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-5 gap-3">
       <div>
@@ -1534,7 +1220,7 @@
       </div>
       <div>
         <a href="{% url 'blogs:blog_list' %}" class="cf-btn-outline-primary">
-          {% trans "View All Articles" %}
+          {% trans "View All Articles →" %}
         </a>
       </div>
     </div>
@@ -1545,21 +1231,21 @@
         <div class="cf-card-hover bg-white rounded-4 overflow-hidden border h-100 d-flex flex-column shadow-sm">
           <a href="{% url 'blogs:post_detail' post.slug %}">
             {% if post.featured_image %}
-            <img loading="lazy" src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="w-100" style="height: 220px; object-fit: cover;">
+            <img loading="lazy" src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="w-100" style="height: 210px; object-fit: cover;">
             {% else %}
-            <img loading="lazy" src="{% static 'niko-gallery/dental-clinic-waiting-area-dhangadhi.webp' %}" alt="{{ post.title }}" class="w-100" style="height: 220px; object-fit: cover;">
+            <img loading="lazy" src="{% static 'niko-gallery/dental-clinic-waiting-area-dhangadhi.webp' %}" alt="{{ post.title }}" class="w-100" style="height: 210px; object-fit: cover;">
             {% endif %}
           </a>
-          <div class="p-4 d-flex flex-column flex-grow-1" style="background: linear-gradient(180deg, #F0F7FF 0%, #EBF4FC 100%); border-top: 1px solid #E2E8F0;">
-            <span class="badge bg-white text-primary border border-primary border-opacity-25 px-3 py-1 rounded-pill fw-bold text-uppercase align-self-start mb-2" style="font-size: 0.72rem; box-shadow: 0 1px 4px rgba(2, 132, 199, 0.08);">
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <span class="badge bg-light text-primary border px-3 py-1 rounded-pill fw-bold text-uppercase align-self-start mb-2" style="font-size: 0.72rem;">
               {{ post.category.name }}
             </span>
-            <a href="{% url 'blogs:post_detail' post.slug %}" class="d-block text-dark fw-bold fs-5 mb-2 text-decoration-none" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); color: #0B2545 !important;">
+            <a href="{% url 'blogs:post_detail' post.slug %}" class="d-block text-dark fw-bold fs-5 mb-2 text-decoration-none" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); color: #0B1E36 !important;">
               {{ post.title }}
             </a>
-            <p class="small mb-4 flex-grow-1" style="color: #475569 !important; line-height: 1.6;">{{ post.excerpt|truncatewords:15 }}</p>
-            <a href="{% url 'blogs:post_detail' post.slug %}" class="text-primary fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #0284C7 !important;">
-              <span>{% trans "Read Article" %}</span>
+            <p class="small mb-3 flex-grow-1 text-muted" style="line-height: 1.6;">{{ post.excerpt|truncatewords:15 }}</p>
+            <a href="{% url 'blogs:post_detail' post.slug %}" class="text-primary fw-bold text-decoration-none small">
+              {% trans "Read Article →" %}
             </a>
           </div>
         </div>
@@ -1573,28 +1259,24 @@
   </div>
 </section>
 
-<!-- 12. EXACT SAME SPLIT-SCREEN APPOINTMENT WORKSTATION AS BOOK.HTML -->
+<!-- 11. SPLIT-SCREEN APPOINTMENT WORKSTATION -->
 <div id="appointment">
   {% include 'components/split_screen_appointment_funnel.html' %}
-
-
 </div>
 
-<!-- 13. DYNAMIC LOCAL SEO FAQS -->
- 
+<!-- 12. DYNAMIC LOCAL SEO FAQS -->
 <div class="container py-4">
   {% render_seo_faqs 'local-seo' %}
 </div>
 
-
-<!-- 15. PATIENT STORIES & REVIEWS (UNIFIED MASTER SOCIAL PROOF - AT LAST OF HOMEPAGE) -->
+<!-- 13. PATIENT STORIES & REVIEWS -->
 {% include 'components/patient_stories_reviews.html' %}
 
-<!-- LIGHTBOX -->
+<!-- LIGHTBOX (CLEAN UNICODE CONTROLS) -->
 <div class="nd-lightbox" id="ndLightbox" role="dialog" aria-modal="true">
-  <button class="lb-close" id="lbClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-  <button class="lb-prev" id="lbPrev" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
-  <button class="lb-next" id="lbNext" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <button class="lb-next" id="lbNext" aria-label="Next">&#8250;</button>
   <img loading="lazy" id="lbImg" src="" alt="">
   <div class="lb-caption" id="lbCaption"></div>
 </div>
@@ -1647,9 +1329,9 @@
       });
 
       if (isHidden) {
-        btn.innerHTML = '<i class="bi bi-chevron-up me-2"></i> {% trans "Show Less Photos" %}';
+        btn.innerHTML = '{% trans "Show Less Photos" %}';
       } else {
-        btn.innerHTML = '<i class="bi bi-images me-2"></i> {% trans "View More Clinic Photos" %}';
+        btn.innerHTML = '{% trans "View More Clinic Photos →" %}';
       }
     };
 
@@ -1782,7 +1464,7 @@
     if (wrap) {
       wrap.innerHTML = `
         <a href="{% url 'media_center:video_list' %}" class="cf-btn-primary px-4 py-2.5 shadow-sm">
-          <span>{% trans "Explore Complete Video Library" %}</span>
+          <span>{% trans "Explore Complete Video Library →" %}</span>
         </a>
       `;
     }
