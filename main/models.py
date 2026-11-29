@@ -225,18 +225,41 @@ class PricingCategory(models.Model):
         return self.name
 
 class PricingItem(models.Model):
-    category = models.ForeignKey(PricingCategory, on_delete=models.CASCADE, related_name='items')
-    name = models.CharField(max_length=200)
-    price = models.CharField(max_length=100, help_text="e.g. 1,000 - 2,500")
-    order = models.PositiveSmallIntegerField(default=0)
+    category = models.ForeignKey(PricingCategory, on_delete=models.SET_NULL, null=True, blank=True, related_name='items')
+    name = models.CharField(max_length=200, verbose_name="Service / Procedure Name")
+    price = models.CharField(max_length=100, help_text="e.g. 500 or 1,000 - 2,500 (NPR)")
+    price_usd = models.CharField(max_length=100, blank=True, help_text="e.g. $4 or $8 - $19 (Optional: auto-calculated if left blank)")
+    order = models.PositiveSmallIntegerField(default=0, help_text="Display order (S.N.)")
+    is_active = models.BooleanField(default=True)
     
     class Meta:
-        ordering = ['order', 'name']
-        verbose_name = "Pricing Item"
-        verbose_name_plural = "Pricing Items"
+        ordering = ['order', 'id']
+        verbose_name = "Price List Item"
+        verbose_name_plural = "Price List Items"
 
     def __str__(self):
-        return self.name
+        return f"{self.name} - NPR {self.price}"
+
+    def get_usd_price(self):
+        if self.price_usd and self.price_usd.strip():
+            val = self.price_usd.strip()
+            return val if val.startswith('$') else f"${val}"
+        import re
+        try:
+            parts = re.findall(r'[\d,]+', self.price or '')
+            if len(parts) == 1:
+                npr = float(parts[0].replace(',', ''))
+                usd = round(npr / 134)
+                return f"${usd if usd > 0 else 1}"
+            elif len(parts) >= 2:
+                npr1 = float(parts[0].replace(',', ''))
+                npr2 = float(parts[1].replace(',', ''))
+                usd1 = round(npr1 / 134)
+                usd2 = round(npr2 / 134)
+                return f"${usd1} - ${usd2}"
+        except Exception:
+            pass
+        return ""
 
 from django.utils import timezone
 

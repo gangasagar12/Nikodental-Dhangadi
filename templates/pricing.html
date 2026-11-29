@@ -139,39 +139,42 @@
     <div class="row justify-content-center">
       <div class="col-lg-10">
         
-        <!-- Header & Currency Toggle -->
-        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mb-4 gap-3">
-          <div>
-            <h2 class="cf-section-title mb-1" style="font-size: 1.85rem;">{% trans "Complete Fee Schedule" %}</h2>
-            <p class="text-muted small mb-0">{% trans "Switch currency for international estimation" %}</p>
-          </div>
-          
-          <div class="cf-currency-switch-box">
-            <button class="cf-curr-btn active" id="btn-npr">NPR (रु)</button>
-            <button class="cf-curr-btn" id="btn-usd">USD ($)</button>
-          </div>
+        <!-- Header -->
+        <div class="text-center mb-4">
+          <h2 class="cf-section-title mb-1" style="font-size: 1.85rem;">{% trans "Complete Fee Schedule" %}</h2>
+          <p class="text-muted small mb-0">{% trans "Transparent and itemized treatment fees displayed in NPR and estimated USD ($)" %}</p>
         </div>
         
-        <!-- Price List Table -->
-        <div class="price-list-container">
-          <table class="table price-list-table">
+        <!-- Price List Table (Matches Image 2 reference with $ and NPR prices shown together) -->
+        <div class="price-list-container shadow-sm">
+          <table class="table price-list-table mb-0">
+            <thead>
+              <tr>
+                <th class="num-col ps-4">S.N.</th>
+                <th class="treatment-col">{% trans "Service" %}</th>
+                <th class="price-col-npr text-end">{% trans "Price (NPR)" %}</th>
+                <th class="price-col-usd text-end pe-4">{% trans "Price ($ USD)" %}</th>
+              </tr>
+            </thead>
             <tbody>
-              {% for category in categories %}
-              <tr class="section-header">
-                <td colspan="3">
-                  <i class="bi bi-folder-fill me-2 opacity-75"></i>{% if request.LANGUAGE_CODE == 'ne' and category.name_ne %}{{ category.name_ne }}{% else %}{{ category.name }}{% endif %}
+              {% for item in pricing_items %}
+              <tr>
+                <td class="num-col ps-4">{{ forloop.counter }}</td>
+                <td class="treatment-col">
+                  {% if request.LANGUAGE_CODE == 'ne' and item.name_ne %}{{ item.name_ne }}{% else %}{{ item.name }}{% endif %}
+                </td>
+                <td class="price-col-npr text-end">
+                  {{ item.price }}
+                </td>
+                <td class="price-col-usd text-end pe-4">
+                  {{ item.get_usd_price }}
                 </td>
               </tr>
-              {% for item in category.items.all %}
-              <tr>
-                <td class="num-col">{{ forloop.counter }}</td>
-                <td class="treatment-col">{% if request.LANGUAGE_CODE == 'ne' and item.name_ne %}{{ item.name_ne }}{% else %}{{ item.name }}{% endif %}</td>
-                <td class="price-col fw-bold" data-raw-price="{{ item.price }}"><span class="price-display">{{ item.price }}</span></td>
-              </tr>
-              {% endfor %}
               {% empty %}
               <tr>
-                <td colspan="3" class="text-center py-5 text-muted">{% trans "No pricing information available at the moment." %}</td>
+                <td colspan="4" class="text-center py-5 text-muted">
+                  {% trans "No pricing information available at the moment." %}
+                </td>
               </tr>
               {% endfor %}
             </tbody>

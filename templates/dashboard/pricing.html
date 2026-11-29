@@ -5,78 +5,78 @@
 <div class="cf-dash-card">
   <div class="cf-dash-card-header flex-wrap gap-3">
     <div>
-      <h3 class="cf-card-title"> Procedure Pricing & Categories</h3>
-      <p class="small text-muted mb-0">Manage treatment rate sheets and transparent pricing displayed on the website.</p>
+      <h3 class="cf-card-title mb-1">Treatment Fees &amp; Price List</h3>
+      <p class="small text-muted mb-0">Manage all dental treatment fees and procedure rates displayed on the website.</p>
     </div>
     <div class="d-flex gap-2">
-      <a href="{% url 'dashboard:pricing_category_create' %}" class="btn btn-light border btn-sm rounded-pill px-3">
-         Add Category
-      </a>
-      <a href="{% url 'dashboard:pricing_item_create' %}" class="btn btn-cf-primary btn-sm rounded-pill px-3">
-         Add Procedure Item
+      <a href="{% url 'dashboard:pricing_item_create' %}" class="btn btn-cf-primary btn-sm rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm">
+        <span>+ Add Price Item</span>
       </a>
     </div>
   </div>
 
-  <div class="row g-4">
-    {% for cat in categories %}
-    <div class="col-lg-6">
-      <div class="card border rounded-4 shadow-sm h-100 bg-white">
-        <div class="card-header bg-light d-flex align-items-center justify-content-between py-3 rounded-top-4">
-          <div class="d-flex align-items-center gap-2">
-            <h5 class="fw-bold text-dark mb-0">{{ cat.name }}</h5>
-          </div>
-          <div class="d-flex gap-1.5 align-items-center">
-            <a href="{% url 'dashboard:pricing_item_create' %}?category={{ cat.id }}" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1 fw-semibold d-inline-flex align-items-center gap-1" title="Add item to this category">
-              <i class="bi bi-plus-lg"></i>
-              <span>Item</span>
-            </a>
-            <a href="{% url 'dashboard:pricing_category_edit' cat.id %}" class="btn btn-sm btn-light border rounded-pill px-2.5 py-1 fw-semibold text-dark d-inline-flex align-items-center gap-1" title="Edit Category">
-              <i class="bi bi-pencil-square"></i>
-              <span>Edit</span>
-            </a>
-            <a href="{% url 'dashboard:pricing_category_delete' cat.id %}" class="btn btn-sm btn-outline-danger cf-action-icon-btn" onclick="return confirm('Delete category {{ cat.name }} and all its items?');" title="Delete Category" aria-label="Delete">
-              <i class="bi bi-trash3"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="card-body p-0">
-          <ul class="list-group list-group-flush rounded-bottom-4">
-            {% for item in cat.items.all %}
-            <li class="list-group-item d-flex align-items-center justify-content-between py-3 px-3 px-md-4">
-              <div>
-                <span class="fw-semibold text-dark">{{ item.name }}</span>
+  <div class="card border rounded-4 shadow-sm bg-white overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4" style="width: 70px;">S.N.</th>
+            <th>Service / Procedure Name</th>
+            <th style="width: 180px;">Price (NPR)</th>
+            <th style="width: 180px;">Price ($ USD)</th>
+            <th style="width: 100px;">Status</th>
+            <th class="text-end pe-4" style="width: 130px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td class="ps-4 fw-bold text-muted">{{ forloop.counter }}</td>
+            <td>
+              <span class="fw-semibold text-dark">{{ item.name }}</span>
+            </td>
+            <td>
+              <span class="badge bg-light text-primary border fs-6 fw-bold text-nowrap">
+                रु {{ item.price }}
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-light text-success border fs-6 fw-bold text-nowrap">
+                {{ item.get_usd_price }}
+              </span>
+            </td>
+            <td>
+              {% if item.is_active %}
+              <span class="badge bg-success-subtle text-success border border-success border-opacity-25 px-2.5 py-1 rounded-pill">Active</span>
+              {% else %}
+              <span class="badge bg-secondary-subtle text-secondary px-2.5 py-1 rounded-pill">Hidden</span>
+              {% endif %}
+            </td>
+            <td class="text-end pe-4">
+              <div class="d-inline-flex gap-1.5 align-items-center">
+                <a href="{% url 'dashboard:pricing_item_edit' item.id %}" class="btn btn-sm btn-light border rounded-pill px-2.5 py-1 fw-semibold text-dark d-inline-flex align-items-center gap-1" title="Edit Item">
+                  <span>Edit</span>
+                </a>
+                <a href="{% url 'dashboard:pricing_item_delete' item.id %}" class="btn btn-sm btn-outline-danger cf-action-icon-btn" onclick="return confirm('Delete {{ item.name }}?');" title="Delete Item" aria-label="Delete">
+                  <span>&times;</span>
+                </a>
               </div>
-              <div class="d-flex align-items-center gap-2 gap-md-3">
-                <span class="badge bg-light text-success border fs-6 fw-bold text-nowrap">NPR {{ item.price }}</span>
-                <div class="d-flex gap-1.5 align-items-center">
-                  <a href="{% url 'dashboard:pricing_item_edit' item.id %}" class="btn btn-sm btn-light border rounded-pill px-2.5 py-1 fw-semibold text-dark d-inline-flex align-items-center gap-1" title="Edit Item">
-                    <i class="bi bi-pencil-square"></i>
-                    <span>Edit</span>
-                  </a>
-                  <a href="{% url 'dashboard:pricing_item_delete' item.id %}" class="btn btn-sm btn-outline-danger cf-action-icon-btn" onclick="return confirm('Delete {{ item.name }}?');" title="Delete Item" aria-label="Delete">
-                    <i class="bi bi-trash3"></i>
-                  </a>
-                </div>
-              </div>
-            </li>
-            {% empty %}
-            <li class="list-group-item text-center py-4 text-muted small">
-              No procedure items in this category yet.
-            </li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center py-5 text-muted">
+              <h5>No Price List Items Found</h5>
+              <p class="small mb-3">Click "+ Add Price Item" above to add your first treatment rate.</p>
+              <a href="{% url 'dashboard:pricing_item_create' %}" class="btn btn-cf-primary btn-sm rounded-pill px-4 py-2">
+                + Add Price Item
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
-    {% empty %}
-    <div class="col-12 text-center py-5 text-muted">
-      
-      <h5>No Pricing Categories Found</h5>
-      <p class="small mb-0">Create categories like 'Preventive Care', 'Cosmetic', or 'Implants' to add pricing items.</p>
-    </div>
-    {% endfor %}
   </div>
 </div>
 {% endblock %}

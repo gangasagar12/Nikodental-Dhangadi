@@ -18,7 +18,7 @@ from media_center.models import Video
 
 from blogs.models import Category, Post
 from .forms import (
-    AppointmentForm, ServiceForm, DoctorForm, PricingCategoryForm,
+    AppointmentForm, ServiceForm, DoctorForm,
     PricingItemForm, SpecialOfferForm, TestimonialForm, VideoForm, SiteSettingsForm,
     HeroSlideForm, ClinicGalleryForm, BlogPostForm, BlogCategoryForm
 )
@@ -502,84 +502,46 @@ def doctor_delete(request, pk):
     return redirect('dashboard:doctors')
 
 
-# ── Pricing Management ────────────────────────────────────────────────────────
+# ── Pricing Management (Simple Master Price List) ───────────────────────────
 
 @user_passes_test(is_staff_user, login_url='/dashboard/login/')
 def pricing_list(request):
-    categories = PricingCategory.objects.prefetch_related('items').order_by('order', 'name')
+    items = PricingItem.objects.all().order_by('order', 'id')
     return render(request, 'dashboard/pricing.html', {
-        'title': 'Pricing Categories & Procedure Rates',
+        'title': 'Treatment Fees & Price List',
         'active_page': 'pricing',
-        'categories': categories,
+        'items': items,
     })
 
 
 @user_passes_test(is_staff_user, login_url='/dashboard/login/')
 def pricing_category_create(request):
-    if request.method == 'POST':
-        form = PricingCategoryForm(request.POST)
-        if form.is_valid():
-            cat = form.save()
-            messages.success(request, f"Pricing category '{cat.name}' created.")
-            return redirect('dashboard:pricing')
-    else:
-        form = PricingCategoryForm()
-
-    return render(request, 'dashboard/form_generic.html', {
-        'title': 'Add Pricing Category',
-        'active_page': 'pricing',
-        'form': form,
-        'back_url': 'dashboard:pricing',
-    })
+    return redirect('dashboard:pricing_item_create')
 
 
 @user_passes_test(is_staff_user, login_url='/dashboard/login/')
 def pricing_category_edit(request, pk):
-    cat = get_object_or_404(PricingCategory, pk=pk)
-    if request.method == 'POST':
-        form = PricingCategoryForm(request.POST, instance=cat)
-        if form.is_valid():
-            form.save()
-            messages.success(request, f"Category '{cat.name}' updated.")
-            return redirect('dashboard:pricing')
-    else:
-        form = PricingCategoryForm(instance=cat)
-
-    return render(request, 'dashboard/form_generic.html', {
-        'title': f"Edit Category: {cat.name}",
-        'active_page': 'pricing',
-        'form': form,
-        'back_url': 'dashboard:pricing',
-    })
+    return redirect('dashboard:pricing')
 
 
 @user_passes_test(is_staff_user, login_url='/dashboard/login/')
 def pricing_category_delete(request, pk):
-    cat = get_object_or_404(PricingCategory, pk=pk)
-    name = cat.name
-    cat.delete()
-    messages.success(request, f"Category '{name}' deleted.")
     return redirect('dashboard:pricing')
 
 
 @user_passes_test(is_staff_user, login_url='/dashboard/login/')
 def pricing_item_create(request):
-    category_id = request.GET.get('category')
-    initial = {}
-    if category_id:
-        initial['category'] = category_id
-
     if request.method == 'POST':
         form = PricingItemForm(request.POST)
         if form.is_valid():
             item = form.save()
-            messages.success(request, f"Item '{item.name}' added.")
+            messages.success(request, f"Price list item '{item.name}' added successfully.")
             return redirect('dashboard:pricing')
     else:
-        form = PricingItemForm(initial=initial)
+        form = PricingItemForm()
 
     return render(request, 'dashboard/form_generic.html', {
-        'title': 'Add Procedure / Pricing Item',
+        'title': 'Add Price List Item',
         'active_page': 'pricing',
         'form': form,
         'back_url': 'dashboard:pricing',
@@ -593,13 +555,13 @@ def pricing_item_edit(request, pk):
         form = PricingItemForm(request.POST, instance=item)
         if form.is_valid():
             form.save()
-            messages.success(request, f"Item '{item.name}' updated.")
+            messages.success(request, f"Price item '{item.name}' updated.")
             return redirect('dashboard:pricing')
     else:
         form = PricingItemForm(instance=item)
 
     return render(request, 'dashboard/form_generic.html', {
-        'title': f"Edit Item: {item.name}",
+        'title': f"Edit Price Item: {item.name}",
         'active_page': 'pricing',
         'form': form,
         'back_url': 'dashboard:pricing',

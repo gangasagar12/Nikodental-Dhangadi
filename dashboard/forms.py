@@ -73,16 +73,17 @@ class DoctorForm(BootstrapFormMixin, forms.ModelForm):
         return name
 
 
-class PricingCategoryForm(BootstrapFormMixin, forms.ModelForm):
-    class Meta:
-        model = PricingCategory
-        fields = ['name', 'order']
-
-
 class PricingItemForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = PricingItem
-        fields = ['category', 'name', 'price', 'order']
+        fields = ['name', 'price', 'price_usd', 'order', 'is_active']
+        labels = {
+            'name': 'Service / Procedure Name',
+            'price': 'Price in NPR (e.g. 500 or 1,000 - 2,500)',
+            'price_usd': 'Price in USD ($) (Optional: calculated automatically if empty)',
+            'order': 'Display Order / S.N.',
+            'is_active': 'Active in Price List',
+        }
 
 
 class SpecialOfferForm(BootstrapFormMixin, forms.ModelForm):

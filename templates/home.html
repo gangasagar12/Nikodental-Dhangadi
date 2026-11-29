@@ -1376,38 +1376,36 @@
 
     <div class="row justify-content-center">
       <div class="col-lg-9">
-        <!-- Currency Switcher -->
-        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mb-4 gap-3 bg-white p-3 rounded-4 shadow-sm border">
-          <div class="d-flex align-items-center gap-2">
-          
-            <span class="fw-bold text-dark">{% trans "Standard Treatment Fees" %}</span>
-          </div>
-          <div class="currency-toggle bg-light border rounded-pill p-1 d-inline-flex align-items-center">
-            <button class="btn btn-sm rounded-pill px-4 py-2 fw-bold" id="btn-npr" style="color: #081C33; background: #E2E8F0; transition: all 0.3s;">NPR (रु)</button>
-            <button class="btn btn-sm rounded-pill px-4 py-2 fw-bold text-muted" id="btn-usd" style="background: transparent; transition: all 0.3s;">USD ($)</button>
-          </div>
-        </div>
-
-        <div class="price-list-container shadow-lg border-0 rounded-4 mb-4 bg-white overflow-hidden">
+        <div class="price-list-container shadow-sm border rounded-4 mb-4 bg-white overflow-hidden">
           <table class="table price-list-table mb-0">
-            <tbody>
-              {% for cat in pricing_categories|slice:":3" %}
-              <tr class="section-header" style="background: #081C33; color: #FFFFFF;">
-                <td colspan="3" class="py-3 px-4 fw-bold">
-                  {{ cat.name }}
-                </td>
-              </tr>
-              {% for item in cat.items.all %}
+            <thead>
               <tr>
-                <td class="num-col px-4 py-3 text-muted">{{ forloop.counter }}</td>
-                <td class="treatment-col py-3">
+                <th class="num-col ps-4">S.N.</th>
+                <th class="treatment-col">{% trans "Service" %}</th>
+                <th class="price-col-npr text-end">{% trans "Price (NPR)" %}</th>
+                <th class="price-col-usd text-end pe-4">{% trans "Price ($ USD)" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in pricing_items|slice:":8" %}
+              <tr>
+                <td class="num-col ps-4">{{ forloop.counter }}</td>
+                <td class="treatment-col">
                   <strong>{% if request.LANGUAGE_CODE == 'ne' and item.name_ne %}{{ item.name_ne }}{% else %}{{ item.name }}{% endif %}</strong>
                 </td>
-                <td class="price-col fw-bold text-primary py-3" data-raw-price="{{ item.price }}">
-                  <span class="price-display">{{ item.price }}</span>
+                <td class="price-col-npr text-end">
+                  {{ item.price }}
+                </td>
+                <td class="price-col-usd text-end pe-4">
+                  {{ item.get_usd_price }}
                 </td>
               </tr>
-              {% endfor %}
+              {% empty %}
+              <tr>
+                <td colspan="4" class="text-center py-5 text-muted">
+                  {% trans "No pricing information available at the moment." %}
+                </td>
+              </tr>
               {% endfor %}
             </tbody>
           </table>

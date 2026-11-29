@@ -1,112 +1,98 @@
 /* ==========================================================================
-   Niko Dental and Health Care - Pricing Table Styles
+   Niko Dental and Health Care - Modern Master Price List Table Styles
    ========================================================================== */
 
 .price-list-container {
   background: #ffffff;
-  border: 1px solid var(--cf-border, #E2E8F0);
-  border-radius: var(--cf-radius-lg, 16px);
-  box-shadow: 0 10px 30px rgba(11, 37, 69, 0.06);
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(8, 20, 38, 0.06);
   overflow: hidden;
-  transition: all 0.4s ease;
-}
-
-.price-list-container:hover {
-  box-shadow: 0 20px 50px rgba(2, 132, 199, 0.12);
-  border-color: rgba(2, 132, 199, 0.3);
+  transition: all 0.3s ease;
 }
 
 .price-list-table {
   width: 100%;
   margin-bottom: 0;
-  background: transparent;
-  border-collapse: collapse;
+  background: #ffffff;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
-.price-list-table th,
-.price-list-table td {
-  padding: 20px 26px;
+.price-list-table thead tr th {
+  background: #1E2356;
+  color: #FFFFFF;
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.3px;
+  padding: 16px 22px;
+  border: none;
   vertical-align: middle;
-  border-bottom: 1px dashed #E2E8F0;
-  color: #1E293B;
-  font-size: 1rem;
-  transition: background 0.25s ease;
 }
 
-/* Hover effect on regular rows */
-.price-list-table tr:not(.section-header) {
-  transition: all 0.25s ease;
+.price-list-table tbody tr {
+  transition: background 0.2s ease;
+  border-bottom: 1px solid #EDF2F7;
 }
 
-.price-list-table tr:not(.section-header):hover {
-  background: #F0F9FF;
-}
-
-.price-list-table tr:not(.section-header):hover td {
-  color: var(--cf-navy, #0B2545);
-}
-
-.price-list-table tr:last-child td {
+.price-list-table tbody tr:last-child {
   border-bottom: none;
+}
+
+.price-list-table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+.price-list-table tbody td {
+  padding: 18px 22px;
+  vertical-align: middle;
+  border-top: none;
+  border-bottom: 1px solid #EDF2F7;
+  font-size: 0.95rem;
 }
 
 .price-list-table .num-col {
-  width: 70px;
-  color: var(--cf-primary, #0284C7);
-  font-weight: 700;
-  font-family: var(--cf-font-head, 'Outfit', sans-serif);
-  font-size: 1.15rem;
-  letter-spacing: 0.5px;
+  width: 75px;
+  color: #64748B;
+  font-weight: 600;
+  font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
 }
 
 .price-list-table .treatment-col {
-  font-weight: 500;
-  color: #1E293B;
+  font-weight: 600;
+  color: #0F172A;
   font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
 }
 
-.price-list-table .price-col {
-  text-align: right;
-  color: var(--cf-primary, #0284C7);
+.price-list-table .price-col-npr {
   font-weight: 700;
-  font-size: 1.15rem;
+  color: #0F172A;
   font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: 1.02rem;
+  white-space: nowrap;
 }
 
-/* Section Header Rows */
-.price-list-table .section-header td {
-  background: linear-gradient(135deg, #0B2545 0%, #0F325E 100%);
+.price-list-table .price-col-usd {
   font-weight: 700;
-  color: #FFFFFF;
-  font-size: 1.15rem;
-  padding: 20px 26px;
-  border-bottom: none;
+  color: #0D9488;
   font-family: var(--cf-font-head, 'Outfit', sans-serif);
-  position: relative;
+  font-size: 0.98rem;
+  white-space: nowrap;
 }
 
-.price-list-table .section-header td::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 5px;
-  background: var(--cf-primary, #0284C7);
-}
-
-/* Mobile Responsiveness */
+/* Mobile responsive */
 @media (max-width: 768px) {
-  .price-list-table th, .price-list-table td {
-    padding: 14px 12px;
-    font-size: 0.9rem;
+  .price-list-table thead tr th {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+  .price-list-table tbody td {
+    padding: 14px 14px;
+    font-size: 0.88rem;
   }
   .price-list-table .num-col {
-    width: 35px;
-    font-size: 0.95rem;
-  }
-  .price-list-table .section-header td {
-    padding: 16px 12px;
-    font-size: 1rem;
+    width: 45px;
   }
 }

@@ -25,16 +25,19 @@ class DoctorAdmin(ModelAdmin, TranslationAdmin):
     search_fields = ('name', 'designation', 'qualifications', 'nmc_number')
     ordering = ('order', 'name')
 
-class PricingItemInline(TabularInline, TranslationTabularInline):
-    model = PricingItem
-    extra = 1
+@admin.register(PricingItem)
+class PricingItemAdmin(ModelAdmin, TranslationAdmin):
+    list_display = ('order', 'name', 'price', 'get_usd_display', 'is_active')
+    list_display_links = ('name',)
+    list_editable = ('order', 'is_active')
+    list_filter = ('is_active',)
+    search_fields = ('name', 'name_ne', 'price')
+    fields = ('name', 'price', 'price_usd', 'order', 'is_active')
+    ordering = ('order', 'id')
 
-@admin.register(PricingCategory)
-class PricingCategoryAdmin(ModelAdmin, TranslationAdmin):
-    list_display = ('name', 'order')
-    list_editable = ('order',)
-    ordering = ('order', 'name')
-    inlines = [PricingItemInline]
+    def get_usd_display(self, obj):
+        return obj.get_usd_price()
+    get_usd_display.short_description = "Price ($ USD)"
 
 from .models import SpecialOffer
 

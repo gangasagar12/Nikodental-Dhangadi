@@ -139,9 +139,8 @@ def home(request):
     doctors_qs = Doctor.objects.filter(is_active=True)[:4]
     latest_posts = Post.objects.filter(is_published=True).order_by('-published_date')[:3]
     services = Service.objects.filter(is_active=True).order_by('order')
-    from .models import PricingCategory, PricingItem
-    pricing_categories = PricingCategory.objects.prefetch_related('items').order_by('order')
-    pricing_items = PricingItem.objects.select_related('category').order_by('category__order', 'order')
+    from .models import PricingItem
+    pricing_items = PricingItem.objects.filter(is_active=True).order_by('order', 'id')
     from media_center.models import Video
         
     latest_videos = Video.objects.filter(is_published=True).order_by('-published_date')[:12]
@@ -309,8 +308,8 @@ def service_detail(request, slug):
 
 # ── Pricing Section ───────────────────────────────────────────
 def pricing(request):
-    categories = PricingCategory.objects.prefetch_related('items').order_by('order')
-    return render(request, 'pricing.html', {'categories': categories})
+    pricing_items = PricingItem.objects.filter(is_active=True).order_by('order', 'id')
+    return render(request, 'pricing.html', {'pricing_items': pricing_items})
 
 # ── Contact Section ───────────────────────────────────────────
 @ratelimit(key='ip', rate='3/m', method='POST', block=True)
