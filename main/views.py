@@ -175,7 +175,6 @@ def home(request):
         'latest_posts': latest_posts,
         'services': services,
         'pricing_items': pricing_items,
-        'pricing_categories': pricing_categories,
         'latest_videos': latest_videos,
         'google_business': google_business,
         'google_reviews': google_reviews,
