@@ -12712,3 +12712,18 @@ msgstr "लक्षण तथा संकेतहरू"
 
 msgid "Causes & Risk Factors"
 msgstr "कारण तथा जोखिमका पक्षहरू"
+
+msgid "Welcome to Niko Dental and Health Care"
+msgstr "निको डेन्टल एण्ड हेल्थ केयरमा स्वागत छ"
+
+msgid "Best Dentist in Dhangadhi, Nepal | Professional Dental Clinic Near You"
+msgstr "धनगढी, नेपालको उत्कृष्ट दन्त चिकित्सक | तपाईंको नजिकैको व्यावसायिक डेन्टल क्लिनिक"
+
+msgid "Welcome to Niko Dental and Health Care Pvt. Ltd."
+msgstr "निको डेन्टल एण्ड हेल्थ केयर प्रा. लि. मा स्वागत छ"
+
+msgid "Welcome to Niko Dental and Health Care Pvt. Ltd., the best dental clinic in Dhangadhi, Nepal. Located at Campus Chowk, Campus Road, we are your trusted dental hospital near you, offering comprehensive oral health care services."
+msgstr "धनगढी, नेपालको उत्कृष्ट डेन्टल क्लिनिक निको डेन्टल एण्ड हेल्थ केयर प्रा. लि. मा स्वागत छ। क्याम्पस चोक, क्याम्पस रोडमा अवस्थित हामी तपाईंको नजिकैको भरपर्दो डेन्टल अस्पताल हौं, जहाँ सम्पूर्ण मुख तथा दन्त स्वास्थ्य सेवाहरू प्रदान गरिन्छ।"
+
+msgid "As the leading dentist in Dhangadhi, our state-of-the-art dental clinic combines advanced technology with compassionate care. Our team of experienced general dentists and specialized orthodontists is dedicated to providing exceptional dental services."
+msgstr "धनगढीको प्रमुख दन्त सेवा प्रदायकको रूपमा, हाम्रो अत्याधुनिक डेन्टल क्लिनिकले उन्नत प्रविधि र संवेदनशील हेरचाहको संयोजन गर्दछ। हाम्रा अनुभवी जनरल डेन्टिस्ट र विशेषज्ञ अर्थोडोन्टिस्टहरूको टोली उत्कृष्ट दन्त सेवा प्रदान गर्न समर्पित छ।"
