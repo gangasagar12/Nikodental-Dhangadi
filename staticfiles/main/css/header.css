@@ -148,14 +148,25 @@
 .nd-brand-name {
   font-family: var(--cf-font-head, 'Outfit', sans-serif);
   font-weight: 800;
-  font-size: 1.45rem;
+  font-size: 1.48rem;
   line-height: 1;
-  color: #0B1E36;
   letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.nd-brand-niko {
+  color: #0D9488;
+  transition: color 0.2s ease;
+}
+
+.nd-brand-dental {
+  color: #0583C2;
+  transition: color 0.2s ease;
 }
 
 .nd-brand-accent {
-  color: #0284C7;
+  color: #0583C2;
 }
 
 .nd-brand-sub {
@@ -163,7 +174,7 @@
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 1.4px;
-  color: #0284C7;
+  color: #0583C2;
   text-transform: uppercase;
   margin-top: 2px;
 }

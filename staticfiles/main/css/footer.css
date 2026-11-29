@@ -21,12 +21,18 @@
   font-weight: 800;
   font-size: 1.35rem;
   line-height: 1.15;
-  color: #FFFFFF;
   letter-spacing: -0.3px;
+  display: inline-flex;
+  align-items: baseline;
 }
 
+.footer-brand-title .footer-brand-niko {
+  color: #0D9488;
+}
+
+.footer-brand-title .footer-brand-dental,
 .footer-brand-title span {
-  color: #38BDF8;
+  color: #0583C2;
 }
 
 .footer-brand-sub {
