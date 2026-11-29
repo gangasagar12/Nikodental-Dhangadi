@@ -46,7 +46,7 @@
           <!-- Staff Portal & Language Switcher -->
           <div class="footer-meta-actions d-flex align-items-center gap-3 flex-wrap">
             <a href="{% url 'dashboard:home' %}" class="footer-portal-pill" target="_blank" rel="noopener noreferrer">
-              <span>{% trans "Staff Portal" %}</span>
+              <span>{% trans " Portal" %}</span>
             </a>
 
             <form action="{% url 'set_language' %}" method="post" class="d-inline-flex m-0">
@@ -58,7 +58,7 @@
                 {% get_language_info_list for LANGUAGES as languages %}
                 {% for language in languages %}
                   <option value="{{ language.code }}" class="text-dark"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>
-                    {% if language.code == 'en' %}GB EN{% elif language.code == 'ne' %}NP NE{% else %}{{ language.name_local }}{% endif %}
+                    {% if language.code == 'en' %}English{% elif language.code == 'ne' %}नेपाली{% else %}{{ language.name_local }}{% endif %}
                   </option>
                 {% endfor %}
               </select>

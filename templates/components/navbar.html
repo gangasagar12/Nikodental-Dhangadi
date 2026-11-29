@@ -40,8 +40,8 @@
         <div class="nd-topbar-lang position-relative">
           {% get_current_language as LANGUAGE_CODE %}
           <select class="nd-lang-select" onchange="cfSwitchLang(this.value);" aria-label="Select Language">
-            <option value="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>GB EN</option>
-            <option value="ne"{% if LANGUAGE_CODE == 'ne' %} selected{% endif %}>NP NE</option>
+            <option value="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>English</option>
+            <option value="ne"{% if LANGUAGE_CODE == 'ne' %} selected{% endif %}>नेपाली</option>
           </select>
         </div>
       </div>
@@ -63,7 +63,7 @@
           <img src="{% static 'main/img/niko-logo-emblem.png' %}" alt="Niko Dental" width="46" height="46" class="nd-brand-logo-img">
         </div>
         <div class="nd-brand-text d-flex flex-column">
-          <span class="nd-brand-name">Niko<span class="nd-brand-accent">Dental</span></span>
+          <span class="nd-brand-name">Niko<span class="nd-brand-accent">Dental &</span></span>
           <span class="nd-brand-sub">HEALTH CARE DHANGADHI</span>
         </div>
       </a>
@@ -89,10 +89,7 @@
           </a>
           
           <div class="nd-mega-menu">
-            <div class="nd-mega-header pb-2 mb-3 border-bottom">
-              <span class="nd-mega-title">{% trans "Specialized Dental Treatments" %}</span>
-              <p class="nd-mega-desc mb-0">{% trans "State-of-the-art painless procedures performed by certified specialists" %}</p>
-            </div>
+          
             
             <div class="nd-mega-grid">
               <!-- Column 1 -->
@@ -115,12 +112,7 @@
               </div>
             </div>
 
-            <div class="nd-mega-footer mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
-              <span class="text-muted small">{% trans "Hospital-grade Class-B sterilization for every visit" %}</span>
-              <a href="{% url 'main:services_list' %}" class="nd-mega-all-link">
-                {% trans "View All 11 Treatments & Pricing →" %}
-              </a>
-            </div>
+          
           </div>
         </li>
 
@@ -286,8 +278,8 @@
           <span class="small fw-bold text-dark">{% trans "Language" %}</span>
           {% get_current_language as LANGUAGE_CODE %}
           <select class="form-select form-select-sm fw-bold border-secondary" style="max-width: 160px;" onchange="cfSwitchLang(this.value);" aria-label="Mobile Language Selector">
-            <option value="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>GB English</option>
-            <option value="ne"{% if LANGUAGE_CODE == 'ne' %} selected{% endif %}>NP नेपाली</option>
+            <option value="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>English</option>
+            <option value="ne"{% if LANGUAGE_CODE == 'ne' %} selected{% endif %}>नेपाली</option>
           </select>
         </div>
       </li>
