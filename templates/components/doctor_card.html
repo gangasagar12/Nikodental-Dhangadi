@@ -1,25 +1,25 @@
 {% load static i18n %}
 
 <style>
-  /* ── Niko Dental Doctor Card (Clean Icon-Free) ── */
+  /* ── Niko Dental Doctor Card (Brand Colors #0583C2 & #0D9488, Icon-Free) ── */
   .cf-doctor-card {
     background: #FFFFFF;
-    border-radius: 16px;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(8, 28, 51, 0.06);
-    border: 1px solid #E2E8F0;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 10px 30px rgba(8, 28, 51, 0.08);
+    border: 1.5px solid #E2E8F0;
+    transition: all 0.35s ease;
     max-width: 400px;
     margin: 0 auto;
   }
   .cf-doctor-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 36px rgba(2, 132, 199, 0.12);
-    border-color: #0284C7;
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(5, 131, 194, 0.15);
+    border-color: #0583C2;
   }
   .cf-doc-photo-box {
     position: relative;
-    height: 270px;
+    height: 280px;
     width: 100%;
     overflow: hidden;
     background: linear-gradient(135deg, #081C33 0%, #0B2545 100%);
@@ -29,11 +29,11 @@
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    transition: transform 0.4s ease;
+    transition: transform 0.5s ease;
     display: block;
   }
   .cf-doctor-card:hover .cf-doc-photo-box img {
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
   .cf-doc-avatar-empty {
     width: 100%;
@@ -41,10 +41,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #081C33, #0284C7);
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 1.5rem;
-    font-weight: 700;
+    background: linear-gradient(135deg, #081C33, #0583C2);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
   }
   .cf-doc-spec-badge {
     position: absolute;
@@ -52,13 +53,13 @@
     left: 12px;
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(6px);
-    color: #0284C7;
+    color: #0583C2;
     font-size: 0.75rem;
     font-weight: 700;
-    padding: 4px 12px;
+    padding: 5px 12px;
     border-radius: 50px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    border: 1px solid rgba(2, 132, 199, 0.2);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 1px solid rgba(5, 131, 194, 0.2);
     z-index: 2;
   }
   .cf-doc-nmc-pill {
@@ -76,7 +77,7 @@
     z-index: 2;
   }
   .cf-doc-content {
-    padding: 22px 20px;
+    padding: 24px 22px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -84,49 +85,53 @@
   }
   .cf-doc-name-title {
     font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: 800;
     color: #081C33;
     margin-bottom: 3px;
   }
   .cf-doc-role {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    color: #0284C7;
+    color: #0583C2;
     margin-bottom: 6px;
   }
   .cf-doc-quals-tag {
     display: inline-block;
     background: #F1F5F9;
     color: #475569;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 600;
     padding: 3px 10px;
     border-radius: 6px;
     border: 1px solid #E2E8F0;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     width: fit-content;
   }
   .cf-doc-exp-badge {
-    display: inline-block;
-    color: #0369A1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #0D9488;
     font-weight: 700;
-    font-size: 0.82rem;
-    margin-bottom: 12px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
   }
+  /* Distinct Color Box for Description / Bio */
   .cf-doc-bio-box {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-left: 3px solid #0284C7;
-    border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 16px;
+    background: #F0FDFA;
+    border: 1px solid #CCFBF1;
+    border-left: 4px solid #0D9488;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
   }
   .cf-doc-bio-text {
-    font-size: 0.85rem;
-    color: #334155;
-    line-height: 1.6;
+    font-size: 0.88rem;
+    color: #1E293B;
+    line-height: 1.65;
     margin-bottom: 0;
+    font-weight: 500;
   }
 </style>
 
@@ -158,21 +163,25 @@
 
   <!-- Body Content -->
   <div class="cf-doc-content">
+    <!-- Name & Designation -->
     <h3 class="cf-doc-name-title">{{ doc.display_name|default:doc.name }}</h3>
     <div class="cf-doc-role">{{ doc.designation }}</div>
 
+    <!-- Qualifications -->
     {% if doc.qualifications %}
     <div class="cf-doc-quals-tag">
       {{ doc.qualifications }}
     </div>
     {% endif %}
 
+    <!-- Experience (Dynamic) -->
     {% if doc.experience_years and doc.experience_years > 0 %}
     <div class="cf-doc-exp-badge">
       <span>{{ doc.experience_years }}+ {% trans "Years Clinical Experience" %}</span>
     </div>
     {% endif %}
 
+    <!-- Description / Bio (Distinct Colored Box) -->
     {% if doc.bio %}
     <div class="cf-doc-bio-box">
       <p class="cf-doc-bio-text">
@@ -182,10 +191,15 @@
     {% endif %}
 
     <!-- Direct Booking CTA -->
-    <div class="mt-auto pt-2">
-      <a href="{% url 'appointments:book' %}?doctor={{ doc.id }}" class="cf-btn-primary w-100 text-center justify-content-center">
-        {% trans "Book Consultation →" %}
+    <div class="d-flex gap-2 align-items-center mt-auto pt-2">
+      <a href="{% url 'appointments:book' %}?doctor={{ doc.id }}" class="cf-btn-primary flex-grow-1 text-center justify-content-center">
+        {% trans "Book Consultation" %} &rarr;
       </a>
+      {% if doc.linkedin %}
+      <a href="{{ doc.linkedin }}" target="_blank" rel="noopener" class="btn btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center fw-bold" style="width:38px;height:38px;font-size:0.85rem;color:#0583C2;border-color:#CBD5E1;" title="LinkedIn">
+        in
+      </a>
+      {% endif %}
     </div>
   </div>
 </div>

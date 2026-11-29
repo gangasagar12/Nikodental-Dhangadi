@@ -35,11 +35,11 @@
     <h4 class="sc-title">{{ service.title }}</h4>
     <ul class="sc-features list-unstyled">
       {% for feature in service.get_features_list|slice:":3" %}
-      <li><span class="text-primary me-2">•</span> {{ feature }}</li>
+      <li><span style="color: #0D9488; font-weight: 700; margin-right: 6px;">&bull;</span> {{ feature }}</li>
       {% empty %}
-      <li><span class="text-primary me-2">•</span> {% trans "Expert Diagnosis & Care" %}</li>
-      <li><span class="text-primary me-2">•</span> {% trans "Comfortable & Pain-Free" %}</li>
-      <li><span class="text-primary me-2">•</span> {% trans "Transparent Pricing" %}</li>
+      <li><span style="color: #0D9488; font-weight: 700; margin-right: 6px;">&bull;</span> {% trans "Expert Diagnosis & Care" %}</li>
+      <li><span style="color: #0D9488; font-weight: 700; margin-right: 6px;">&bull;</span> {% trans "Comfortable & Pain-Free" %}</li>
+      <li><span style="color: #0D9488; font-weight: 700; margin-right: 6px;">&bull;</span> {% trans "Transparent Pricing" %}</li>
       {% endfor %}
     </ul>
   </div>
@@ -49,7 +49,7 @@
       <strong>{% if service.get_dynamic_price %}NPR {{ service.get_dynamic_price }}{% elif service.starting_price %}NPR {{ service.starting_price }}{% else %}{% trans "Consultation" %}{% endif %}</strong>
     </div>
     <a href="{% url 'main:service_detail' service.slug %}" class="sc-learn-more">
-      <span>{% trans "Learn More →" %}</span>
+      <span>{% trans "Learn More" %}</span> &rarr;
     </a>
   </div>
 </div>
