@@ -50,12 +50,20 @@ def blog_list(request):
 def post_detail(request, slug):
     post = get_object_or_404(Post, slug=slug, is_published=True)
     categories = Category.objects.all()
-    # Fetch some related or popular posts for the sidebar
+    # Fetch popular and related posts (same category first, padded with recent published posts)
     popular_posts = Post.objects.filter(is_published=True, is_popular=True).exclude(id=post.id)[:4]
-    
+    related_qs = list(
+        Post.objects.filter(is_published=True, category=post.category).exclude(id=post.id)[:3]
+    )
+    if len(related_qs) < 3:
+        exclude_ids = [post.id] + [p.id for p in related_qs]
+        extra = list(Post.objects.filter(is_published=True).exclude(id__in=exclude_ids)[: 3 - len(related_qs)])
+        related_qs.extend(extra)
+
     context = {
         'post': post,
         'categories': categories,
         'popular_posts': popular_posts,
+        'related_posts': related_qs,
     }
     return render(request, 'blog/post_detail.html', context)

@@ -1,0 +1,24 @@
+{% load i18n %}
+<article class="nd-article-card">
+  <a href="{% url 'blogs:post_detail' post.slug %}" class="nd-article-thumb-link">
+    <img loading="lazy" src="{{ post.cover_url }}" alt="{{ post.title }}" class="nd-article-thumb">
+  </a>
+  <div class="nd-article-body">
+    <div class="nd-article-meta-top">
+      <a href="{% url 'blogs:blog_list' %}?category={{ post.category.slug }}" class="nd-article-cat">
+        {{ post.category.name }}
+      </a>
+      <span class="nd-article-time">{{ post.reading_time }}</span>
+    </div>
+    <a href="{% url 'blogs:post_detail' post.slug %}" class="nd-article-title">
+      {{ post.title }}
+    </a>
+    <p class="nd-article-excerpt">{{ post.excerpt }}</p>
+    <div class="nd-article-footer">
+      <span class="nd-article-date">{{ post.published_date|date:"M d, Y" }}</span>
+      <a href="{% url 'blogs:post_detail' post.slug %}" class="nd-article-readmore">
+        {% trans "Read guide" %} <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</article>

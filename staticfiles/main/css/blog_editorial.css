@@ -1,0 +1,726 @@
+/* ==========================================================================
+   Niko Dental and Health Care — Editorial Blog & Journal Stylesheet
+   Palette: Medical Blue (#0583C2), Ocean Teal (#0D9488), Deep Navy (#0D1A31)
+   ========================================================================== */
+
+/* ── 1. Top Reading Progress Bar (Post Detail) ──────────────────────────── */
+.nd-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3.5px;
+  background: linear-gradient(90deg, #0D9488 0%, #0583C2 100%);
+  z-index: 9999;
+  transition: width 0.1s ease-out;
+}
+
+/* ── 2. Editorial Journal Masthead (Blog List) ──────────────────────────── */
+.nd-journal-masthead {
+  position: relative;
+  background: radial-gradient(circle at 92% 10%, rgba(13, 148, 136, 0.08) 0%, transparent 45%),
+              radial-gradient(circle at 8% 90%, rgba(5, 131, 194, 0.07) 0%, transparent 40%),
+              #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 56px 0 0;
+}
+
+.nd-journal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0D9488;
+  margin-bottom: 10px;
+}
+
+.nd-journal-kicker::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0D9488, #0583C2);
+}
+
+.nd-journal-title {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: clamp(1.65rem, 2.8vw, 2rem);
+  font-weight: 800;
+  color: #0D1A31;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.nd-journal-subtitle {
+  font-size: 1rem;
+  color: #475569;
+  line-height: 1.65;
+  max-width: 580px;
+  margin-bottom: 0;
+}
+
+/* Search Input in Masthead */
+.nd-journal-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 50px;
+  padding: 5px 6px 5px 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.nd-journal-search:focus-within {
+  background: #FFFFFF;
+  border-color: #0583C2;
+  box-shadow: 0 0 0 4px rgba(5, 131, 194, 0.12);
+}
+
+.nd-journal-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.92rem;
+  color: #0D1A31;
+  width: 100%;
+  padding-right: 10px;
+}
+
+.nd-journal-search input::placeholder {
+  color: #94A3B8;
+}
+
+.nd-journal-search button {
+  background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nd-journal-search button:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+/* Horizontal Category Tab Strip */
+.nd-cat-nav-wrap {
+  margin-top: 32px;
+  border-top: 1px solid #F1F5F9;
+  padding: 14px 0;
+}
+
+.nd-cat-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.nd-cat-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.nd-cat-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #475569;
+  background: transparent;
+  border: 1px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.nd-cat-tab:hover {
+  color: #0583C2;
+  background: #F0F9FF;
+  border-color: #E0F2FE;
+}
+
+.nd-cat-tab.active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+}
+
+/* ── 3. Editorial Spotlight Featured Post ──────────────────────────────── */
+.nd-spotlight-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(13, 26, 49, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.nd-spotlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(13, 26, 49, 0.09);
+  border-color: rgba(13, 148, 136, 0.35);
+}
+
+.nd-spotlight-media {
+  position: relative;
+  height: 100%;
+  min-height: 330px;
+  background: #F1F5F9;
+  overflow: hidden;
+}
+
+.nd-spotlight-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.nd-spotlight-card:hover .nd-spotlight-media img {
+  transform: scale(1.03);
+}
+
+.nd-spotlight-body {
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  background: #FFFFFF;
+}
+
+.nd-spotlight-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0D9488;
+  margin-bottom: 12px;
+}
+
+.nd-spotlight-title {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+  font-weight: 800;
+  color: #0D1A31;
+  line-height: 1.28;
+  text-decoration: none;
+  margin-bottom: 14px;
+  transition: color 0.2s ease;
+}
+
+.nd-spotlight-title:hover {
+  color: #0583C2;
+}
+
+.nd-spotlight-excerpt {
+  color: #475569;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.nd-spotlight-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid #F1F5F9;
+  flex-wrap: wrap;
+}
+
+.nd-author-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nd-author-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
+  color: #FFFFFF;
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nd-read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
+  color: #FFFFFF !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+}
+
+.nd-read-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(5, 131, 194, 0.3);
+}
+
+/* ── 4. Architectural Article Card (3-Col Grid) ─────────────────────────── */
+.nd-article-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.nd-article-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(13, 26, 49, 0.08);
+  border-color: rgba(13, 148, 136, 0.45);
+}
+
+.nd-article-thumb-link {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #F1F5F9;
+}
+
+.nd-article-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.nd-article-card:hover .nd-article-thumb {
+  transform: scale(1.04);
+}
+
+.nd-article-body {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  background: #FFFFFF;
+}
+
+.nd-article-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.nd-article-cat {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0D9488;
+  text-decoration: none;
+}
+
+.nd-article-cat:hover {
+  color: #0583C2;
+}
+
+.nd-article-time {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.nd-article-title {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0D1A31;
+  line-height: 1.4;
+  margin-bottom: 10px;
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.nd-article-card:hover .nd-article-title {
+  color: #0583C2;
+}
+
+.nd-article-excerpt {
+  font-size: 0.89rem;
+  color: #475569;
+  line-height: 1.62;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nd-article-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+
+.nd-article-date {
+  color: #64748B;
+  font-weight: 500;
+}
+
+.nd-article-readmore {
+  font-weight: 700;
+  color: #0583C2;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.nd-article-card:hover .nd-article-readmore {
+  gap: 8px;
+  color: #0D9488;
+}
+
+/* ── 5. Numbered "Most Read Guides" Editorial Shelf ─────────────────────── */
+.nd-popular-shelf {
+  background: linear-gradient(180deg, #F8FAFC 0%, #F0FDFA 100%);
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 56px 0;
+}
+
+.nd-pop-rank-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 22px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nd-pop-rank-card:hover {
+  transform: translateY(-4px);
+  border-color: #0583C2;
+  box-shadow: 0 12px 26px rgba(5, 131, 194, 0.1);
+}
+
+.nd-pop-number {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, #0D9488 0%, #0583C2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+
+.nd-pop-rank-title {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0D1A31;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.nd-pop-rank-card:hover .nd-pop-rank-title {
+  color: #0583C2;
+}
+
+/* ── 6. Editorial Post Detail Layout ─────────────────────────────────────── */
+.nd-detail-header {
+  background: #FFFFFF;
+  padding: 48px 0 36px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.nd-detail-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.nd-detail-cat-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0D9488;
+  background: #F0FDFA;
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  padding: 5px 14px;
+  border-radius: 50px;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.nd-detail-cat-badge:hover {
+  background: #0D9488;
+  color: #FFFFFF;
+}
+
+.nd-detail-h1 {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2rem);
+  font-weight: 800;
+  color: #0D1A31;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  margin-bottom: 22px;
+}
+
+.nd-detail-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.nd-detail-cover-wrap {
+  max-width: 1020px;
+  margin: 0 auto 44px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(13, 26, 49, 0.1);
+  background: #F1F5F9;
+}
+
+.nd-detail-cover-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 470px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Sticky Left Utility Rail */
+.nd-sticky-rail {
+  position: sticky;
+  top: 104px;
+}
+
+.nd-toc-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.nd-toc-title {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0D1A31;
+  margin-bottom: 12px;
+}
+
+.nd-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nd-toc-list li {
+  margin-bottom: 8px;
+}
+
+.nd-toc-list a {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  padding-left: 10px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+  line-height: 1.4;
+}
+
+.nd-toc-list a:hover,
+.nd-toc-list a.active {
+  color: #0583C2;
+  border-left-color: #0D9488;
+}
+
+.nd-rail-consult {
+  background: linear-gradient(155deg, #0D1A31 0%, #0583C2 100%);
+  border-radius: 18px;
+  padding: 24px 20px;
+  color: #FFFFFF;
+}
+
+/* Article Body Typography */
+.nd-article-prose {
+  font-size: 1.07rem;
+  line-height: 1.85;
+  color: #1E293B;
+}
+
+.nd-article-prose p {
+  margin-bottom: 22px;
+}
+
+.nd-article-prose h2,
+.nd-article-prose h3 {
+  font-family: var(--cf-font-head, 'Outfit', sans-serif);
+  font-weight: 800;
+  color: #0D1A31;
+  margin-top: 38px;
+  margin-bottom: 16px;
+  line-height: 1.32;
+  scroll-margin-top: 110px;
+}
+
+.nd-article-prose h2 {
+  font-size: 1.48rem;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #F1F5F9;
+}
+
+.nd-article-prose h3 {
+  font-size: 1.24rem;
+  color: #0583C2;
+}
+
+.nd-article-prose ul,
+.nd-article-prose ol {
+  margin-bottom: 24px;
+  padding-left: 22px;
+}
+
+.nd-article-prose li {
+  margin-bottom: 10px;
+  line-height: 1.75;
+}
+
+.nd-article-prose blockquote {
+  background: #F0FDFA;
+  border-left: 4px solid #0D9488;
+  padding: 18px 22px;
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  color: #0F172A;
+  margin: 26px 0;
+}
+
+.nd-clinical-takeaway {
+  background: linear-gradient(135deg, #F0FDFA 0%, #F0F9FF 100%);
+  border: 1px solid rgba(13, 148, 136, 0.22);
+  border-left: 4px solid #0D9488;
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-bottom: 32px;
+}
+
+.nd-takeaway-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0D9488;
+  margin-bottom: 6px;
+}
+
+.nd-reviewer-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 44px;
+}
+
+.nd-share-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #334155;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.nd-share-chip:hover {
+  border-color: #0583C2;
+  color: #0583C2;
+  background: #F0F9FF;
+}
+
+.nd-share-chip--wa:hover {
+  border-color: #16A34A;
+  color: #16A34A;
+  background: #F0FDF4;
+}
+
+@media (max-width: 991.98px) {
+  .nd-spotlight-body {
+    padding: 26px 24px;
+  }
+  .nd-spotlight-media {
+    min-height: 240px;
+  }
+  .nd-sticky-rail {
+    position: static;
+    margin-bottom: 28px;
+  }
+}

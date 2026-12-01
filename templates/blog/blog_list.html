@@ -1,336 +1,109 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
-{% block title %}{% trans "Dental Health Blog & Articles" %} — Niko Dental and Health Care{% endblock %}
+{% block title %}{% trans "Dental Health Journal & Articles" %} — Niko Dental and Health Care{% endblock %}
 {% block meta_description %}{% trans "Read expert articles on dental implants, orthodontics, teeth whitening, pain-free root canals, and oral hygiene tips from Niko Dental and Health Care Dhangadhi." %}{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main/css/services.css' %}?v=3.0">
-<style>
-  /* ── Blog List Styles ── */
-  .cf-blog-badge {
-    background: rgba(2, 132, 199, 0.08);
-    color: #0284C7;
-    font-weight: 700;
-    font-size: 0.8rem;
-    padding: 5px 14px;
-    border-radius: 50px;
-    border: 1px solid rgba(2, 132, 199, 0.2);
-    display: inline-block;
-    width: fit-content;
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
-  .cf-blog-badge:hover {
-    background: #0284C7;
-    color: #FFFFFF;
-  }
-
-  /* Featured Post Card */
-  .cf-featured-card {
-    background: #FFFFFF;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 12px 35px rgba(8, 28, 51, 0.07);
-    border: 1.5px solid #E2E8F0;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    margin-bottom: 50px;
-  }
-  .cf-featured-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 45px rgba(2, 132, 199, 0.15);
-    border-color: #BAE6FD;
-  }
-  .cf-featured-img {
-    width: 100%;
-    height: 100%;
-    min-height: 320px;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.6s ease;
-  }
-  .cf-featured-card:hover .cf-featured-img {
-    transform: scale(1.04);
-  }
-  .cf-featured-content {
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: linear-gradient(135deg, #F0F7FF 0%, #EBF4FC 100%);
-    height: 100%;
-  }
-  .cf-featured-title {
-    font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    font-size: clamp(1.25rem, 2vw, 1.55rem);
-    font-weight: 800;
-    color: #081C33;
-    line-height: 1.3;
-    margin: 14px 0 16px;
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-  .cf-featured-title:hover {
-    color: #0284C7;
-  }
-
-  /* Standard Blog Card */
-  .cf-blog-card {
-    background: #FFFFFF;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(8, 28, 51, 0.05);
-    border: 1.5px solid #E2E8F0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-  }
-  .cf-blog-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(2, 132, 199, 0.14);
-    border-color: #BAE6FD;
-  }
-  .cf-blog-thumb-wrap {
-    height: 220px;
-    overflow: hidden;
-    position: relative;
-    background: #081C33;
-  }
-  .cf-blog-thumb {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-    display: block;
-  }
-  .cf-blog-card:hover .cf-blog-thumb {
-    transform: scale(1.06);
-  }
-  .cf-blog-body {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-    background: linear-gradient(180deg, #F0F7FF 0%, #EBF4FC 100%);
-    border-top: 1px solid #E2E8F0;
-  }
-  .cf-blog-title {
-    font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: #081C33;
-    margin: 12px 0 10px;
-    line-height: 1.45;
-    text-decoration: none;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    transition: color 0.2s ease;
-  }
-  .cf-blog-card:hover .cf-blog-title {
-    color: #0284C7;
-  }
-  .cf-blog-excerpt {
-    color: #64748B;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    margin-bottom: 18px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .cf-blog-meta {
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid #F1F5F9;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.82rem;
-    color: #94A3B8;
-    font-weight: 600;
-  }
-
-  /* Sidebar Widgets */
-  .cf-sidebar-widget {
-    background: #FFFFFF;
-    border-radius: 20px;
-    padding: 28px;
-    box-shadow: 0 8px 25px rgba(8, 28, 51, 0.04);
-    border: 1.5px solid #E2E8F0;
-    margin-bottom: 28px;
-  }
-  .cf-sidebar-title {
-    font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #081C33;
-    margin-bottom: 18px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #F1F5F9;
-    position: relative;
-  }
-  .cf-sidebar-title::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 35px;
-    height: 2px;
-    background: #0284C7;
-  }
-
-  /* Category pills in sidebar */
-  .cf-cat-pills-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .cf-cat-pill {
-    display: inline-block;
-    padding: 7px 16px;
-    background: #F8FAFC;
-    color: #475569;
-    border-radius: 50px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 700;
-    border: 1px solid #E2E8F0;
-    transition: all 0.2s ease;
-  }
-  .cf-cat-pill:hover, .cf-cat-pill.active {
-    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-    color: #FFFFFF;
-    border-color: #0284C7;
-    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
-  }
-
-  /* Popular Post item */
-  .cf-pop-item {
-    display: flex;
-    gap: 14px;
-    margin-bottom: 16px;
-    align-items: center;
-  }
-  .cf-pop-item:last-child {
-    margin-bottom: 0;
-  }
-  .cf-pop-thumb {
-    width: 75px;
-    height: 75px;
-    border-radius: 12px;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-  .cf-pop-title {
-    font-family: var(--cf-font-head, 'Outfit', sans-serif);
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #081C33;
-    line-height: 1.35;
-    text-decoration: none;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    transition: color 0.2s ease;
-  }
-  .cf-pop-title:hover {
-    color: #0284C7;
-  }
-
-  /* Newsletter Box */
-  .cf-newsletter-card {
-    background: linear-gradient(135deg, #081C33 0%, #0B2545 60%, #0369A1 100%);
-    color: #FFFFFF;
-    border-radius: 20px;
-    padding: 30px 24px;
-    text-align: center;
-    border: none;
-  }
-  .cf-newsletter-card .cf-sidebar-title {
-    color: #FFFFFF;
-    border-bottom-color: rgba(255, 255, 255, 0.15);
-  }
-  .cf-newsletter-card .cf-sidebar-title::after {
-    background: #38BDF8;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-</style>
+<link rel="stylesheet" href="{% static 'main/css/blog_editorial.css' %}?v=1.0">
 {% endblock %}
 
 {% block content %}
 
-<!-- 1. HERO BANNER -->
-<section class="service-hero text-center" style="background: linear-gradient(135deg, rgba(5, 18, 36, 0.88) 0%, rgba(11, 37, 69, 0.80) 60%, rgba(3, 85, 135, 0.72) 100%), url('{% static "niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp" %}') center/cover no-repeat;">
-  <div class="hero-inner container">
+<!-- 1. EDITORIAL JOURNAL MASTHEAD & HORIZONTAL FILTER BAR -->
+<header class="nd-journal-masthead">
+  <div class="container">
     <nav aria-label="breadcrumb" class="mb-3">
-      <ol class="breadcrumb justify-content-center mb-0">
-        <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-white text-decoration-none opacity-75">{% trans "Home" %}</a></li>
-        <li class="breadcrumb-item active text-warning fw-bold">{% trans "Blog" %}</li>
+      <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-muted text-decoration-none">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item active fw-semibold" style="color: #0583C2;">{% trans "Blog & Journal" %}</li>
       </ol>
     </nav>
-    <div class="cf-eyebrow-badge justify-content-center mb-3 text-white border-white-50 bg-white-10">
-      {% trans "CLINICAL ARTICLES & ORAL CARE GUIDES" %}
-    </div>
-    <h1 class="display-4 fw-bold text-white mb-3">
-      {% trans "Dental Health & Care Articles" %}
-    </h1>
-    <p class="hero-sub mx-auto text-white opacity-75" style="font-size: 1.15rem; max-width: 720px;">
-      {% trans "Expert clinical advice, treatment breakdowns, and oral hygiene tips written by the dental surgeons at Niko Dental and Health Care." %}
-    </p>
-  </div>
-</section>
 
-<!-- 2. BLOG CONTENT SECTION -->
-<section class="section-py" style="background: #F8FAFC;">
+    <div class="row g-4 align-items-end justify-content-between">
+      <div class="col-lg-7">
+        <div class="nd-journal-kicker">{% trans "Niko Clinical Journal" %}</div>
+        <h1 class="nd-journal-title">{% trans "Dental Health & Oral Care Guides" %}</h1>
+        <p class="nd-journal-subtitle">
+          {% trans "Evidence-based treatment breakdowns, preventive care advice, and specialist insights written by the dental surgeons at Niko Dental Dhangadhi." %}
+        </p>
+      </div>
+      <div class="col-lg-4">
+        <form action="{% url 'blogs:blog_list' %}" method="GET" class="nd-journal-search">
+          <input type="text" name="q" placeholder="{% trans 'Search dental topics...' %}" value="{{ search_query|default:'' }}" aria-label="{% trans 'Search articles' %}">
+          <button type="submit">{% trans "Search" %}</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Horizontal Category Strip -->
+    <div class="nd-cat-nav-wrap">
+      <div class="nd-cat-tabs" role="navigation" aria-label="{% trans 'Blog categories' %}">
+        <a href="{% url 'blogs:blog_list' %}" class="nd-cat-tab {% if not active_category and not search_query %}active{% endif %}">
+          {% trans "All Articles" %}
+        </a>
+        {% for cat in categories %}
+        <a href="?category={{ cat.slug }}" class="nd-cat-tab {% if active_category.id == cat.id %}active{% endif %}">
+          {{ cat.name }}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. MAIN EDITORIAL FEED -->
+<section class="py-5" style="background: #F8FAFC;">
   <div class="container">
-    
+
     {% if search_query or active_category %}
-    <div class="mb-5 text-center bg-white p-4 rounded-4 shadow-sm border">
-      <h3 class="fw-bold mb-2" style="color: #081C33;">
-        {% if search_query %}Search Results for <span class="text-primary">"{{ search_query }}"</span>{% endif %}
-        {% if active_category %}Category: <span class="text-primary">{{ active_category.name }}</span>{% endif %}
-      </h3>
-      <a href="{% url 'blogs:blog_list' %}" class="btn btn-sm btn-outline-secondary rounded-pill px-4 mt-2">
-        <i class="bi bi-x-circle me-1"></i>{% trans "Clear Filters" %}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 bg-white p-4 rounded-4 border mb-5 shadow-sm">
+      <div>
+        <span class="text-uppercase small fw-bold d-block mb-1" style="color: #0D9488; letter-spacing: 0.08em;">{% trans "Filtered View" %}</span>
+        <h2 class="mb-0 fw-bold" style="font-size: 1.35rem; color: #0D1A31;">
+          {% if search_query %}{% trans "Search Results for" %} <span style="color: #0583C2;">"{{ search_query }}"</span>{% endif %}
+          {% if active_category %}{{ active_category.name }}{% endif %}
+        </h2>
+      </div>
+      <a href="{% url 'blogs:blog_list' %}" class="btn btn-sm btn-outline-secondary rounded-pill px-4 fw-semibold">
+        {% trans "Show All Articles" %}
       </a>
     </div>
     {% endif %}
 
-    <!-- FEATURED ARTICLE -->
+    <!-- FEATURED SPOTLIGHT (Main page only) -->
     {% if featured_post and not search_query and not active_category %}
-    <div class="cf-featured-card">
-      <div class="row g-0 align-items-center">
-        <div class="col-lg-7 position-relative overflow-hidden" style="min-height: 360px;">
-          {% if featured_post.featured_image %}
-          <img loading="lazy" src="{{ featured_post.featured_image.url }}" alt="{{ featured_post.title }}" class="cf-featured-img">
-          {% else %}
-          <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="{{ featured_post.title }}" class="cf-featured-img">
-          {% endif %}
+    <div class="nd-spotlight-card mb-5">
+      <div class="row g-0 align-items-stretch">
+        <div class="col-lg-7">
+          <div class="nd-spotlight-media">
+            <a href="{% url 'blogs:post_detail' featured_post.slug %}" class="d-block h-100">
+              <img loading="lazy" src="{{ featured_post.cover_url }}" alt="{{ featured_post.title }}">
+            </a>
+          </div>
         </div>
         <div class="col-lg-5">
-          <div class="cf-featured-content">
-            <span class="cf-blog-badge">{{ featured_post.category.name }}</span>
-            <a href="{% url 'blogs:post_detail' featured_post.slug %}" class="cf-featured-title">{{ featured_post.title }}</a>
-            <p class="text-muted mb-4" style="line-height: 1.7; font-size: 0.95rem;">{{ featured_post.excerpt }}</p>
-            <div class="d-flex align-items-center justify-content-between pt-3 border-top">
-              <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-person-circle fs-4 text-primary"></i>
+          <div class="nd-spotlight-body">
+            <div class="nd-spotlight-label">
+              <span>{% trans "Featured Guide" %}</span>
+              <span class="text-muted fw-normal">&bull;</span>
+              <span style="color: #0583C2;">{{ featured_post.category.name }}</span>
+            </div>
+            <a href="{% url 'blogs:post_detail' featured_post.slug %}" class="nd-spotlight-title">
+              {{ featured_post.title }}
+            </a>
+            <p class="nd-spotlight-excerpt">{{ featured_post.excerpt }}</p>
+            <div class="nd-spotlight-footer">
+              <div class="nd-author-pill">
+                <span class="nd-author-avatar">ND</span>
                 <div>
-                  <div class="fw-bold text-dark small">{{ featured_post.author }}</div>
-                  <div class="text-muted small">{{ featured_post.published_date|date:"M d, Y" }} &bull; {{ featured_post.reading_time }}</div>
+                  <div class="fw-bold small" style="color: #0D1A31;">{{ featured_post.author }}</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">{{ featured_post.published_date|date:"M d, Y" }} &bull; {{ featured_post.reading_time }}</div>
                 </div>
               </div>
-              <a href="{% url 'blogs:post_detail' featured_post.slug %}" class="cf-btn-primary py-2 px-3 rounded-pill text-white text-decoration-none fw-bold small">
-                {% trans "Read Article" %} <i class="bi bi-arrow-right ms-1"></i>
+              <a href="{% url 'blogs:post_detail' featured_post.slug %}" class="nd-read-btn">
+                {% trans "Read Guide" %} <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </div>
@@ -339,131 +112,91 @@
     </div>
     {% endif %}
 
-    <div class="row g-5">
-      
-      <!-- MAIN ARTICLES GRID -->
-      <div class="col-lg-8">
-        <div class="mb-4 d-flex justify-content-between align-items-center">
-          <h2 class="cf-section-title mb-0" style="font-size: 1.85rem;">{% trans "Latest Articles" %}</h2>
-        </div>
-
-        <div class="row g-4">
-          {% for post in latest_posts %}
-          <div class="col-md-6">
-            <article class="cf-blog-card">
-              <div class="cf-blog-thumb-wrap">
-                <a href="{% url 'blogs:post_detail' post.slug %}">
-                  {% if post.featured_image %}
-                  <img loading="lazy" src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="cf-blog-thumb">
-                  {% else %}
-                  <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="{{ post.title }}" class="cf-blog-thumb">
-                  {% endif %}
-                </a>
-              </div>
-              <div class="cf-blog-body">
-                <span class="cf-blog-badge mb-2">{{ post.category.name }}</span>
-                <a href="{% url 'blogs:post_detail' post.slug %}" class="cf-blog-title">{{ post.title }}</a>
-                <p class="cf-blog-excerpt">{{ post.excerpt }}</p>
-                <div class="cf-blog-meta">
-                  <span><i class="bi bi-calendar3 me-1"></i>{{ post.published_date|date:"M d, Y" }}</span>
-                  <span><i class="bi bi-clock me-1"></i>{{ post.reading_time }}</span>
-                </div>
-              </div>
-            </article>
-          </div>
-          {% empty %}
-          <div class="col-12 text-center py-5">
-            <div class="bg-white rounded-4 p-5 shadow-sm border mx-auto" style="max-width: 460px;">
-              <i class="bi bi-journal-x text-primary fs-1 mb-3 d-block"></i>
-              <h5 class="fw-bold mb-2">{% trans "No Articles Found" %}</h5>
-              <p class="text-muted small mb-0">{% trans "Try adjusting your search query or browsing another category." %}</p>
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-
-      <!-- SIDEBAR -->
-      <div class="col-lg-4">
-        
-        <!-- Search Widget -->
-        <div class="cf-sidebar-widget">
-          <h4 class="cf-sidebar-title">{% trans "Search Articles" %}</h4>
-          <form action="{% url 'blogs:blog_list' %}" method="GET">
-            <div class="input-group">
-              <input type="text" name="q" class="form-control rounded-start-pill ps-3 border-end-0" placeholder="Search dental topics..." value="{{ search_query|default:'' }}" style="border-color: #E2E8F0; font-size: 0.9rem;">
-              <button class="btn btn-primary rounded-end-pill px-4" type="submit" style="background: #0284C7; border-color: #0284C7;">
-                <i class="bi bi-search"></i>
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Categories Widget -->
-        <div class="cf-sidebar-widget">
-          <h4 class="cf-sidebar-title">{% trans "Categories" %}</h4>
-          <ul class="cf-cat-pills-list">
-            <li><a href="{% url 'blogs:blog_list' %}" class="cf-cat-pill {% if not active_category %}active{% endif %}">All</a></li>
-            {% for cat in categories %}
-            <li><a href="?category={{ cat.slug }}" class="cf-cat-pill {% if active_category.id == cat.id %}active{% endif %}">{{ cat.name }}</a></li>
-            {% endfor %}
-          </ul>
-        </div>
-
-        <!-- Popular Posts Widget -->
-        <div class="cf-sidebar-widget">
-          <h4 class="cf-sidebar-title">{% trans "Popular Reads" %}</h4>
-          {% for pop in popular_posts %}
-          <div class="cf-pop-item">
-            <a href="{% url 'blogs:post_detail' pop.slug %}">
-              {% if pop.featured_image %}
-              <img loading="lazy" src="{{ pop.featured_image.url }}" alt="{{ pop.title }}" class="cf-pop-thumb">
-              {% else %}
-              <img loading="lazy" src="{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}" alt="{{ pop.title }}" class="cf-pop-thumb">
-              {% endif %}
-            </a>
-            <div>
-              <a href="{% url 'blogs:post_detail' pop.slug %}" class="cf-pop-title">{{ pop.title }}</a>
-              <div class="text-muted small mt-1" style="font-size: 0.8rem;"><i class="bi bi-calendar3 me-1"></i>{{ pop.published_date|date:"M d, Y" }}</div>
-            </div>
-          </div>
-          {% empty %}
-          <p class="text-muted small mb-0">{% trans "Check out our latest guides above." %}</p>
-          {% endfor %}
-        </div>
-
-        <!-- Newsletter Widget -->
-        <div class="cf-newsletter-card">
-          <i class="bi bi-envelope-open-heart fs-1 text-warning mb-2 d-block"></i>
-          <h4 class="cf-sidebar-title">{% trans "Oral Health Tips" %}</h4>
-          <p class="small text-white-50 mb-3" style="line-height: 1.6;">{% trans "Get seasonal dental health tips, special clinic offers, and oral hygiene guides." %}</p>
-          <a href="https://wa.me/9779812646607" target="_blank" rel="noopener" class="btn btn-success rounded-pill w-100 fw-bold py-2 shadow">
-            <i class="bi bi-whatsapp me-1"></i> {% trans "Connect on WhatsApp" %}
-          </a>
-        </div>
-
-      </div>
+    <!-- FULL-WIDTH 3-COLUMN ARTICLE GRID -->
+    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-4">
+      <h2 class="fw-bold mb-0" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); font-size: 1.5rem; color: #0D1A31;">
+        {% if active_category %}
+          {{ active_category.name }} {% trans "Guides" %}
+        {% elif search_query %}
+          {% trans "Matching Articles" %}
+        {% else %}
+          {% trans "Latest Clinical Articles" %}
+        {% endif %}
+      </h2>
+      <span class="small text-muted fw-semibold">{{ latest_posts|length }} {% trans "articles" %}</span>
     </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for post in latest_posts %}
+      <div class="col">
+        {% include 'blog/components/article_card.html' with post=post %}
+      </div>
+      {% empty %}
+      <div class="col-12 py-5 text-center">
+        <div class="bg-white rounded-4 p-5 border mx-auto shadow-sm" style="max-width: 480px;">
+          <h4 class="fw-bold mb-2" style="color: #0D1A31;">{% trans "No Articles Found" %}</h4>
+          <p class="text-muted small mb-4">{% trans "Try searching for another dental topic or explore all clinical categories above." %}</p>
+          <a href="{% url 'blogs:blog_list' %}" class="nd-read-btn">{% trans "Browse All Guides" %}</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
   </div>
 </section>
 
-<!-- 3. CTA STRIP -->
+<!-- 3. MOST READ GUIDES (HORIZONTAL NUMBERED EDITORIAL SHELF) -->
+{% if popular_posts %}
+<section class="nd-popular-shelf">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+      <div>
+        <span class="text-uppercase small fw-bold d-block mb-1" style="color: #0D9488; letter-spacing: 0.1em;">{% trans "Patient Favorites" %}</span>
+        <h2 class="fw-bold mb-0" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); font-size: 1.5rem; color: #0D1A31;">
+          {% trans "Most Read Dental Guides" %}
+        </h2>
+      </div>
+      <a href="https://wa.me/9779812646607" target="_blank" rel="noopener" class="btn btn-sm rounded-pill px-4 fw-bold text-white" style="background: #0D9488;">
+        {% trans "Ask on WhatsApp" %}
+      </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      {% for pop in popular_posts %}
+      <div class="col">
+        <a href="{% url 'blogs:post_detail' pop.slug %}" class="nd-pop-rank-card">
+          <div class="nd-pop-number">0{{ forloop.counter }}</div>
+          <div class="text-uppercase fw-bold mb-2" style="font-size: 0.72rem; letter-spacing: 0.08em; color: #0583C2;">
+            {{ pop.category.name }}
+          </div>
+          <h3 class="nd-pop-rank-title">{{ pop.title }}</h3>
+          <div class="mt-auto pt-2 text-muted small">
+            {{ pop.published_date|date:"M d, Y" }} &bull; {{ pop.reading_time }}
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 4. CTA STRIP -->
 <div class="nd-cta-strip" id="consult">
   <div class="cta-inner container text-center py-5">
-    <h2 class="mb-3 text-white fw-bold">{% trans "Have Questions About Your Dental Health?" %}</h2>
-    <p class="text-white-50 mb-4 mx-auto" style="max-width: 680px; font-size: 1.1rem;">
-      {% trans "Schedule a personalized consultation with Niko Dental Specialist Team and our certified specialist team." %}
+    <h2 class="mb-3 text-white fw-bold" style="font-size: clamp(1.4rem, 2.5vw, 1.85rem);">{% trans "Have Questions About Your Dental Health?" %}</h2>
+    <p class="text-white-50 mb-4 mx-auto" style="max-width: 660px; font-size: 1.05rem;">
+      {% trans "Schedule a personalized consultation with the certified dental surgeons at Niko Dental and Health Care Dhangadhi." %}
     </p>
     <div class="d-flex gap-3 justify-content-center flex-wrap">
       <a href="{% url 'main:contact' %}#appointment" class="btn btn-light btn-lg rounded-pill px-5 fw-bold text-dark shadow">
-        <i class="bi bi-calendar-check-fill me-2 text-primary"></i>{% trans "Book Consultation" %}
+        {% trans "Book Consultation" %}
       </a>
-      <a href="tel:+9779812646607" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold d-inline-flex align-items-center gap-2">
-        <i class="bi bi-telephone-fill"></i>{% trans "Call Clinic" %}
+      <a href="tel:+9779812646607" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold">
+        {% trans "Call Clinic" %}
       </a>
     </div>
   </div>
 </div>
 
 {% endblock %}
-

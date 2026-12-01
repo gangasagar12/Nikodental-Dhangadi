@@ -1,4 +1,5 @@
 from django.db import models
+from django.templatetags.static import static
 from django.utils import timezone
 from django.utils.text import slugify
 
@@ -38,6 +39,22 @@ class Post(models.Model):
     # SEO Fields
     meta_title = models.CharField(max_length=200, blank=True, help_text="SEO Title (defaults to title if blank)")
     meta_description = models.TextField(blank=True, help_text="SEO Meta Description (defaults to excerpt if blank)")
+
+    @property
+    def cover_url(self):
+        """Return uploaded featured image or a category-matched clinic image fallback."""
+        if self.featured_image:
+            return self.featured_image.url
+        category_slug = self.category.slug if self.category_id and self.category else ''
+        fallback_map = {
+            'dental-implants': 'niko-gallery/dental-implant-service-niko-dental-dhangadhi.webp',
+            'root-canal-treatment': 'niko-gallery/root-canal-treatment-rct-service-dhangadhi.webp',
+            'orthodontics': 'niko-gallery/braces-orthodontic-treatment-service-dhangadhi.webp',
+            'gum-treatment': 'niko-gallery/gum-contouring-cosmetic-service-dhangadhi.webp',
+            'oral-hygiene': 'niko-gallery/teeth-cleaning-scaling-service-dhangadhi.webp',
+            'general-dentistry': 'niko-gallery/clinic-interior-niko-dental-dhangadhi.webp',
+        }
+        return static(fallback_map.get(category_slug, 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp'))
 
     def save(self, *args, **kwargs):
         if not self.slug:
