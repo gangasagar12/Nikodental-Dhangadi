@@ -134,7 +134,7 @@ def home(request):
                 messages.error(request, 'There was an error sending your message. Please check the fields and try again.')
             return redirect('main:home')
 
-    doctors_qs = Doctor.objects.filter(is_active=True)[:4]
+    doctors_qs = Doctor.objects.filter(is_active=True)[:3]
     latest_posts = Post.objects.filter(is_published=True).order_by('-published_date')[:3]
     services = Service.objects.filter(is_active=True).order_by('order')
     pricing_items = PricingItem.objects.filter(is_active=True).order_by('order', 'id')
