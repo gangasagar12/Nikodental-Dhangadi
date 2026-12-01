@@ -106,19 +106,17 @@ def home(request):
             form = AppointmentForm(request.POST)
             if form.is_valid():
                 instance = form.save()
-                from main.services.email import send_clinic_admin_alert, queue_email_confirmation
+                from main.services.email import (
+                    send_clinic_admin_alert,
+                    queue_email_confirmation,
+                    build_appointment_email_details,
+                )
                 from main.services.whatsapp import queue_whatsapp_confirmation
                 send_clinic_admin_alert(instance, 'appointment')
                 queue_whatsapp_confirmation(instance.full_name, instance.phone, 'appointment', instance.id)
-                details = {
-                    'appointment_number': instance.appointment_number or f"CF-{instance.id:06d}",
-                    'preferred_date': str(instance.preferred_date),
-                    'preferred_time': instance.get_preferred_time_display() or 'Flexible',
-                    'treatment': instance.service.title if getattr(instance, 'service', None) else (instance.get_treatment_display() if hasattr(instance, 'get_treatment_display') else 'General Consultation'),
-                    'doctor': instance.doctor.name if getattr(instance, 'doctor', None) else 'Niko Dental Clinical Team',
-                }
+                details = build_appointment_email_details(instance)
                 queue_email_confirmation(instance.full_name, instance.email, 'appointment', instance.id, details=details)
-                return redirect('appointments:confirmation', appointment_number=instance.appointment_number)
+                return redirect('appointments:confirmation', access_token=instance.access_token)
             else:
                 messages.error(request, 'There was an error in your appointment request. Please check the fields and try again.')
             return redirect('main:home')
@@ -349,19 +347,17 @@ def contact(request):
             form = AppointmentForm(request.POST)
             if form.is_valid():
                 instance = form.save()
-                from main.services.email import send_clinic_admin_alert, queue_email_confirmation
+                from main.services.email import (
+                    send_clinic_admin_alert,
+                    queue_email_confirmation,
+                    build_appointment_email_details,
+                )
                 from main.services.whatsapp import queue_whatsapp_confirmation
                 send_clinic_admin_alert(instance, 'appointment')
                 queue_whatsapp_confirmation(instance.full_name, instance.phone, 'appointment', instance.id)
-                details = {
-                    'appointment_number': instance.appointment_number or f"CF-{instance.id:06d}",
-                    'preferred_date': str(instance.preferred_date),
-                    'preferred_time': instance.get_preferred_time_display() or 'Flexible',
-                    'treatment': instance.service.title if getattr(instance, 'service', None) else (instance.get_treatment_display() if hasattr(instance, 'get_treatment_display') else 'General Consultation'),
-                    'doctor': instance.doctor.name if getattr(instance, 'doctor', None) else 'Niko Dental Clinical Team',
-                }
+                details = build_appointment_email_details(instance)
                 queue_email_confirmation(instance.full_name, instance.email, 'appointment', instance.id, details=details)
-                return redirect('appointments:confirmation', appointment_number=instance.appointment_number)
+                return redirect('appointments:confirmation', access_token=instance.access_token)
             else:
                 messages.error(request, 'There was an error in your appointment request. Please check the fields and try again.')
         elif form_type == 'contact':

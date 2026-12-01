@@ -28,11 +28,57 @@ def get_clinic_contact_info():
         wa_clean = '977' + wa_clean
 
     return {
+        'branch_name': 'Niko Dental and Health Care',
         'phone': phone,
         'whatsapp': wa_clean,
         'email': email,
         'address': address,
         'hours': hours,
+        'map_url': 'https://maps.google.com/?cid=8403623970546070943',
+    }
+
+
+def get_branch_contact_info(branch=None):
+    """
+    Returns contact details overridden by a specific Branch when available.
+    """
+    contact = get_clinic_contact_info()
+    if branch:
+        if getattr(branch, 'name', None):
+            contact['branch_name'] = branch.name
+        if getattr(branch, 'location', None):
+            contact['address'] = branch.location
+        if getattr(branch, 'phone', None):
+            contact['phone'] = branch.phone
+        if is_valid_email(getattr(branch, 'email', None)):
+            contact['email'] = branch.email.strip()
+        if getattr(branch, 'opening_hours', None):
+            contact['hours'] = branch.opening_hours
+        if getattr(branch, 'map_url', None):
+            contact['map_url'] = branch.map_url
+    return contact
+
+
+def build_appointment_email_details(instance):
+    """
+    Builds standardized confirmation email details dictionary including selected branch metadata.
+    """
+    branch = getattr(instance, 'branch', None)
+    branch_info = get_branch_contact_info(branch)
+    return {
+        'booking_id': instance.display_booking_id,
+        'appointment_number': instance.display_booking_id,
+        'access_token': instance.access_token or '',
+        'preferred_date': instance.preferred_date.strftime('%B %d, %Y') if instance.preferred_date else 'Flexible',
+        'preferred_time': instance.get_preferred_time_display() or 'Flexible',
+        'treatment': instance.service.title if getattr(instance, 'service', None) else (instance.get_treatment_display() or 'General Dental Consultation'),
+        'doctor': instance.doctor.display_name if getattr(instance, 'doctor', None) else 'Niko Dental Clinical Team',
+        'branch_name': branch_info['branch_name'],
+        'branch_address': branch_info['address'],
+        'branch_phone': branch_info['phone'],
+        'branch_email': branch_info['email'],
+        'branch_hours': branch_info['hours'],
+        'branch_map_url': branch_info['map_url'],
     }
 
 def get_email_subject(inquiry_type='contact'):
@@ -46,6 +92,13 @@ def get_email_plain_text(patient_name, inquiry_type='contact', details=None):
     """
     details = details or {}
     contact = get_clinic_contact_info()
+    branch_name = details.get('branch_name') or contact['branch_name']
+    branch_phone = details.get('branch_phone') or contact['phone']
+    branch_address = details.get('branch_address') or contact['address']
+    branch_email = details.get('branch_email') or contact['email']
+    branch_hours = details.get('branch_hours') or contact['hours']
+    branch_map_url = details.get('branch_map_url') or contact['map_url']
+
     name = patient_name or "Valued Patient"
     app_num = details.get('appointment_number', 'Pending Confirmation')
     pref_date = details.get('preferred_date', 'To be scheduled')
@@ -58,6 +111,7 @@ def get_email_plain_text(patient_name, inquiry_type='contact', details=None):
         app_info_en = f"""
 --- YOUR APPOINTMENT SUMMARY ---
 Reference Number: {app_num}
+Clinic Branch:    {branch_name}
 Treatment:        {treatment}
 Preferred Date:   {pref_date}
 Time Slot:        {pref_time}
@@ -74,29 +128,30 @@ We have successfully received your {('appointment booking request' if inquiry_ty
 ========================================
 PLEASE KEEP CONTACT ON (OUR DIRECT DETAILS)
 ========================================
-📞 Direct Phone: {contact['phone']}
+🏥 Clinic Branch: {branch_name}
+📞 Direct Phone: {branch_phone}
 💬 WhatsApp Desk: https://wa.me/{contact['whatsapp']}
-📍 Clinic Location: {contact['address']}
-⏰ Opening Hours: {contact['hours']}
-✉️ Official Email: {contact['email']}
-🗺️ Google Maps: https://maps.google.com/?cid=8403623970546070943
+📍 Clinic Location: {branch_address}
+⏰ Opening Hours: {branch_hours}
+✉️ Official Email: {branch_email}
+🗺️ Google Maps: {branch_map_url}
 ========================================
 
 🇳🇵 नेपालीमा जानकारी (NEPALI SUMMARY):
 नमस्ते {name},
-Niko Dental and Health Care मा अपोइन्टमेन्ट अनुरोध गर्नुभएकोमा धन्यवाद! तपाईंको अनुरोध (Ref: {app_num}) प्राप्त भएको छ। हाम्रो क्लिनिक प्रतिनिधिले छिट्टै फोन वा ह्वाट्सएप मार्फत सम्पर्क गरी समय निश्चित गर्नेछ।
+Niko Dental and Health Care ({branch_name}) मा अपोइन्टमेन्ट अनुरोध गर्नुभएकोमा धन्यवाद! तपाईंको अनुरोध (Ref: {app_num}) प्राप्त भएको छ। हाम्रो क्लिनिक प्रतिनिधिले छिट्टै फोन वा ह्वाट्सएप मार्फत सम्पर्क गरी समय निश्चित गर्नेछ।
 
 क्लिनिक सम्पर्क:
-- फोन / ह्वाट्सएप: {contact['phone']}
-- ठेगाना: {contact['address']}
-- समय: {contact['hours']}
+- फोन / ह्वाट्सएप: {branch_phone}
+- ठेगाना: {branch_address}
+- समय: {branch_hours}
 
 🚨 DENTAL EMERGENCY OR IMMEDIATE HELP:
-If you are experiencing severe tooth pain, bleeding, or require emergency dental care, please call or WhatsApp us directly at {contact['phone']} for priority attention.
+If you are experiencing severe tooth pain, bleeding, or require emergency dental care, please call or WhatsApp us directly at {branch_phone} for priority attention.
 
 Warm regards,
 Niko Dental Specialist Team & The Clinical Team
-Niko Dental and Health Care
+{branch_name}
 https://nikodental.com.np
 """
 
@@ -106,6 +161,13 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
     """
     details = details or {}
     contact = get_clinic_contact_info()
+    branch_name = details.get('branch_name') or contact['branch_name']
+    branch_phone = details.get('branch_phone') or contact['phone']
+    branch_address = details.get('branch_address') or contact['address']
+    branch_email = details.get('branch_email') or contact['email']
+    branch_hours = details.get('branch_hours') or contact['hours']
+    branch_map_url = details.get('branch_map_url') or contact['map_url']
+
     name = patient_name or "Valued Patient"
     app_num = details.get('appointment_number', 'Pending')
     pref_date = details.get('preferred_date', 'To be confirmed')
@@ -122,7 +184,7 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
             manage_url = f"https://nikodental.com.np/appointment/manage/{token}/"
             manage_btn = f"""
             <div style="text-align: center; margin-top: 16px;">
-              <a href="{manage_url}" style="display: inline-block; background: #0284C7; color: #FFFFFF; text-decoration: none; font-weight: bold; font-size: 13px; padding: 10px 24px; border-radius: 50px; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);">
+              <a href="{manage_url}" style="display: inline-block; background: #0583C2; color: #FFFFFF; text-decoration: none; font-weight: bold; font-size: 13px; padding: 10px 24px; border-radius: 50px; box-shadow: 0 4px 10px rgba(5, 131, 194, 0.25);">
                 📄 View Appointment & Digital Pass
               </a>
             </div>
@@ -142,7 +204,8 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
             </div>
           </div>
           <table style="width: 100%; font-size: 14px; border-collapse: collapse; color: #334155;">
-            <tr><td style="padding: 5px 0; font-weight: bold; width: 38%; color: #64748B;">Service:</td><td style="color: #0284C7; font-weight: bold;">{treatment}</td></tr>
+            <tr><td style="padding: 5px 0; font-weight: bold; width: 38%; color: #64748B;">Branch:</td><td style="color: #0D9488; font-weight: bold;">{branch_name}</td></tr>
+            <tr><td style="padding: 5px 0; font-weight: bold; color: #64748B;">Service:</td><td style="color: #0583C2; font-weight: bold;">{treatment}</td></tr>
             <tr><td style="padding: 5px 0; font-weight: bold; color: #64748B;">Preferred Date:</td><td style="font-weight: bold; color: #0F172A;">{pref_date}</td></tr>
             <tr><td style="padding: 5px 0; font-weight: bold; color: #64748B;">Time Slot:</td><td style="color: #0F172A;">{pref_time}</td></tr>
             <tr><td style="padding: 5px 0; font-weight: bold; color: #64748B;">Dentist:</td><td>{doctor}</td></tr>
@@ -162,16 +225,16 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
   <div style="max-width: 600px; margin: 25px auto; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(8, 28, 51, 0.08); border: 1px solid #E2E8F0;">
     
     <!-- Header Banner -->
-    <div style="background: linear-gradient(135deg, #081C33 0%, #0B2545 60%, #0284C7 100%); padding: 30px 24px; text-align: center; color: #FFFFFF;">
+    <div style="background: linear-gradient(135deg, #0D1A31 0%, #0583C2 60%, #0D9488 100%); padding: 30px 24px; text-align: center; color: #FFFFFF;">
       <h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">Niko Dental and Health Care</h1>
-      <p style="margin: 6px 0 0 0; font-size: 13px; color: #93C5FD; text-transform: uppercase; letter-spacing: 1px;">Advanced Dental Care • Campus Chowk, Dhangadhi</p>
+      <p style="margin: 6px 0 0 0; font-size: 13px; color: #E0F2FE; text-transform: uppercase; letter-spacing: 1px;">{branch_name}</p>
     </div>
 
     <!-- Body Content -->
     <div style="padding: 30px 24px;">
       <h2 style="color: #081C33; font-size: 20px; margin-top: 0; font-weight: 700;">Hello {name},</h2>
       <p style="font-size: 15px; color: #475569; margin-bottom: 18px;">
-        Thank you for contacting <strong>Niko Dental and Health Care</strong>! We have successfully received your {('appointment booking request' if inquiry_type == 'appointment' else 'message')}. Our clinical desk team is reviewing your schedule and will reach out to you shortly to confirm.
+        Thank you for contacting <strong>{branch_name}</strong>! We have successfully received your {('appointment booking request' if inquiry_type == 'appointment' else 'message')}. Our clinical desk team is reviewing your schedule and will reach out to you shortly to confirm.
       </p>
 
       {app_details_html}
@@ -185,23 +248,23 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
         <table style="width: 100%; font-size: 14px; color: #1E293B; border-collapse: collapse;">
           <tr>
             <td style="padding: 6px 0; font-weight: 700; width: 35%;">Direct Phone:</td>
-            <td style="padding: 6px 0;"><a href="tel:{contact['phone']}" style="color: #0284C7; text-decoration: none; font-weight: 700;">{contact['phone']}</a></td>
+            <td style="padding: 6px 0;"><a href="tel:{branch_phone}" style="color: #0583C2; text-decoration: none; font-weight: 700;">{branch_phone}</a></td>
           </tr>
           <tr>
             <td style="padding: 6px 0; font-weight: 700;">WhatsApp Desk:</td>
-            <td style="padding: 6px 0;"><a href="https://wa.me/{contact['whatsapp']}" style="color: #10B981; text-decoration: none; font-weight: 700;">{contact['phone']} (Click to Chat)</a></td>
+            <td style="padding: 6px 0;"><a href="https://wa.me/{contact['whatsapp']}" style="color: #10B981; text-decoration: none; font-weight: 700;">{branch_phone} (Click to Chat)</a></td>
           </tr>
           <tr>
-            <td style="padding: 6px 0; font-weight: 700;">Clinic Location:</td>
-            <td style="padding: 6px 0;">{contact['address']}</td>
+            <td style="padding: 6px 0; font-weight: 700;">Branch Location:</td>
+            <td style="padding: 6px 0;">{branch_address}</td>
           </tr>
           <tr>
             <td style="padding: 6px 0; font-weight: 700;">Opening Hours:</td>
-            <td style="padding: 6px 0; color: #0E5A4F; font-weight: 700;">{contact['hours']}</td>
+            <td style="padding: 6px 0; color: #0D9488; font-weight: 700;">{branch_hours}</td>
           </tr>
           <tr>
-            <td style="padding: 6px 0; font-weight: 700;">Official Email:</td>
-            <td style="padding: 6px 0;"><a href="mailto:{contact['email']}" style="color: #0284C7; text-decoration: none;">{contact['email']}</a></td>
+            <td style="padding: 6px 0; font-weight: 700;">Branch Email:</td>
+            <td style="padding: 6px 0;"><a href="mailto:{branch_email}" style="color: #0583C2; text-decoration: none;">{branch_email}</a></td>
           </tr>
         </table>
 
@@ -210,10 +273,10 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
           <a href="https://wa.me/{contact['whatsapp']}" style="display: inline-block; background: #25D366; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 20px; border-radius: 50px; margin: 4px;">
             💬 Chat on WhatsApp
           </a>
-          <a href="tel:{contact['phone']}" style="display: inline-block; background: #0284C7; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 20px; border-radius: 50px; margin: 4px;">
+          <a href="tel:{branch_phone}" style="display: inline-block; background: #0583C2; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 20px; border-radius: 50px; margin: 4px;">
             📞 Call Clinic Desk
           </a>
-          <a href="https://maps.google.com/?cid=8403623970546070943" style="display: inline-block; background: #FFFFFF; color: #081C33; border: 1px solid #CBD5E1; text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 50px; margin: 4px;">
+          <a href="{branch_map_url}" style="display: inline-block; background: #FFFFFF; color: #081C33; border: 1px solid #CBD5E1; text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 50px; margin: 4px;">
             📍 Open in Maps
           </a>
         </div>
@@ -223,17 +286,17 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
       <div style="background: #F0FDF4; border: 1.5px solid #BBF7D0; border-radius: 12px; padding: 16px 20px; margin: 20px 0;">
         <h4 style="margin: 0 0 6px 0; color: #166534; font-size: 15px; font-weight: 800;">🇳🇵 नेपालीमा जानकारी (Nepali Information)</h4>
         <p style="margin: 0 0 8px 0; font-size: 14px; color: #15803D; line-height: 1.5;">
-          नमस्ते <strong>{name}</strong>, Niko Dental and Health Care मा अपोइन्टमेन्ट अनुरोध गर्नुभएकोमा धन्यवाद! तपाईंको अनुरोध (Ref: <strong>{app_num}</strong>) प्राप्त भएको छ। हाम्रो क्लिनिक प्रतिनिधिले फोन वा ह्वाट्सएप मार्फत छिट्टै सम्पर्क गरी समय निश्चित गर्नेछ।
+          नमस्ते <strong>{name}</strong>, {branch_name} मा अपोइन्टमेन्ट अनुरोध गर्नुभएकोमा धन्यवाद! तपाईंको अनुरोध (Ref: <strong>{app_num}</strong>) प्राप्त भएको छ। हाम्रो क्लिनिक प्रतिनिधिले फोन वा ह्वाट्सएप मार्फत छिट्टै सम्पर्क गरी समय निश्चित गर्नेछ।
         </p>
         <p style="margin: 0; font-size: 13px; color: #166534;">
-          <strong>सम्पर्क:</strong> 📞 {contact['phone']} | 📍 {contact['address']} | ⏰ {contact['hours']}
+          <strong>सम्पर्क:</strong> 📞 {branch_phone} | 📍 {branch_address} | ⏰ {branch_hours}
         </p>
       </div>
 
       <!-- Emergency Help Notice -->
       <div style="background: #FEF2F2; border-left: 4px solid #EF4444; padding: 12px 16px; border-radius: 8px; margin-top: 18px;">
         <p style="margin: 0; font-size: 13px; color: #991B1B; line-height: 1.5;">
-          <strong>🚨 Need Urgent Care?</strong> If you are experiencing acute tooth pain or swelling, please call our emergency line directly at <strong>{contact['phone']}</strong> for immediate assistance.
+          <strong>🚨 Need Urgent Care?</strong> If you are experiencing acute tooth pain or swelling, please call our emergency line directly at <strong>{branch_phone}</strong> for immediate assistance.
         </p>
         
       </div>
@@ -242,9 +305,9 @@ def get_email_html_template(patient_name, inquiry_type='contact', details=None):
 
     <!-- Footer -->
     <div style="background: #F1F5F9; padding: 20px 24px; text-align: center; font-size: 12px; color: #64748B; border-top: 1px solid #E2E8F0;">
-      <p style="margin: 0 0 4px 0; font-weight: 700; color: #081C33;">Niko Dental and Health Care</p>
-      <p style="margin: 0 0 6px 0;">{contact['address']} • NMC Reg. #32524</p>
-      <p style="margin: 0;"><a href="https://nikodental.com.np" style="color: #0284C7; text-decoration: none;">www.nikodental.com.np</a></p>
+      <p style="margin: 0 0 4px 0; font-weight: 700; color: #081C33;">{branch_name}</p>
+      <p style="margin: 0 0 6px 0;">{branch_address} • NMC Reg. #32524</p>
+      <p style="margin: 0;"><a href="https://nikodental.com.np" style="color: #0583C2; text-decoration: none;">www.nikodental.com.np</a></p>
     </div>
 
   </div>
@@ -262,26 +325,40 @@ def is_valid_email(email_address):
 
 def send_clinic_admin_alert(instance, inquiry_type='appointment'):
     """
-    Sends an immediate CLINIC-ONLY notification alert email to NOTIFICATION_EMAIL with complete patient details.
+    Sends an immediate CLINIC-ONLY notification alert email.
+    For appointments booked under a specific branch, routes notification directly
+    to that branch's configured email (falling back to NOTIFICATION_EMAIL).
     """
     try:
         contact = get_clinic_contact_info()
         from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', contact['email'])
-        to_email = getattr(settings, 'NOTIFICATION_EMAIL', contact['email'])
+        default_admin_email = getattr(settings, 'NOTIFICATION_EMAIL', contact['email'])
+        to_email = default_admin_email
         
         if inquiry_type == 'appointment':
+            branch = getattr(instance, 'branch', None)
+            branch_info = get_branch_contact_info(branch)
+            if branch and is_valid_email(getattr(branch, 'email', None)):
+                to_email = branch.email.strip()
+
+            branch_name = branch_info['branch_name']
+            branch_address = branch_info['address']
+            branch_phone = branch_info['phone']
             ref_num = getattr(instance, 'appointment_number', None) or f"CF-{instance.id:06d}"
             patient_phone = str(instance.phone or 'N/A')
             wa_phone = re.sub(r'[^0-9]', '', patient_phone)
             pref_time = instance.get_preferred_time_display() if hasattr(instance, 'get_preferred_time_display') else str(getattr(instance, 'preferred_time', 'Flexible'))
             treatment = instance.service.title if getattr(instance, 'service', None) else (instance.get_treatment_display() if hasattr(instance, 'get_treatment_display') else 'General Dental Care')
-            doctor_name = f"Dr. {instance.doctor.name}" if getattr(instance, 'doctor', None) else 'NIKO DENTAL CLINICal Team'
+            doctor_name = f"Dr. {instance.doctor.clean_name}" if getattr(instance, 'doctor', None) else 'Niko Dental Clinical Team'
             patient_notes = instance.message or 'No additional notes provided by patient.'
             
-            subject = f"🚨 [New Booking Alert] {instance.full_name} | Ref: {ref_num} | {patient_phone}"
+            subject = f"🚨 [{branch_name}] New Booking: {instance.full_name} | Ref: {ref_num} | {patient_phone}"
             
             plain_body = f"""NIKO DENTAL CLINIC - NEW APPOINTMENT BOOKING ALERT
 ============================================================
+CLINIC BRANCH:       {branch_name}
+BRANCH LOCATION:     {branch_address}
+BRANCH CONTACT:      {branch_phone}
 REFERENCE ID:        {ref_num}
 PATIENT NAME:        {instance.full_name}
 PHONE NUMBER:        {patient_phone}
@@ -303,19 +380,20 @@ Manage in Staff Dashboard: https://nikodental.com.np/dashboard/appointments/{ins
 <body style="font-family: Arial, sans-serif; background: #F1F5F9; padding: 20px; color: #1E293B; margin: 0;">
   <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1.5px solid #CBD5E1; box-shadow: 0 10px 25px rgba(0,0,0,0.08);">
     
-    <div style="background: #081C33; padding: 20px 24px; color: #FFFFFF;">
-      <span style="background: #DC2626; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px;">New Booking Request</span>
-      <h2 style="margin: 8px 0 0 0; font-size: 20px; font-weight: 800;">Patient: {instance.full_name}</h2>
-      <p style="margin: 4px 0 0 0; font-size: 13px; color: #94A3B8;">Reference ID: <strong style="color: #38BDF8;">{ref_num}</strong></p>
+    <div style="background: linear-gradient(135deg, #0D1A31 0%, #0583C2 100%); padding: 20px 24px; color: #FFFFFF;">
+      <span style="background: #0D9488; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px;">{branch_name}</span>
+      <h2 style="margin: 8px 0 0 0; font-size: 20px; font-weight: 800;">New Booking: {instance.full_name}</h2>
+      <p style="margin: 4px 0 0 0; font-size: 13px; color: #E0F2FE;">Reference ID: <strong>{ref_num}</strong> &bull; {branch_address}</p>
     </div>
 
     <div style="padding: 24px;">
       <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px;">
-        <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; width: 38%; color: #64748B;">Patient Phone:</td><td style="padding: 10px 0; font-weight: bold; color: #081C33;"><a href="tel:{patient_phone}" style="color: #0284C7; text-decoration: none;">{patient_phone}</a></td></tr>
+        <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; width: 38%; color: #64748B;">Booked Branch:</td><td style="padding: 10px 0; font-weight: bold; color: #0D9488;">{branch_name}</td></tr>
+        <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; color: #64748B;">Patient Phone:</td><td style="padding: 10px 0; font-weight: bold; color: #081C33;"><a href="tel:{patient_phone}" style="color: #0583C2; text-decoration: none;">{patient_phone}</a></td></tr>
         <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; color: #64748B;">Patient Email:</td><td style="padding: 10px 0;">{instance.email or 'N/A'}</td></tr>
-        <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; color: #64748B;">Preferred Date:</td><td style="padding: 10px 0; font-weight: bold; color: #0E5A4F;">{instance.preferred_date}</td></tr>
+        <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; color: #64748B;">Preferred Date:</td><td style="padding: 10px 0; font-weight: bold; color: #0D9488;">{instance.preferred_date}</td></tr>
         <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; color: #64748B;">Time Window:</td><td style="padding: 10px 0;">{pref_time}</td></tr>
-        <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; color: #64748B;">Treatment:</td><td style="padding: 10px 0; font-weight: bold; color: #0284C7;">{treatment}</td></tr>
+        <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; color: #64748B;">Treatment:</td><td style="padding: 10px 0; font-weight: bold; color: #0583C2;">{treatment}</td></tr>
         <tr style="border-bottom: 1px solid #E2E8F0;"><td style="padding: 10px 0; font-weight: bold; color: #64748B;">Specialist:</td><td style="padding: 10px 0;">{doctor_name}</td></tr>
       </table>
 
@@ -325,17 +403,17 @@ Manage in Staff Dashboard: https://nikodental.com.np/dashboard/appointments/{ins
       </div>
 
       <div style="text-align: center; padding-top: 10px;">
-        <a href="https://wa.me/{wa_phone}?text=Hello%20{instance.full_name}%2C%20greeting%20from%20Niko Dental%20Dental%20Clinic%20regarding%20your%20appointment%20request%20({ref_num})." target="_blank" style="display: inline-block; background: #25D366; color: #FFFFFF; font-weight: bold; font-size: 13px; text-decoration: none; padding: 11px 22px; border-radius: 50px; margin: 4px;">
+        <a href="https://wa.me/{wa_phone}?text=Hello%20{instance.full_name}%2C%20greeting%20from%20Niko%20Dental%20Clinic%20regarding%20your%20appointment%20request%20({ref_num})." target="_blank" style="display: inline-block; background: #25D366; color: #FFFFFF; font-weight: bold; font-size: 13px; text-decoration: none; padding: 11px 22px; border-radius: 50px; margin: 4px;">
           💬 WhatsApp Patient Instantly
         </a>
-        <a href="tel:{patient_phone}" style="display: inline-block; background: #0284C7; color: #FFFFFF; font-weight: bold; font-size: 13px; text-decoration: none; padding: 11px 22px; border-radius: 50px; margin: 4px;">
+        <a href="tel:{patient_phone}" style="display: inline-block; background: #0583C2; color: #FFFFFF; font-weight: bold; font-size: 13px; text-decoration: none; padding: 11px 22px; border-radius: 50px; margin: 4px;">
           📞 Call Patient
         </a>
       </div>
     </div>
 
     <div style="background: #F8FAFC; padding: 14px 24px; font-size: 12px; color: #64748B; border-top: 1px solid #E2E8F0; text-align: center;">
-      Niko Dental and Health Care Automated Command Notification
+      {branch_name} Automated Booking Alert
     </div>
   </div>
 </body>
@@ -397,8 +475,9 @@ def send_appointment_status_update_email(appointment, old_status: str, new_statu
     if not appointment.email or not is_valid_email(appointment.email):
         return False
 
-    contact = get_clinic_contact_info()
+    contact = get_branch_contact_info(getattr(appointment, 'branch', None))
     from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', contact['email'])
+    branch_name = contact['branch_name']
     name = appointment.full_name or "Valued Patient"
     booking_id = appointment.display_booking_id
     service_title = appointment.service.title if appointment.service else (appointment.get_treatment_display() or "Dental Treatment")
@@ -407,25 +486,25 @@ def send_appointment_status_update_email(appointment, old_status: str, new_statu
     manage_url = f"https://nikodental.com.np{appointment.get_manage_url()}"
 
     if new_status == 'confirmed':
-        subject = f"🟢 Appointment Confirmed – Niko Dental and Health Care [{booking_id}]"
+        subject = f"🟢 Appointment Confirmed – {branch_name} [{booking_id}]"
         badge_color = "#059669"
         status_heading = "Your Appointment Has Been Confirmed!"
-        status_msg = f"Great news! Your dental visit for <strong>{service_title}</strong> on <strong>{date_str}</strong> at <strong>{time_str}</strong> has been officially confirmed by our reception desk. Please arrive 10 minutes before your slot."
+        status_msg = f"Great news! Your dental visit at <strong>{branch_name}</strong> for <strong>{service_title}</strong> on <strong>{date_str}</strong> at <strong>{time_str}</strong> has been officially confirmed by our reception desk. Please arrive 10 minutes before your slot."
     elif new_status == 'rescheduled':
-        subject = f"🔵 Appointment Schedule Updated – Niko Dental and Health Care [{booking_id}]"
-        badge_color = "#0284C7"
+        subject = f"🔵 Appointment Schedule Updated – {branch_name} [{booking_id}]"
+        badge_color = "#0583C2"
         status_heading = "Your Appointment Schedule Was Updated"
-        status_msg = f"Your appointment schedule for <strong>{service_title}</strong> has been updated to <strong>{date_str}</strong> at <strong>{time_str}</strong>."
+        status_msg = f"Your appointment schedule at <strong>{branch_name}</strong> for <strong>{service_title}</strong> has been updated to <strong>{date_str}</strong> at <strong>{time_str}</strong>."
     elif new_status == 'cancelled':
-        subject = f"🔴 Appointment Request Cancelled – Niko Dental and Health Care [{booking_id}]"
+        subject = f"🔴 Appointment Request Cancelled – {branch_name} [{booking_id}]"
         badge_color = "#DC2626"
         status_heading = "Appointment Request Cancelled"
-        status_msg = f"Your appointment request ({booking_id}) has been cancelled. If you still require dental consultation, you are always welcome to rebook online."
+        status_msg = f"Your appointment request ({booking_id}) at <strong>{branch_name}</strong> has been cancelled. If you still require dental consultation, you are always welcome to rebook online."
     elif new_status == 'completed':
-        subject = f"✨ Thank You for Visiting Niko Dental and Health Care [{booking_id}]"
-        badge_color = "#07192F"
+        subject = f"✨ Thank You for Visiting {branch_name} [{booking_id}]"
+        badge_color = "#0D1A31"
         status_heading = "Treatment Completed – Thank You!"
-        status_msg = f"Thank you for visiting Niko Dental and Health Care today for your <strong>{service_title}</strong>. We hope you had a gentle and comfortable experience."
+        status_msg = f"Thank you for visiting <strong>{branch_name}</strong> today for your <strong>{service_title}</strong>. We hope you had a gentle and comfortable experience."
     else:
         return False
 
@@ -434,6 +513,7 @@ def send_appointment_status_update_email(appointment, old_status: str, new_statu
 {status_heading}
 
 Booking ID: {booking_id}
+Branch:     {branch_name}
 Service:    {service_title}
 Date:       {date_str}
 Time:       {time_str}
@@ -449,7 +529,7 @@ Phone: {contact['phone']}
 WhatsApp: https://wa.me/{contact['whatsapp']}
 Location: {contact['address']}
 
-Niko Dental and Health Care Dhangadhi
+{branch_name}
 """
 
     html_body = f"""<!DOCTYPE html>
@@ -459,9 +539,9 @@ Niko Dental and Health Care Dhangadhi
   <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #E2E8F0;">
     
     <!-- HEADER -->
-    <div style="background: linear-gradient(135deg, #07192F 0%, #0284C7 100%); padding: 32px 24px; text-align: center; color: #FFFFFF;">
+    <div style="background: linear-gradient(135deg, #0D1A31 0%, #0583C2 60%, #0D9488 100%); padding: 32px 24px; text-align: center; color: #FFFFFF;">
       <h2 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: -0.5px;">Niko Dental and Health Care</h2>
-      <p style="margin: 6px 0 0 0; font-size: 13px; color: #BAE6FD;">Excellence in Gentle & Modern Dentistry • Dhangadhi</p>
+      <p style="margin: 6px 0 0 0; font-size: 13px; color: #E0F2FE;">{branch_name} • {contact['address']}</p>
     </div>
 
     <!-- BODY CONTENT -->
@@ -482,8 +562,12 @@ Niko Dental and Health Care Dhangadhi
             <td style="padding: 6px 0; font-family: monospace; font-weight: bold; color: #07192F;">{booking_id}</td>
           </tr>
           <tr>
+            <td style="padding: 6px 0; color: #64748B;">Branch:</td>
+            <td style="padding: 6px 0; font-weight: bold; color: #0D9488;">{branch_name}</td>
+          </tr>
+          <tr>
             <td style="padding: 6px 0; color: #64748B;">Service:</td>
-            <td style="padding: 6px 0; font-weight: bold; color: #0284C7;">{service_title}</td>
+            <td style="padding: 6px 0; font-weight: bold; color: #0583C2;">{service_title}</td>
           </tr>
           <tr>
             <td style="padding: 6px 0; color: #64748B;">Scheduled Date:</td>
@@ -502,7 +586,7 @@ Niko Dental and Health Care Dhangadhi
 
       <!-- CTA BUTTON -->
       <div style="text-align: center; margin-bottom: 32px;">
-        <a href="{manage_url}" style="background: #0284C7; color: #FFFFFF; text-decoration: none; font-weight: bold; font-size: 14px; padding: 14px 32px; border-radius: 50px; display: inline-block; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);">
+        <a href="{manage_url}" style="background: #0583C2; color: #FFFFFF; text-decoration: none; font-weight: bold; font-size: 14px; padding: 14px 32px; border-radius: 50px; display: inline-block; box-shadow: 0 4px 12px rgba(5, 131, 194, 0.3);">
           View Appointment Details & Pass
         </a>
       </div>
@@ -510,7 +594,7 @@ Niko Dental and Health Care Dhangadhi
       <!-- CLINIC ASSISTANCE -->
       <div style="border-top: 1px solid #E2E8F0; padding-top: 20px; font-size: 12px; color: #64748B; text-align: center;">
         <p style="margin: 0 0 6px 0;"><strong>Need assistance?</strong> Call <strong>{contact['phone']}</strong> or WhatsApp us directly.</p>
-        <p style="margin: 0;">Niko Dental and Health Care • Campus Chowk, Campus Road, Dhangadhi 10900</p>
+        <p style="margin: 0;">{branch_name} • {contact['address']}</p>
       </div>
     </div>
   </div>
@@ -522,7 +606,8 @@ Niko Dental and Health Care Dhangadhi
             subject=subject,
             body=plain_body,
             from_email=from_email,
-            to=[appointment.email]
+            to=[appointment.email],
+            reply_to=[contact['email']] if is_valid_email(contact['email']) else None,
         )
         msg.attach_alternative(html_body, "text/html")
         msg.send(fail_silently=False)

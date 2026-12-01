@@ -317,10 +317,10 @@
     <!-- CLINIC ASSISTANCE BANNER -->
     <div class="text-center mt-4 text-muted small">
       <p class="mb-1">
-        <i class="bi bi-geo-alt-fill text-primary"></i> <strong>Niko Dental and Health Care</strong> • Campus Chowk, Campus Road, Dhangadhi 10900
+        <i class="bi bi-geo-alt-fill text-primary"></i> <strong>{% if appointment.branch %}{{ appointment.branch.name }}{% else %}Niko Dental and Health Care{% endif %}</strong> &bull; {% if appointment.branch and appointment.branch.location %}{{ appointment.branch.location }}{% else %}Campus Chowk, Campus Road, Dhangadhi 10900{% endif %}
       </p>
       <p class="mb-0 opacity-75">
-        Open Daily: 7:30 AM – 7:30 PM • Contact: 091-591181 / 981-2646607 / 984-8631371 • Email: Info@nikodental.com.np
+        {% if appointment.branch and appointment.branch.opening_hours %}{{ appointment.branch.opening_hours }}{% else %}Open Daily: 7:30 AM – 7:30 PM{% endif %} &bull; Contact: {% if appointment.branch and appointment.branch.phone %}{{ appointment.branch.phone }}{% else %}091-591181 / 981-2646607 / 984-8631371{% endif %} &bull; Email: {% if appointment.branch and appointment.branch.email %}{{ appointment.branch.email }}{% else %}Info@nikodental.com.np{% endif %}
       </p>
     </div>
 

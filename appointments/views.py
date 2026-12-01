@@ -13,9 +13,35 @@ from django_ratelimit.decorators import ratelimit
 from main.services.recaptcha import verify_recaptcha_token, get_client_ip
 
 from .models import Appointment, AppointmentFunnelEvent
-from main.models import Service, Doctor, SiteSettings
+from main.models import Service, Doctor, SiteSettings, Branch
 from main.services.whatsapp import queue_whatsapp_confirmation
-from main.services.email import queue_email_confirmation
+from main.services.email import (
+    queue_email_confirmation,
+    send_clinic_admin_alert,
+    build_appointment_email_details,
+)
+
+
+def _resolve_branch(branch_id_raw):
+    """Resolve an active Branch by ID, falling back to main or first active branch."""
+    if branch_id_raw:
+        try:
+            branch = Branch.objects.filter(id=int(str(branch_id_raw).strip()), is_active=True).first()
+            if branch:
+                return branch
+        except (ValueError, TypeError):
+            pass
+    return Branch.objects.filter(is_active=True).order_by('-is_main_branch', 'order', 'id').first()
+
+
+def _resolve_service(treatment_val):
+    """Resolve an active Service from slug or title substring."""
+    if not treatment_val:
+        return None
+    service = Service.objects.filter(slug=treatment_val, is_active=True).first()
+    if not service:
+        service = Service.objects.filter(title__icontains=treatment_val, is_active=True).first()
+    return service
 
 def validate_nepal_phone(phone: str) -> bool:
   
@@ -60,6 +86,8 @@ def appointment_funnel_view(request):
         treatment_val = request.POST.get('treatment', 'general-consultation').strip()
         preferred_date_str = request.POST.get('preferred_date', '').strip()
         preferred_time = request.POST.get('preferred_time', 'morning').strip()
+        branch_id_raw = request.POST.get('branch', '').strip() or request.POST.get('branch_id', '').strip()
+        doctor_id_raw = request.POST.get('doctor', '').strip() or request.POST.get('doctor_id', '').strip()
         message = request.POST.get('patient_message_content', '').strip() or request.POST.get('message', '').strip()
 
         if full_name and phone:
@@ -70,32 +98,32 @@ def appointment_funnel_view(request):
                 except ValueError:
                     pass
 
+            branch = _resolve_branch(branch_id_raw)
+            service = _resolve_service(treatment_val)
+            doctor = None
+            if doctor_id_raw.isdigit():
+                doctor = Doctor.objects.filter(id=int(doctor_id_raw), is_active=True).first()
+
             appointment = Appointment.objects.create(
                 full_name=full_name,
                 phone=phone,
                 email=email,
-                treatment=treatment_val,
+                service=service,
+                treatment=service.slug if service else (treatment_val if treatment_val in dict(Appointment.TREATMENT_CHOICES) else ''),
                 preferred_date=preferred_date,
                 preferred_time=preferred_time,
+                doctor=doctor,
+                branch=branch,
                 message=message,
                 status='pending'
             )
 
-            # Notifications
+            # Notifications (Admin alert routes directly to selected branch email)
             try:
-                from main.services.email import send_clinic_admin_alert
                 send_clinic_admin_alert(appointment, 'appointment')
                 queue_whatsapp_confirmation(appointment.full_name, appointment.phone, 'appointment', appointment.id)
                 if appointment.email:
-                    details = {
-                        'booking_id': appointment.display_booking_id,
-                        'appointment_number': appointment.display_booking_id,
-                        'access_token': appointment.access_token,
-                        'preferred_date': appointment.preferred_date.strftime('%B %d, %Y') if appointment.preferred_date else 'Flexible',
-                        'preferred_time': appointment.get_preferred_time_display() or 'Flexible',
-                        'treatment': appointment.service.title if getattr(appointment, 'service', None) else 'General Dental Consultation',
-                        'doctor': appointment.doctor.name if getattr(appointment, 'doctor', None) else 'Niko Dental Clinical Team',
-                    }
+                    details = build_appointment_email_details(appointment)
                     queue_email_confirmation(appointment.full_name, appointment.email, 'appointment', appointment.id, details=details)
             except Exception as e:
                 print(f"Notification error: {e}")
@@ -104,6 +132,7 @@ def appointment_funnel_view(request):
 
     treatment_slug = request.GET.get('treatment', '').strip().lower()
     doctor_id = request.GET.get('doctor', '').strip()
+    branch_param = request.GET.get('branch', '').strip()
     appointment_type = request.GET.get('type', 'consultation')
     pricing_option = request.GET.get('option', '')
     quantity = request.GET.get('qty', '1')
@@ -111,6 +140,7 @@ def appointment_funnel_view(request):
 
     active_services = Service.objects.filter(is_active=True).order_by('order', 'title')
     active_doctors = Doctor.objects.filter(is_active=True).order_by('order', 'name')
+    active_branches = Branch.objects.filter(is_active=True).order_by('-is_main_branch', 'order', 'name')
     settings = SiteSettings.objects.first()
 
     # Preselected service if valid
@@ -125,11 +155,18 @@ def appointment_funnel_view(request):
     if doctor_id and doctor_id.isdigit():
         preselected_doctor = active_doctors.filter(id=int(doctor_id)).first()
 
+    # Preselected branch if valid
+    preselected_branch = None
+    if branch_param and branch_param.isdigit():
+        preselected_branch = active_branches.filter(id=int(branch_param)).first()
+
     context = {
         'services': active_services,
         'doctors': active_doctors,
+        'branches': active_branches,
         'preselected_service': preselected_service,
         'preselected_doctor': preselected_doctor,
+        'preselected_branch': preselected_branch,
         'preselected_type': appointment_type,
         'pricing_option': pricing_option,
         'quantity': quantity,
@@ -170,6 +207,7 @@ def submit_appointment_ajax(request):
     preferred_date_str = data.get('preferred_date', '').strip()
     preferred_time = data.get('preferred_time', '').strip()
     doctor_id = data.get('doctor_id')
+    branch_id = data.get('branch_id') or data.get('branch')
     message = data.get('patient_message_content', '').strip() or data.get('message', '').strip()
     pricing_option = data.get('pricing_option', '').strip()
     quantity_str = data.get('quantity', '1')
@@ -230,12 +268,8 @@ def submit_appointment_ajax(request):
             'redirect_url': recent_duplicate.get_confirmation_url()
         })
 
-    # 3. Resolve Service & Doctor
-    service = None
-    if treatment_slug:
-        service = Service.objects.filter(slug=treatment_slug, is_active=True).first()
-        if not service:
-            service = Service.objects.filter(title__icontains=treatment_slug, is_active=True).first()
+    # 3. Resolve Service, Doctor & Branch
+    service = _resolve_service(treatment_slug)
 
     doctor = None
     if doctor_id:
@@ -243,6 +277,8 @@ def submit_appointment_ajax(request):
             doctor = Doctor.objects.filter(id=int(doctor_id), is_active=True).first()
         except (ValueError, TypeError):
             pass
+
+    branch = _resolve_branch(branch_id)
 
     try:
         quantity = max(1, int(quantity_str))
@@ -263,6 +299,7 @@ def submit_appointment_ajax(request):
         preferred_date=preferred_date,
         preferred_time=preferred_time,
         doctor=doctor,
+        branch=branch,
         message=message,
         status='pending',
         utm_source=utm_source,
@@ -288,9 +325,8 @@ def submit_appointment_ajax(request):
             metadata={'booking_id': appointment.display_booking_id, 'appointment_number': appointment.display_booking_id}
         )
 
-    # 6. Queue WhatsApp & Email Notifications
+    # 6. Queue WhatsApp & Email Notifications (routes alert to booked branch email)
     try:
-        from main.services.email import send_clinic_admin_alert
         send_clinic_admin_alert(appointment, 'appointment')
         queue_whatsapp_confirmation(appointment.full_name, appointment.phone, 'appointment', appointment.id)
     except Exception as e:
@@ -298,15 +334,7 @@ def submit_appointment_ajax(request):
 
     if appointment.email:
         try:
-            details = {
-                'booking_id': appointment.display_booking_id,
-                'appointment_number': appointment.display_booking_id,
-                'access_token': appointment.access_token,
-                'preferred_date': appointment.preferred_date.strftime('%B %d, %Y') if appointment.preferred_date else 'Flexible',
-                'preferred_time': appointment.get_preferred_time_display() or 'Flexible',
-                'treatment': appointment.service.title if appointment.service else (treatment_slug.title() or 'General Consultation'),
-                'doctor': appointment.doctor.name if appointment.doctor else 'Niko Dental Clinical Team',
-            }
+            details = build_appointment_email_details(appointment)
             queue_email_confirmation(appointment.full_name, appointment.email, 'appointment', appointment.id, details=details)
         except Exception as e:
             print(f"Error sending patient email: {e}")
@@ -318,6 +346,7 @@ def submit_appointment_ajax(request):
         'appointment_number': appointment.display_booking_id,
         'full_name': appointment.full_name,
         'phone': appointment.phone,
+        'branch': appointment.branch.name if appointment.branch else 'Niko Dental and Health Care',
         'preferred_date': appointment.preferred_date.strftime('%B %d, %Y'),
         'preferred_time': appointment.get_preferred_time_display() or 'Flexible',
         'treatment': appointment.service.title if appointment.service else (treatment_slug.title() or 'General Consultation'),

@@ -9,7 +9,7 @@ def get_active_doctors():
 
 @register.simple_tag
 def get_active_branches():
-    return Branch.objects.all().order_by('order')
+    return Branch.objects.filter(is_active=True).order_by('-is_main_branch', 'order', 'name')
 
 @register.simple_tag
 def get_active_services():

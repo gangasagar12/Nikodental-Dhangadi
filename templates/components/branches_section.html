@@ -249,7 +249,7 @@
                   {% endif %}
 
                   <div class="cf-branch-actions mt-auto">
-                    <a href="{% url 'appointments:book' %}" class="cf-btn-branch-book">
+                    <a href="{% url 'appointments:book' %}?branch={{ branch.id }}" class="cf-btn-branch-book">
                       <span>{% trans "Book at this Branch" %}</span> &rarr;
                     </a>
                     {% if branch.map_url %}
@@ -307,7 +307,7 @@
               {% endif %}
 
               <div class="cf-branch-actions mt-auto">
-                <a href="{% url 'appointments:book' %}" class="cf-btn-branch-book">
+                <a href="{% url 'appointments:book' %}?branch={{ branch.id }}" class="cf-btn-branch-book">
                   <span>{% trans "Book Slot" %}</span> &rarr;
                 </a>
                 {% if branch.map_url %}

@@ -1,60 +1,125 @@
 {% load static i18n form_tags %}
+{% get_active_branches as clinic_branches %}
+{% get_active_services as active_services %}
 
 <style>
-  /* ── Full-Width Background Dental Operatory Appointment Section ── */
+  /* ── Clean Modern Appointment Workstation (No Cluttered Background Image) ── */
   .cf-operatory-appointment-section {
     position: relative;
-    background-image: url("{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}");
-    background-size: cover;
-    background-position: center left;
-    background-repeat: no-repeat;
-    min-height: 640px;
-    padding: 75px 0;
-    display: flex;
-    align-items: center;
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    padding: 68px 0;
+    border-top: 1px solid #F1F5F9;
+  }
+
+  .cf-app-workstation-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 24px;
     overflow: hidden;
+    box-shadow: 0 20px 50px rgba(13, 26, 49, 0.08);
   }
 
-  /* Gradient Overlay: Soft on Left to showcase the clinic chair, clean white-wash on Right for the form */
-  .cf-operatory-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0.15) 0%,
-      rgba(255, 255, 255, 0.55) 35%,
-      rgba(255, 255, 255, 0.92) 55%,
-      rgba(255, 255, 255, 0.98) 100%
-    );
-    pointer-events: none;
-    z-index: 1;
+  /* Left Branch Details Summary Card */
+  .cf-app-branch-panel {
+    background: linear-gradient(160deg, #0D1A31 0%, #0583C2 65%, #0D9488 100%);
+    color: #FFFFFF;
+    padding: 36px 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
-  .cf-operatory-container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
+  .cf-branch-pill-kicker {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #CCFBF1;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    width: fit-content;
   }
 
-  /* Form Container on the Right Side */
+  .cf-branch-preview-title {
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .cf-branch-preview-list {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cf-branch-preview-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-bottom: 12px;
+  }
+
+  .cf-branch-preview-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .cf-bp-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #99F6E4;
+    margin-bottom: 2px;
+  }
+
+  .cf-bp-val {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+  }
+
+  .cf-branch-notify-note {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    color: #E0F2FE;
+    line-height: 1.55;
+  }
+
+  /* Right Form Panel */
   .cf-app-form-wrap {
-    padding: 10px;
+    padding: 38px 42px;
+    background: #FFFFFF;
   }
 
   .cf-app-badge-tag {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(2, 132, 199, 0.1);
-    color: #0583C2;
-    border: 1px solid rgba(2, 132, 199, 0.25);
+    background: rgba(13, 148, 136, 0.1);
+    color: #0D9488;
+    border: 1px solid rgba(13, 148, 136, 0.25);
     padding: 4px 14px;
     border-radius: 50px;
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .cf-app-heading {
@@ -63,20 +128,19 @@
     font-weight: 800;
     color: #0B2545;
     line-height: 1.2;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     letter-spacing: -0.5px;
   }
 
   .cf-app-sub {
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: #64748B;
     margin-bottom: 24px;
     line-height: 1.6;
   }
 
-  /* Form Labels & Inputs Matching Clean Reference */
   .cf-app-label {
-    font-family: var(--cf-font-body, 'Inter', sans-serif);
+    font-family: var(--cf-font-body, 'Plus Jakarta Sans', sans-serif);
     font-size: 0.88rem;
     font-weight: 600;
     color: #1E293B;
@@ -90,14 +154,13 @@
   }
 
   .cf-app-input {
-    background: #FFFFFF !important;
+    background: #F8FAFC !important;
     border: 1.5px solid #E2E8F0 !important;
     border-radius: 10px !important;
     padding: 12px 16px !important;
     font-size: 0.92rem !important;
     color: #0F172A !important;
     transition: all 0.2s ease !important;
-    box-shadow: 0 2px 6px rgba(11, 37, 69, 0.02) !important;
     width: 100%;
   }
 
@@ -108,19 +171,18 @@
 
   .cf-app-input:focus {
     border-color: #0583C2 !important;
-    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12) !important;
+    box-shadow: 0 0 0 4px rgba(5, 131, 194, 0.12) !important;
     outline: none !important;
     background: #FFFFFF !important;
   }
 
   textarea.cf-app-input {
-    min-height: 110px;
+    min-height: 98px;
     resize: vertical;
   }
 
-  /* Submit Button Matching Brand Primary System */
   .cf-app-submit-btn {
-    background: linear-gradient(135deg, #0583C2 0%, #0369A1 100%) !important;
+    background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%) !important;
     color: #FFFFFF !important;
     font-family: var(--cf-font-nav, 'Plus Jakarta Sans', sans-serif);
     font-weight: 700;
@@ -129,7 +191,7 @@
     border-radius: 50px;
     border: none;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+    box-shadow: 0 4px 16px rgba(13, 148, 136, 0.3);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     display: inline-flex;
     align-items: center;
@@ -139,26 +201,19 @@
   }
 
   .cf-app-submit-btn:hover {
-    background: linear-gradient(135deg, #0369A1 0%, #075985 100%) !important;
+    background: linear-gradient(135deg, #0369A1 0%, #0F766E 100%) !important;
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45);
+    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.42);
     color: #FFFFFF !important;
-  }
-
-  .cf-app-submit-btn:active {
-    transform: translateY(0);
   }
 
   @media (max-width: 991.98px) {
     .cf-operatory-appointment-section {
-      background-position: center center;
-      padding: 50px 0;
+      padding: 44px 0;
     }
-    .cf-operatory-overlay {
-      background: rgba(255, 255, 255, 0.95);
-    }
-    .cf-app-heading {
-      font-size: 1.9rem;
+    .cf-app-form-wrap,
+    .cf-app-branch-panel {
+      padding: 28px 20px;
     }
     .cf-app-submit-btn {
       width: 100%;
@@ -166,136 +221,193 @@
   }
 </style>
 
-<!-- ── Background Dental Operatory Appointment Section ── -->
 <section class="cf-operatory-appointment-section" id="cfAppointmentBooking">
-  <div class="cf-operatory-overlay"></div>
+  <div class="container">
+    <div class="cf-app-workstation-card">
+      <div class="row g-0 align-items-stretch">
 
-  <div class="container cf-operatory-container">
-    <div class="row justify-content-end">
-      
-      <!-- Right Form Column (Spanning Right 7 to 8 Columns) -->
-      <div class="col-lg-7 col-xl-7 col-md-12">
-        <div class="cf-app-form-wrap">
-          
-          <div class="cf-app-badge-tag">
-             {% trans "Appointment Desk" %}
+        <!-- Left Column: Selected Branch Live Desk Summary -->
+        <div class="col-lg-4">
+          <div class="cf-app-branch-panel">
+            <div>
+              <span class="cf-branch-pill-kicker">{% trans "Selected Branch Desk" %}</span>
+              <h3 class="cf-branch-preview-title" id="branchPreviewName">
+                {% if preselected_branch %}{{ preselected_branch.name }}{% elif clinic_branches %}{{ clinic_branches.0.name }}{% else %}Niko Dental and Health Care{% endif %}
+              </h3>
+              <p class="small mb-0" style="color: #E0F2FE;" id="branchPreviewLocation">
+                {% if preselected_branch %}{{ preselected_branch.location }}{% elif clinic_branches %}{{ clinic_branches.0.location }}{% else %}Campus Chowk, Campus Road, Dhangadhi{% endif %}
+              </p>
+
+              <ul class="cf-branch-preview-list">
+                <li class="cf-branch-preview-item">
+                  <span class="cf-bp-label">{% trans "Direct Phone" %}</span>
+                  <span class="cf-bp-val" id="branchPreviewPhone">
+                    {% if preselected_branch %}{{ preselected_branch.phone }}{% elif clinic_branches %}{{ clinic_branches.0.phone }}{% else %}091-591181 / 981-2646607{% endif %}
+                  </span>
+                </li>
+                <li class="cf-branch-preview-item">
+                  <span class="cf-bp-label">{% trans "Branch Notification Email" %}</span>
+                  <span class="cf-bp-val" id="branchPreviewEmail">
+                    {% if preselected_branch %}{{ preselected_branch.email }}{% elif clinic_branches %}{{ clinic_branches.0.email }}{% else %}info@nikodental.com.np{% endif %}
+                  </span>
+                </li>
+                <li class="cf-branch-preview-item">
+                  <span class="cf-bp-label">{% trans "Opening Hours" %}</span>
+                  <span class="cf-bp-val" id="branchPreviewHours">
+                    {% if preselected_branch %}{{ preselected_branch.opening_hours }}{% elif clinic_branches %}{{ clinic_branches.0.opening_hours }}{% else %}7:30 AM – 7:30 PM (Sun – Sat){% endif %}
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cf-branch-notify-note">
+              {% trans "Your appointment confirmation and alert are dispatched directly to the selected clinic branch desk for priority scheduling." %}
+            </div>
           </div>
-          <h2 class="cf-app-heading">{% trans "Schedule Your Smile Visit" %}</h2>
-          <p class="cf-app-sub">{% trans "Request an appointment with our specialist dental team in Campus Chowk, Dhangadhi." %}</p>
+        </div>
 
-          <form action="{% url 'appointments:book' %}" method="POST" id="cfDirectAppointmentForm">
-            {% csrf_token %}
-            <input type="hidden" name="form_type" value="appointment">
-            <input type="hidden" name="appointment_type" value="consultation">
-
-            <!-- 1. Honeypot Field (Invisible to human users, traps automated bots) -->
-            <div style="position: absolute; left: -9999px; top: -9999px; height: 0; width: 0; overflow: hidden; opacity: 0; pointer-events: none;" aria-hidden="true">
-              <label for="appWebsiteCheck">Do not fill this field</label>
-              <input type="text" name="website_url_check" id="appWebsiteCheck" tabindex="-1" autocomplete="off" value="">
+        <!-- Right Column: Appointment Form -->
+        <div class="col-lg-8">
+          <div class="cf-app-form-wrap">
+            <div class="cf-app-badge-tag">
+              {% trans "Appointment Desk" %}
             </div>
+            <h2 class="cf-app-heading">{% trans "Schedule Your Smile Visit" %}</h2>
+            <p class="cf-app-sub">{% trans "Choose your preferred branch and submit your details to book your consultation." %}</p>
 
-            <!-- 2. reCAPTCHA v3 / Security Token Carrier -->
-            <input type="hidden" name="g-recaptcha-response" id="gRecaptchaResponseApp" value="">
+            <form action="{% url 'appointments:book' %}" method="POST" id="cfDirectAppointmentForm">
+              {% csrf_token %}
+              <input type="hidden" name="form_type" value="appointment">
+              <input type="hidden" name="appointment_type" value="{{ preselected_type|default:'consultation' }}">
 
-            {% if CLOUDFLARE_TURNSTILE_SITE_KEY %}
-            <div class="col-12 mb-2">
-              <div class="cf-turnstile" data-sitekey="{{ CLOUDFLARE_TURNSTILE_SITE_KEY }}" data-theme="light"></div>
-            </div>
-            {% endif %}
-
-            <div class="row g-3">
-              
-              <!-- Row 1: Name & Email -->
-              <div class="col-md-6">
-                <label class="cf-app-label" for="appFullName">
-                  {% trans "Your Name" %} <span class="required-star">*</span>
-                </label>
-                <input type="text" name="full_name" id="appFullName" class="cf-app-input" placeholder="{% trans 'Full Name' %}" required autocomplete="name">
+              <!-- 1. Honeypot Field -->
+              <div style="position: absolute; left: -9999px; top: -9999px; height: 0; width: 0; overflow: hidden; opacity: 0; pointer-events: none;" aria-hidden="true">
+                <label for="appWebsiteCheck">Do not fill this field</label>
+                <input type="text" name="website_url_check" id="appWebsiteCheck" tabindex="-1" autocomplete="off" value="">
               </div>
 
-              <div class="col-md-6">
-                <label class="cf-app-label" for="appEmail">
-                  {% trans "Your Email Address" %} <span class="required-star">*</span>
-                </label>
-                <input type="email" name="email" id="appEmail" class="cf-app-input" placeholder="{% trans 'Email' %}" required autocomplete="email">
-              </div>
+              <!-- 2. Security Token Carrier -->
+              <input type="hidden" name="g-recaptcha-response" id="gRecaptchaResponseApp" value="">
 
-              <!-- Row 2: Contact Number & Appointment Date -->
-              <div class="col-md-6">
-                <label class="cf-app-label" for="appPhone">
-                  {% trans "Contact Number" %} <span class="required-star">*</span>
-                </label>
-                <input type="tel" name="phone" id="appPhone" class="cf-app-input" placeholder="{% trans 'Phone' %}" required autocomplete="tel">
+              {% if CLOUDFLARE_TURNSTILE_SITE_KEY %}
+              <div class="col-12 mb-2">
+                <div class="cf-turnstile" data-sitekey="{{ CLOUDFLARE_TURNSTILE_SITE_KEY }}" data-theme="light"></div>
               </div>
+              {% endif %}
 
-              <div class="col-md-6">
-                <label class="cf-app-label" for="appDate">
-                  {% trans "Appointment date" %} <span class="required-star">*</span>
-                </label>
-                <div class="position-relative">
-                  <input type="date" name="preferred_date" id="appDate" class="cf-app-input pe-5" placeholder="{% trans 'Requested Date' %}" required>
+              <div class="row g-3">
+                <!-- Row 0: Select Branch -->
+                <div class="col-12">
+                  <label class="cf-app-label" for="appBranch">
+                    {% trans "Select Clinic Branch" %} <span class="required-star">*</span>
+                  </label>
+                  <select name="branch" id="appBranch" class="cf-app-input form-select" required>
+                    {% for b in clinic_branches %}
+                    <option
+                      value="{{ b.id }}"
+                      data-name="{{ b.name }}"
+                      data-location="{{ b.location }}"
+                      data-phone="{{ b.phone }}"
+                      data-email="{{ b.email }}"
+                      data-hours="{{ b.opening_hours }}"
+                      {% if preselected_branch and preselected_branch.id == b.id %}selected{% elif not preselected_branch and forloop.first %}selected{% endif %}
+                    >
+                      {{ b.name }}{% if b.location %} — {{ b.location }}{% endif %}
+                    </option>
+                    {% empty %}
+                    <option value="">{% trans "Niko Dental and Health Care — Campus Chowk, Dhangadhi" %}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <!-- Row 1: Name & Email -->
+                <div class="col-md-6">
+                  <label class="cf-app-label" for="appFullName">
+                    {% trans "Your Name" %} <span class="required-star">*</span>
+                  </label>
+                  <input type="text" name="full_name" id="appFullName" class="cf-app-input" placeholder="{% trans 'Full Name' %}" required autocomplete="name">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="cf-app-label" for="appEmail">
+                    {% trans "Your Email Address" %} <span class="required-star">*</span>
+                  </label>
+                  <input type="email" name="email" id="appEmail" class="cf-app-input" placeholder="{% trans 'Email' %}" required autocomplete="email">
+                </div>
+
+                <!-- Row 2: Contact Number & Appointment Date -->
+                <div class="col-md-6">
+                  <label class="cf-app-label" for="appPhone">
+                    {% trans "Contact Number" %} <span class="required-star">*</span>
+                  </label>
+                  <input type="tel" name="phone" id="appPhone" class="cf-app-input" placeholder="{% trans 'Phone' %}" required autocomplete="tel">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="cf-app-label" for="appDate">
+                    {% trans "Appointment date" %} <span class="required-star">*</span>
+                  </label>
+                  <input type="date" name="preferred_date" id="appDate" class="cf-app-input" required>
+                </div>
+
+                <!-- Row 3: Treatment Selection & Preferred Time -->
+                <div class="col-md-6">
+                  <label class="cf-app-label" for="appTreatment">
+                    {% trans "Treatment / Service" %}
+                  </label>
+                  <select name="treatment" id="appTreatment" class="cf-app-input form-select">
+                    <option value="general-consultation" {% if not preselected_service %}selected{% endif %}>{% trans "General Dental Check-up & Consultation" %}</option>
+                    {% for s in active_services %}
+                    <option value="{{ s.slug }}" {% if preselected_service and preselected_service.id == s.id %}selected{% endif %}>{{ s.title }}</option>
+                    {% empty %}
+                    <option value="root-canal-treatment">{% trans "Root Canal Treatment (RCT)" %}</option>
+                    <option value="dental-implants">{% trans "Dental Implants" %}</option>
+                    <option value="teeth-whitening">{% trans "Cosmetic Teeth Whitening" %}</option>
+                    <option value="orthodontic-treatment-braces">{% trans "Orthodontics & Braces" %}</option>
+                    <option value="tooth-extraction">{% trans "Tooth Extraction" %}</option>
+                    <option value="dental-filling">{% trans "Tooth Fillings & Restoration" %}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="cf-app-label" for="appTime">
+                    {% trans "Preferred Time" %}
+                  </label>
+                  <select name="preferred_time" id="appTime" class="cf-app-input form-select">
+                    <option value="morning">{% trans "Morning (7:30 AM – 12:00 PM)" %}</option>
+                    <option value="afternoon" selected>{% trans "Afternoon (12:00 PM – 4:00 PM)" %}</option>
+                    <option value="evening">{% trans "Evening (4:00 PM – 7:30 PM)" %}</option>
+                  </select>
+                </div>
+
+                <!-- Row 4: Message -->
+                <div class="col-12">
+                  <label class="cf-app-label" for="appMessage">
+                    {% trans "Message" %}
+                  </label>
+                  <textarea name="patient_message_content" id="appMessage" class="cf-app-input" rows="3" placeholder="{% trans 'Your message or symptoms (optional)' %}"></textarea>
+                </div>
+
+                <!-- Row 5: Action Button -->
+                <div class="col-12 pt-2">
+                  <button type="submit" class="cf-app-submit-btn" id="cfAppSubmitBtn">
+                    {% trans "Book Appointment Now" %} &rarr;
+                  </button>
                 </div>
               </div>
-
-              <!-- Row 3: Treatment Selection (Optional/Smart) & Preferred Time -->
-              <div class="col-md-6">
-                <label class="cf-app-label" for="appTreatment">
-                  {% trans "Treatment / Service" %}
-                </label>
-                <select name="treatment" id="appTreatment" class="cf-app-input form-select">
-                  <option value="general-consultation" selected>{% trans "General Dental Check-up & Consultation" %}</option>
-                  {% for s in services %}
-                  <option value="{{ s.slug }}">{{ s.title }}</option>
-                  {% empty %}
-                  <option value="root-canal-treatment">{% trans "Root Canal Treatment (RCT)" %}</option>
-                  <option value="dental-implants">{% trans "Dental Implants" %}</option>
-                  <option value="teeth-whitening">{% trans "Cosmetic Teeth Whitening" %}</option>
-                  <option value="braces-orthodontics">{% trans "Orthodontics & Braces" %}</option>
-                  <option value="tooth-extraction">{% trans "Tooth Extraction" %}</option>
-                  <option value="dental-fillings">{% trans "Tooth Fillings & Restoration" %}</option>
-                  {% endfor %}
-                </select>
-              </div>
-
-              <div class="col-md-6">
-                <label class="cf-app-label" for="appTime">
-                  {% trans "Preferred Time" %}
-                </label>
-                <select name="preferred_time" id="appTime" class="cf-app-input form-select">
-                  <option value="morning">{% trans "Morning (7:30 AM – 11:30 AM)" %}</option>
-                  <option value="afternoon" selected>{% trans "Afternoon (11:30 AM – 4:00 PM)" %}</option>
-                  <option value="evening">{% trans "Evening (4:00 PM – 7:30 PM)" %}</option>
-                </select>
-              </div>
-
-              <!-- Row 4: Message (Renamed Anti-Bot Payload Key) -->
-              <div class="col-12">
-                <label class="cf-app-label" for="appMessage">
-                  {% trans "Message" %}
-                </label>
-                <textarea name="patient_message_content" id="appMessage" class="cf-app-input" rows="3" placeholder="{% trans 'Your message' %}"></textarea>
-              </div>
-
-              <!-- Row 5: Action Button -->
-              <div class="col-12 pt-2">
-                <button type="submit" class="cf-app-submit-btn" id="cfAppSubmitBtn">
-                  {% trans "Book Appointment Now" %}
-                </button>
-              </div>
-
-            </div>
-          </form>
-
+            </form>
+          </div>
         </div>
-      </div>
 
+      </div>
     </div>
   </div>
 </section>
 
 <script>
-  // Set minimum date to today/tomorrow
   document.addEventListener('DOMContentLoaded', function() {
+    // 1. Default date setup
     const dateInput = document.getElementById('appDate');
     if (dateInput) {
       const today = new Date();
@@ -310,6 +422,30 @@
         const tDd = String(tomorrow.getDate()).padStart(2, '0');
         dateInput.value = `${tYyyy}-${tMm}-${tDd}`;
       }
+    }
+
+    // 2. Live Branch Desk Preview sync
+    const branchSelect = document.getElementById('appBranch');
+    const nameEl = document.getElementById('branchPreviewName');
+    const locEl = document.getElementById('branchPreviewLocation');
+    const phoneEl = document.getElementById('branchPreviewPhone');
+    const emailEl = document.getElementById('branchPreviewEmail');
+    const hoursEl = document.getElementById('branchPreviewHours');
+
+    function syncBranchPreview() {
+      if (!branchSelect) return;
+      const opt = branchSelect.options[branchSelect.selectedIndex];
+      if (!opt) return;
+      if (opt.dataset.name && nameEl) nameEl.textContent = opt.dataset.name;
+      if (opt.dataset.location && locEl) locEl.textContent = opt.dataset.location;
+      if (opt.dataset.phone && phoneEl) phoneEl.textContent = opt.dataset.phone;
+      if (opt.dataset.email && emailEl) emailEl.textContent = opt.dataset.email;
+      if (opt.dataset.hours && hoursEl) hoursEl.textContent = opt.dataset.hours;
+    }
+
+    if (branchSelect) {
+      branchSelect.addEventListener('change', syncBranchPreview);
+      syncBranchPreview();
     }
   });
 </script>
