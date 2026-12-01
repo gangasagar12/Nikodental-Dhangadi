@@ -226,6 +226,53 @@
     margin-bottom: 20px;
   }
 
+  /* Hero Google Review Pill Widget */
+  .nd-hero-google-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 29, 48, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50px;
+    padding: 10px 22px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(8, 28, 51, 0.25);
+    margin-top: 6px;
+  }
+  .nd-hero-google-stars {
+    color: #FBBF24;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .nd-hero-google-top {
+    font-size: 0.92rem;
+    line-height: 1.3;
+    color: #FFFFFF;
+  }
+  .nd-hero-google-rating {
+    color: #FBBF24;
+    font-weight: 700;
+  }
+  .nd-hero-google-link {
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+  }
+  .nd-hero-google-link:hover {
+    color: #BAE6FD;
+  }
+  .nd-hero-google-sub {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
   .cf-hero-checklist {
     display: flex;
     flex-wrap: wrap;
@@ -927,6 +974,25 @@
         <p class="cf-hero-lead mb-3">
           {% trans "Best Dentist in Dhangadhi, Nepal | Professional Dental Clinic Near You" %}
         </p>
+
+        <!-- Automatic Google Review Pill Badge -->
+        {% if google_business %}
+        <div class="nd-hero-google-pill">
+          <div class="nd-hero-google-stars" aria-label="{{ google_business.google_rating|floatformat:1 }} out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div>
+            <div class="nd-hero-google-top">
+              <span class="nd-hero-google-rating">{{ google_business.google_rating|floatformat:1|default:"5.0" }} {% trans "Rating" %}</span>
+              <span class="mx-1 opacity-75">&middot;</span>
+              <a href="#google-reviews-section" class="nd-hero-google-link">
+                {{ google_business.review_count|default:"83" }} {% trans "Google Reviews" %}
+              </a>
+            </div>
+            <div class="nd-hero-google-sub">
+              {% trans "Verified patient feedback on Google Maps" %}
+            </div>
+          </div>
+        </div>
+        {% endif %}
       </div>
 
       <!-- Quick Inquiry / Send a Message Column -->
@@ -1588,6 +1654,9 @@
   {% render_seo_faqs 'local-seo' %}
 </div>
 
+
+<!-- 14. AUTOMATIC GOOGLE REVIEWS DISPLAY -->
+{% include 'components/google_reviews.html' %}
 
 <!-- 15. PATIENT STORIES & REVIEWS (UNIFIED MASTER SOCIAL PROOF - AT LAST OF HOMEPAGE) -->
 {% include 'components/patient_stories_reviews.html' %}

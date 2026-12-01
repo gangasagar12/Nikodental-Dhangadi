@@ -78,6 +78,22 @@ def google_reviews_context(request):
             cache_ttl = 21600
         cache.set('google_reviews_context_data', cached_data, cache_ttl)
 
+        # Trigger automatic non-blocking Google Places sync when API credentials are configured
+        api_key = os.getenv('GOOGLE_PLACES_API_KEY') or os.getenv('GOOGLE_MAPS_API_KEY')
+        place_id = os.getenv('GOOGLE_PLACE_ID')
+        if api_key and place_id and not cache.get('google_reviews_sync_lock'):
+            cache.set('google_reviews_sync_lock', True, cache_ttl)
+            import threading
+            from django.core.management import call_command
+
+            def _bg_sync():
+                try:
+                    call_command('sync_google_reviews', quiet=True)
+                except Exception:
+                    pass
+
+            threading.Thread(target=_bg_sync, daemon=True).start()
+
     return cached_data
 
 
