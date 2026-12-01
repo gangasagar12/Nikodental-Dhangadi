@@ -16,7 +16,6 @@ def seed_doctors():
         {
             "name": "Niko Dental Specialist Team",
             "designation": "Clinical Director & Senior Dental Surgeon",
-            "specialty": "general",
             "qualifications": "BDS (KU), NMC #32524, Advanced Endodontics Fellow",
             "nmc_number": "32524",
             "experience_years": 6,
@@ -29,7 +28,6 @@ def seed_doctors():
         {
             "name": "Bijaya Acharya",
             "designation": "Dental Surgeon & General Practitioner",
-            "specialty": "general",
             "qualifications": "BDS (KU)",
             "nmc_number": "40748",
             "experience_years": 2,
@@ -42,7 +40,6 @@ def seed_doctors():
         {
             "name": "Sudeep Subedi",
             "designation": "Consultant Prosthodontist & Implantologist",
-            "specialty": "implants",
             "qualifications": "MDS (BPKIHS, Dharan), BDS",
             "nmc_number": "13962",
             "experience_years": 4,
@@ -55,7 +52,6 @@ def seed_doctors():
         {
             "name": "Aarati Sharma",
             "designation": "Senior Orthodontic Consultant",
-            "specialty": "orthodontics",
             "qualifications": "BDS, MDS (Orthodontics & Dentofacial Orthopedics)",
             "nmc_number": "24185",
             "experience_years": 8,
@@ -68,7 +64,6 @@ def seed_doctors():
         {
             "name": "Pratik Adhikari",
             "designation": "Periodontist & Implant Surgeon",
-            "specialty": "periodontics",
             "qualifications": "BDS, MDS (Periodontology & Oral Implantology)",
             "nmc_number": "21950",
             "experience_years": 7,
@@ -81,7 +76,6 @@ def seed_doctors():
         {
             "name": "Sneha Shrestha",
             "designation": "Pediatric & Preventive Dental Surgeon",
-            "specialty": "pediatric",
             "qualifications": "BDS (Dental Surgeon)",
             "nmc_number": "34812",
             "experience_years": 4,
@@ -98,7 +92,6 @@ def seed_doctors():
             name=d["name"],
             defaults={
                 "designation": d["designation"],
-                "specialty": d["specialty"],
                 "qualifications": d["qualifications"],
                 "nmc_number": d["nmc_number"],
                 "experience_years": d["experience_years"],

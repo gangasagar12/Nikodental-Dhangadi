@@ -155,13 +155,8 @@
     <h3 class="cf-doc-name-title">{{ doc.display_name|default:doc.name }}</h3>
     <div class="cf-doc-role">{{ doc.designation }}</div>
 
-    <!-- Meta Details (Specialty, Qualifications, NMC) -->
+    <!-- Meta Details (Qualifications, NMC) -->
     <div class="cf-doc-meta-wrap">
-      {% if doc.display_specialty or doc.get_specialty_display %}
-      <span class="cf-doc-tag" style="background: #F0F9FF; color: #0583C2; border-color: #BAE6FD;">
-        {{ doc.display_specialty|default:doc.get_specialty_display }}
-      </span>
-      {% endif %}
       {% if doc.qualifications %}
       <span class="cf-doc-tag">{{ doc.qualifications }}</span>
       {% endif %}

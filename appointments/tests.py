@@ -23,7 +23,7 @@ class AppointmentConfirmationAndManagementTestCase(TestCase):
         )
         self.doctor = Doctor.objects.create(
             name="Niko Dental Specialist Team",
-            specialty="Dental Surgeon",
+            designation="Dental Surgeon",
             is_active=True
         )
         self.appointment = Appointment.objects.create(
@@ -201,7 +201,7 @@ class WhatsAppAndAutomatedReminderTestCase(TestCase):
         )
         self.doctor = Doctor.objects.create(
             name="Niko Dental Specialist Team",
-            specialty="Dental Surgeon",
+            designation="Dental Surgeon",
             is_active=True
         )
         self.tomorrow = timezone.localdate() + datetime.timedelta(days=1)

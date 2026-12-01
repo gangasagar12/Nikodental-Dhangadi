@@ -124,20 +124,8 @@ class Service(models.Model):
         return self.starting_price or "1,000"
 
 class Doctor(models.Model):
-    SPECIALTY_CHOICES = [
-        ('general', 'General Dentistry'),
-        ('cosmetic', 'Cosmetic Dentistry'),
-        ('orthodontics', 'Orthodontics'),
-        ('implants', 'Dental Implants'),
-        ('endodontics', 'Endodontics / Root Canal'),
-        ('pediatric', 'Pediatric Dentistry'),
-        ('oral_surgery', 'Oral Surgery'),
-        ('periodontics', 'Periodontics'),
-    ]
-
     name = models.CharField(max_length=120)
     designation = models.CharField(max_length=120, help_text="e.g. Chief Dental Surgeon")
-    specialty = models.CharField(max_length=50, choices=SPECIALTY_CHOICES, default='general')
     photo = models.ImageField(upload_to='doctors/', blank=True, null=True)
     bio = models.TextField(blank=True)
     qualifications = models.CharField(max_length=255, help_text="e.g. BDS, MDS, FICOI", blank=True)
@@ -154,25 +142,6 @@ class Doctor(models.Model):
         ordering = ['order', 'name']
         verbose_name = "Doctor"
         verbose_name_plural = "Doctors"
-
-    @property
-    def display_specialty(self):
-        """Returns localized specialty name in Nepali or English based on active language."""
-        from django.utils.translation import get_language
-        lang = get_language() or 'en'
-        specialty_map_ne = {
-            'general': 'साधारण दन्त चिकित्सा',
-            'cosmetic': 'कस्मेटिक दन्त चिकित्सा',
-            'orthodontics': 'अर्थोडोन्टिक्स (तार बाँध्ने)',
-            'implants': 'डेन्टल इम्प्लान्ट',
-            'endodontics': 'इन्डोडोन्टिक्स / रूट क्यानल',
-            'pediatric': 'बाल दन्त चिकित्सा',
-            'oral_surgery': 'मुख तथा दन्त शल्यक्रिया',
-            'periodontics': 'पेरियोडोन्टिक्स (गिजा उपचार)',
-        }
-        if lang.startswith('ne'):
-            return specialty_map_ne.get(self.specialty, self.get_specialty_display())
-        return self.get_specialty_display()
 
     @property
     def clean_name(self):
@@ -201,7 +170,7 @@ class Doctor(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.display_name} — {self.get_specialty_display()}"
+        return f"{self.display_name} — {self.designation}" if self.designation else self.display_name
 
     def get_certifications_list(self):
         """Returns certifications as a Python list."""

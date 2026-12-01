@@ -59,7 +59,7 @@ class DoctorForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = Doctor
         fields = [
-            'name', 'designation', 'specialty', 'photo', 'nmc_number',
+            'name', 'designation', 'photo', 'nmc_number',
             'experience_years', 'qualifications', 'languages', 'email',
             'linkedin', 'bio', 'certifications', 'order', 'is_active'
         ]

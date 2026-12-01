@@ -21,7 +21,6 @@
         <tr>
           <th>Order</th>
           <th>Doctor</th>
-          <th>Specialty</th>
           <th>NMC Reg #</th>
           <th>Experience</th>
           <th>Status</th>
@@ -47,7 +46,6 @@
               </div>
             </div>
           </td>
-          <td><span class="badge bg-light text-primary border">{{ doc.get_specialty_display }}</span></td>
           <td>
             {% if doc.nmc_number %}
             <span class="badge bg-light text-dark border font-monospace">{{ doc.nmc_number }}</span>
@@ -77,7 +75,7 @@
         </tr>
         {% empty %}
         <tr>
-          <td colspan="7" class="text-center py-5 text-muted">
+          <td colspan="6" class="text-center py-5 text-muted">
             <h5>No Doctors Added</h5>
             <p class="small mb-0">Click 'Add New Doctor' to create your first clinical specialist.</p>
           </td>

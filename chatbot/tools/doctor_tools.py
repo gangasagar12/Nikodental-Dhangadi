@@ -12,8 +12,6 @@ def get_doctor_information(name_or_specialty: Optional[str] = None) -> List[Dict
         term = name_or_specialty.strip().lower()
         matched = qs.filter(name__icontains=term)
         if not matched.exists():
-            matched = qs.filter(specialty__icontains=term)
-        if not matched.exists():
             matched = qs.filter(designation__icontains=term)
         if matched.exists():
             qs = matched
@@ -21,15 +19,14 @@ def get_doctor_information(name_or_specialty: Optional[str] = None) -> List[Dict
     doctors = []
     for doc in qs:
         doctors.append({
-            'name': f"Dr. {doc.name}",
+            'name': doc.display_name,
             'designation': doc.designation,
-            'specialty': doc.get_specialty_display(),
             'qualifications': doc.qualifications or "BDS, Senior Dental Surgeon",
             'nmc_number': doc.nmc_number or "NMC Registered",
             'experience_years': f"{doc.experience_years}+ years" if doc.experience_years else "Experienced",
             'certifications': doc.get_certifications_list(),
             'languages': doc.languages or "English, Nepali",
-            'bio': doc.bio or f"Dr. {doc.name} provides advanced, patient-first dental care at Niko Dental and Health Care Dhangadhi."
+            'bio': doc.bio or f"{doc.display_name} provides advanced, patient-first dental care at Niko Dental and Health Care Dhangadhi."
         })
 
     return doctors

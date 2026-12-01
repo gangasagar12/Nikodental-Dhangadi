@@ -19,9 +19,9 @@ class ServiceAdmin(ModelAdmin, TranslationAdmin):
 
 @admin.register(Doctor)
 class DoctorAdmin(ModelAdmin, TranslationAdmin):
-    list_display = ('name', 'designation', 'specialty', 'nmc_number', 'experience_years', 'order', 'is_active')
+    list_display = ('name', 'designation', 'nmc_number', 'experience_years', 'order', 'is_active')
     list_editable = ('order', 'is_active')
-    list_filter = ('specialty', 'is_active')
+    list_filter = ('is_active',)
     search_fields = ('name', 'designation', 'qualifications', 'nmc_number')
     ordering = ('order', 'name')
 

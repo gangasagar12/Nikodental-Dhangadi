@@ -57,7 +57,7 @@
         {% if appointment.doctor %}
         <div class="col-sm-6">
           <label class="small text-muted fw-bold">Assigned Specialist</label>
-          <div class="fw-bold text-dark">Dr. {{ appointment.doctor.name }} ({{ appointment.doctor.get_specialty_display }})</div>
+          <div class="fw-bold text-dark">{{ appointment.doctor.display_name }}{% if appointment.doctor.designation %} ({{ appointment.doctor.designation }}){% endif %}</div>
         </div>
         {% endif %}
         {% if appointment.branch %}

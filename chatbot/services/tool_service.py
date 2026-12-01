@@ -19,9 +19,8 @@ class ToolService:
         active_doctors = []
         for doc in Doctor.objects.filter(is_active=True).order_by('order', 'name'):
             active_doctors.append({
-                'name': f"Dr. {doc.name}",
+                'name': doc.display_name,
                 'designation': doc.designation,
-                'specialty': doc.get_specialty_display(),
                 'qualifications': doc.qualifications,
                 'nmc_number': doc.nmc_number,
                 'bio': doc.bio,
