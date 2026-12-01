@@ -1,60 +1,73 @@
 {% load static i18n %}
 
 <style>
-  /* ── Niko Dental Doctor Profile Card (Clean, Simple, 3-in-a-Row, No Keyword on Photo) ── */
+  /* ── Niko Dental Doctor Profile Card (Clean Circular Portrait, 3-in-a-Row, No Keyword on Photo) ── */
   .cf-doctor-card {
     background: #FFFFFF;
-    border-radius: 16px;
+    border-radius: 28px;
     overflow: hidden;
-    box-shadow: 0 4px 16px rgba(13, 26, 49, 0.05);
+    box-shadow: 0 6px 22px rgba(13, 26, 49, 0.05);
     border: 1px solid #E2E8F0;
     transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     width: 100%;
     margin: 0 auto;
+    padding: 28px 20px 22px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     height: 100%;
   }
   .cf-doctor-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(5, 131, 194, 0.12);
+    box-shadow: 0 14px 32px rgba(5, 131, 194, 0.12);
     border-color: #0583C2;
   }
   .cf-doc-photo-box {
     position: relative;
-    height: 240px;
-    width: 100%;
+    width: 156px;
+    height: 156px;
+    border-radius: 50%;
     overflow: hidden;
-    background: #081C33;
+    background: #F8FAFC;
+    padding: 4px;
+    border: 2.5px solid #0D9488;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.16);
+    margin: 0 auto 16px;
+    flex-shrink: 0;
   }
   .cf-doc-photo-box img {
     width: 100%;
     height: 100%;
+    border-radius: 50%;
     object-fit: cover;
-    object-position: top center;
+    object-position: center 18%;
     transition: transform 0.4s ease;
     display: block;
   }
   .cf-doctor-card:hover .cf-doc-photo-box img {
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
   .cf-doc-avatar-empty {
     width: 100%;
     height: 100%;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #081C33, #0583C2);
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 2.2rem;
+    background: linear-gradient(135deg, #0D9488, #0583C2);
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 2rem;
     font-weight: 800;
     letter-spacing: 1.5px;
   }
   .cf-doc-content {
-    padding: 16px 16px 18px 16px;
+    padding: 0;
     display: flex;
     flex-direction: column;
+    align-items: center;
     flex-grow: 1;
+    width: 100%;
     background: #FFFFFF;
   }
   .cf-doc-name-title {
@@ -62,20 +75,21 @@
     font-size: 1.15rem;
     font-weight: 700;
     color: #081C33;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
     line-height: 1.3;
   }
   .cf-doc-role {
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 600;
     color: #0583C2;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     line-height: 1.35;
   }
   .cf-doc-meta-wrap {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     margin-bottom: 8px;
   }
@@ -85,8 +99,8 @@
     color: #475569;
     font-size: 0.72rem;
     font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 4px;
+    padding: 3px 10px;
+    border-radius: 50px;
     border: 1px solid #E2E8F0;
   }
   .cf-doc-nmc-tag {
@@ -95,22 +109,22 @@
     color: #0D9488;
     font-size: 0.72rem;
     font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 4px;
+    padding: 3px 10px;
+    border-radius: 50px;
     border: 1px solid #CCFBF1;
   }
   .cf-doc-exp-badge {
     color: #0D9488;
     font-weight: 700;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     display: block;
   }
   .cf-doc-bio-simple {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: #64748B;
-    line-height: 1.5;
-    margin-top: 4px;
-    margin-bottom: 12px;
+    line-height: 1.55;
+    margin-top: 6px;
+    margin-bottom: 14px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -120,7 +134,7 @@
     background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
     color: #FFFFFF !important;
     border-radius: 50px;
-    padding: 8px 14px;
+    padding: 9px 18px;
     font-size: 0.84rem;
     font-weight: 700;
     text-decoration: none;
@@ -177,7 +191,7 @@
     {% endif %}
 
     <!-- Direct Booking CTA -->
-    <div class="d-flex gap-2 align-items-center mt-auto pt-2">
+    <div class="d-flex gap-2 align-items-center justify-content-center mt-auto pt-2 w-100">
       <a href="{% url 'appointments:book' %}?doctor={{ doc.id }}" class="cf-doc-btn-book flex-grow-1">
         <span>{% trans "Book Consultation" %}</span> &rarr;
       </a>
