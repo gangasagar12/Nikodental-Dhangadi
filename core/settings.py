@@ -250,8 +250,8 @@ from django.urls import reverse_lazy
 from django.templatetags.static import static
 
 UNFOLD = {
-    "SITE_TITLE": "Niko Dental and Health Care Admin",
-    "SITE_HEADER": "Niko Dental and Health Care",
+    "SITE_TITLE": "NikoDental",
+    "SITE_HEADER": "NikoDental",
     "SITE_URL": "/",
     "SITE_ICON": {
         "light": lambda request: static("main/img/niko-logo-emblem.png"),

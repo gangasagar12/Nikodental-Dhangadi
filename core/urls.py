@@ -16,6 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+
+admin.site.site_header = "NikoDental"
+admin.site.site_title = "NikoDental"
+admin.site.index_title = "NikoDental Administration"
 from django.conf import settings
 from django.conf.urls.static import static
 from appointments.admin_views import inquiries_dashboard
