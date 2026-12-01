@@ -145,43 +145,7 @@
   </div>
 </section>
 
-<!-- 3. MOST READ GUIDES (HORIZONTAL NUMBERED EDITORIAL SHELF) -->
-{% if popular_posts %}
-<section class="nd-popular-shelf">
-  <div class="container">
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
-      <div>
-        <span class="text-uppercase small fw-bold d-block mb-1" style="color: #0D9488; letter-spacing: 0.1em;">{% trans "Patient Favorites" %}</span>
-        <h2 class="fw-bold mb-0" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); font-size: 1.5rem; color: #0D1A31;">
-          {% trans "Most Read Dental Guides" %}
-        </h2>
-      </div>
-      <a href="https://wa.me/9779812646607" target="_blank" rel="noopener" class="btn btn-sm rounded-pill px-4 fw-bold text-white" style="background: #0D9488;">
-        {% trans "Ask on WhatsApp" %}
-      </a>
-    </div>
-
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-      {% for pop in popular_posts %}
-      <div class="col">
-        <a href="{% url 'blogs:post_detail' pop.slug %}" class="nd-pop-rank-card">
-          <div class="nd-pop-number">0{{ forloop.counter }}</div>
-          <div class="text-uppercase fw-bold mb-2" style="font-size: 0.72rem; letter-spacing: 0.08em; color: #0583C2;">
-            {{ pop.category.name }}
-          </div>
-          <h3 class="nd-pop-rank-title">{{ pop.title }}</h3>
-          <div class="mt-auto pt-2 text-muted small">
-            {{ pop.published_date|date:"M d, Y" }} &bull; {{ pop.reading_time }}
-          </div>
-        </a>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- 4. CTA STRIP -->
+<!-- 3. CTA STRIP -->
 <div class="nd-cta-strip" id="consult">
   <div class="cta-inner container text-center py-5">
     <h2 class="mb-3 text-white fw-bold" style="font-size: clamp(1.4rem, 2.5vw, 1.85rem);">{% trans "Have Questions About Your Dental Health?" %}</h2>
