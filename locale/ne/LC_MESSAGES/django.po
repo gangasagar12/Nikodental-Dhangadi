@@ -12727,3 +12727,27 @@ msgstr "धनगढी, नेपालको उत्कृष्ट डे�
 
 msgid "As the leading dentist in Dhangadhi, our state-of-the-art dental clinic combines advanced technology with compassionate care. Our team of experienced general dentists and specialized orthodontists is dedicated to providing exceptional dental services."
 msgstr "धनगढीको प्रमुख दन्त सेवा प्रदायकको रूपमा, हाम्रो अत्याधुनिक डेन्टल क्लिनिकले उन्नत प्रविधि र संवेदनशील हेरचाहको संयोजन गर्दछ। हाम्रा अनुभवी जनरल डेन्टिस्ट र विशेषज्ञ अर्थोडोन्टिस्टहरूको टोली उत्कृष्ट दन्त सेवा प्रदान गर्न समर्पित छ।"
+
+msgid "Our Branch"
+msgstr "हाम्रा शाखाहरू"
+
+msgid "All Clinic Branches →"
+msgstr "सबै क्लिनिक शाखाहरू →"
+
+msgid "Services Available at"
+msgstr "उपलब्ध सेवाहरू —"
+
+msgid "Contact Details"
+msgstr "सम्पर्क विवरण"
+
+msgid "Branch Location Map"
+msgstr "शाखा स्थान नक्सा"
+
+msgid "Open Full Map & Directions"
+msgstr "पूर्ण नक्सा र दिशा खोल्नुहोस्"
+
+msgid "Explore Our Other Branches"
+msgstr "हाम्रा अन्य शाखाहरू हेर्नुहोस्"
+
+msgid "Select Clinic Branch"
+msgstr "क्लिनिक शाखा छान्नुहोस्"

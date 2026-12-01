@@ -16,6 +16,10 @@ urlpatterns = [
     path('gallery/', views.clinic_gallery, name='clinic_gallery'),
     path('gallery/smile-transformations/', views.smile_transformations, name='smile_transformations'),
 
+    # Branches section
+    path('branches/', views.branches_list, name='branches_list'),
+    path('branches/<int:pk>/', views.branch_detail, name='branch_detail'),
+
     # Services section
     path('services/', views.services_list, name='services_list'),
     path('services/<slug:slug>/', views.service_detail, name='service_detail'),

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Our Clinic Branches" %} — Niko Dental and Health Care{% endblock %}
+{% block meta_description %}{% trans "Explore all Niko Dental and Health Care branches, available specialist services, contact details, and interactive Google Maps locations." %}{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white border-bottom">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb mb-0 small">
+        <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-muted text-decoration-none">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item active fw-semibold" style="color: #0583C2;">{% trans "Our Branch" %}</li>
+      </ol>
+    </nav>
+    <h1 class="fw-bold mb-2" style="font-family: var(--cf-font-head, 'Outfit', sans-serif); font-size: clamp(1.65rem, 2.8vw, 2rem); color: #0D1A31;">
+      {% trans "Our Clinic Branches" %}
+    </h1>
+    <p class="text-muted mb-0" style="max-width: 660px;">
+      {% trans "Select any branch below to view full treatment services, branch contact information, interactive directions map, and online booking." %}
+    </p>
+  </div>
+</section>
+
+{% include 'components/branches_section.html' with branches=branches %}
+{% endblock %}

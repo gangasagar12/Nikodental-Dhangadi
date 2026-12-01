@@ -1,4 +1,5 @@
-{% load static i18n seo_tags %}
+{% load static i18n seo_tags form_tags %}
+{% get_active_branches as nav_branches %}
 
 <!-- =========================================================================
      ROW 1: Top Utility Bar (Black / Deep Navy Part)
@@ -122,6 +123,25 @@
           </a>
         </li>
 
+        <!-- Our Branch Dropdown -->
+        <li class="nd-nav-item position-relative">
+          <a href="{% url 'main:branches_list' %}" class="nd-nav-link nd-nav-dropdown-toggle {% if 'branch' in request.resolver_match.url_name %}active{% endif %}">
+            {% trans "Our Branch" %} <span class="nd-dropdown-arrow">▾</span>
+          </a>
+          <div class="nd-simple-dropdown" style="min-width: 280px;">
+            {% for br in nav_branches %}
+            <a href="{% url 'main:branch_detail' br.id %}" class="nd-dropdown-item">
+              <span class="d-block fw-bold" style="color: #0D1A31;">{% if request.LANGUAGE_CODE == 'ne' and br.name_ne %}{{ br.name_ne }}{% else %}{{ br.name }}{% endif %}</span>
+              {% if br.location %}
+              <small class="d-block text-muted fw-normal" style="font-size: 0.74rem; line-height: 1.3;">{% if request.LANGUAGE_CODE == 'ne' and br.location_ne %}{{ br.location_ne }}{% else %}{{ br.location }}{% endif %}</small>
+              {% endif %}
+            </a>
+            {% empty %}
+            <a href="{% url 'main:branches_list' %}" class="nd-dropdown-item">{% trans "Dhangadhi Central Clinic" %}</a>
+            {% endfor %}
+          </div>
+        </li>
+
         <!-- Smile Gallery Dropdown -->
         <li class="nd-nav-item position-relative">
           <a href="{% url 'main:clinic_gallery' %}" class="nd-nav-link nd-nav-dropdown-toggle {% if 'gallery' in request.resolver_match.url_name or 'transformation' in request.resolver_match.url_name %}active{% endif %}">
@@ -232,6 +252,24 @@
         <a href="{% url 'main:doctors' %}" class="nd-mobile-link {% if request.resolver_match.url_name == 'doctors' %}active{% endif %}">
           {% trans "Our Doctors" %}
         </a>
+      </li>
+
+      <!-- Collapsible Our Branch for Mobile -->
+      <li>
+        <a class="nd-mobile-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#mobBranches" role="button" aria-expanded="false" aria-controls="mobBranches">
+          <span>{% trans "Our Branch" %}</span>
+          <span class="small text-muted">▾</span>
+        </a>
+        <div class="collapse" id="mobBranches">
+          <div class="nd-mobile-sublist px-3 py-2">
+            {% for br in nav_branches %}
+            <a href="{% url 'main:branch_detail' br.id %}" class="nd-mobile-sublink">
+              {% if request.LANGUAGE_CODE == 'ne' and br.name_ne %}{{ br.name_ne }}{% else %}{{ br.name }}{% endif %}
+            </a>
+            {% endfor %}
+            <a href="{% url 'main:branches_list' %}" class="nd-mobile-sublink fw-bold text-primary">{% trans "All Clinic Branches →" %}</a>
+          </div>
+        </div>
       </li>
       
       <!-- Collapsible Smile Gallery for Mobile -->

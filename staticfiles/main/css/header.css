@@ -181,13 +181,13 @@
 
 /* Desktop Nav Links */
 .nd-nav-list {
-  gap: 1.35rem;
+  gap: 1.05rem;
 }
 
 .nd-nav-link {
   color: #1E293B;
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   padding: 8px 0;
   position: relative;
@@ -195,6 +195,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
 }
 
 .nd-dropdown-arrow {

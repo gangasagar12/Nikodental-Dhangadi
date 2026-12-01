@@ -212,7 +212,11 @@
               
               <div class="col-md-7 d-flex flex-column">
                 <div class="cf-branch-body">
-                  <h3 class="cf-branch-title">{% if request.LANGUAGE_CODE == 'ne' and branch.name_ne %}{{ branch.name_ne }}{% else %}{{ branch.name }}{% endif %}</h3>
+                  <h3 class="cf-branch-title">
+                    <a href="{% url 'main:branch_detail' branch.id %}" class="text-decoration-none" style="color: inherit;">
+                      {% if request.LANGUAGE_CODE == 'ne' and branch.name_ne %}{{ branch.name_ne }}{% else %}{{ branch.name }}{% endif %}
+                    </a>
+                  </h3>
                   <div class="cf-branch-location">{% if request.LANGUAGE_CODE == 'ne' and branch.location_ne %}{{ branch.location_ne }}{% else %}{{ branch.location }}{% endif %}</div>
                   
                   <p class="cf-branch-desc">
@@ -249,12 +253,15 @@
                   {% endif %}
 
                   <div class="cf-branch-actions mt-auto">
+                    <a href="{% url 'main:branch_detail' branch.id %}" class="cf-btn-branch-map">
+                      <span>{% trans "View Branch" %}</span> &rarr;
+                    </a>
                     <a href="{% url 'appointments:book' %}?branch={{ branch.id }}" class="cf-btn-branch-book">
                       <span>{% trans "Book at this Branch" %}</span> &rarr;
                     </a>
                     {% if branch.map_url %}
                     <a href="{{ branch.map_url }}" target="_blank" rel="noopener noreferrer" class="cf-btn-branch-map">
-                      <span>{% trans "Get Directions" %}</span> &rarr;
+                      <span>{% trans "Directions" %}</span> &rarr;
                     </a>
                     {% endif %}
                   </div>
@@ -276,7 +283,11 @@
             </div>
 
             <div class="cf-branch-body">
-              <h3 class="cf-branch-title">{% if request.LANGUAGE_CODE == 'ne' and branch.name_ne %}{{ branch.name_ne }}{% else %}{{ branch.name }}{% endif %}</h3>
+              <h3 class="cf-branch-title">
+                <a href="{% url 'main:branch_detail' branch.id %}" class="text-decoration-none" style="color: inherit;">
+                  {% if request.LANGUAGE_CODE == 'ne' and branch.name_ne %}{{ branch.name_ne }}{% else %}{{ branch.name }}{% endif %}
+                </a>
+              </h3>
               <div class="cf-branch-location">{% if request.LANGUAGE_CODE == 'ne' and branch.location_ne %}{{ branch.location_ne }}{% else %}{{ branch.location }}{% endif %}</div>
               
               <p class="cf-branch-desc">
@@ -307,6 +318,9 @@
               {% endif %}
 
               <div class="cf-branch-actions mt-auto">
+                <a href="{% url 'main:branch_detail' branch.id %}" class="cf-btn-branch-map">
+                  <span>{% trans "View Details" %}</span> &rarr;
+                </a>
                 <a href="{% url 'appointments:book' %}?branch={{ branch.id }}" class="cf-btn-branch-book">
                   <span>{% trans "Book Slot" %}</span> &rarr;
                 </a>

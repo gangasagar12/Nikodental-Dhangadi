@@ -309,6 +309,42 @@ def pricing(request):
     pricing_items = PricingItem.objects.filter(is_active=True).order_by('order', 'id')
     return render(request, 'pricing.html', {'pricing_items': pricing_items})
 
+# ── Branches Section ──────────────────────────────────────────
+def branches_list(request):
+    branches = Branch.objects.filter(is_active=True).order_by('-is_main_branch', 'order', 'name')
+    return render(request, 'branches/branches_list.html', {'branches': branches})
+
+
+def branch_detail(request, pk):
+    branch = get_object_or_404(Branch, pk=pk, is_active=True)
+    all_services = list(Service.objects.filter(is_active=True).order_by('order', 'title'))
+
+    # Map branch services_list lines against DB Service objects when available
+    branch_service_names = branch.get_services()
+    branch_services = []
+    for name in branch_service_names:
+        name_lower = name.lower()
+        matched_service = None
+        for svc in all_services:
+            if svc.title.lower() == name_lower or name_lower in svc.title.lower() or svc.title.lower() in name_lower:
+                matched_service = svc
+                break
+        branch_services.append({
+            'name': name,
+            'service': matched_service,
+        })
+
+    # Fallback to clinic services if admin hasn't populated services_list yet
+    if not branch_services:
+        branch_services = [{'name': svc.title, 'service': svc} for svc in all_services]
+
+    other_branches = Branch.objects.filter(is_active=True).exclude(pk=branch.pk).order_by('-is_main_branch', 'order', 'name')
+    return render(request, 'branches/branch_detail.html', {
+        'branch': branch,
+        'branch_services': branch_services,
+        'other_branches': other_branches,
+    })
+
 # ── Contact Section ───────────────────────────────────────────
 @ratelimit(key='ip', rate='3/m', method='POST', block=True)
 def contact(request):

@@ -364,6 +364,20 @@ class Branch(models.Model):
             return []
         return [s.strip() for s in self.services_list.splitlines() if s.strip()]
 
+    def get_embed_map_url(self):
+        """Return clean iframe embed URL from map_embed_url or auto-build from branch location."""
+        import re
+        from urllib.parse import quote_plus
+        raw = (self.map_embed_url or '').strip()
+        if raw:
+            if '<iframe' in raw.lower():
+                m = re.search(r'src=["\']([^"\']+)["\']', raw, re.IGNORECASE)
+                if m:
+                    return m.group(1)
+            return raw
+        query = (self.location or self.name or 'Dhangadhi, Nepal').strip()
+        return f"https://maps.google.com/maps?q={quote_plus(query)}&t=&z=15&ie=UTF8&iwloc=&output=embed"
+
 class CoreValue(models.Model):
     title = models.CharField(max_length=100)
     description = models.TextField()
