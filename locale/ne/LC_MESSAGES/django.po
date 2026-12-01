@@ -12751,3 +12751,6 @@ msgstr "हाम्रा अन्य शाखाहरू हेर्नु
 
 msgid "Select Clinic Branch"
 msgstr "क्लिनिक शाखा छान्नुहोस्"
+
+msgid "Branch Introduction"
+msgstr "शाखाको परिचय"

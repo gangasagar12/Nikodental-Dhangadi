@@ -7,13 +7,13 @@
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main/css/services.css' %}?v=3.0">
 <style>
-  /* ── 1. Branch Hero with Branch Main Image Background ── */
+  /* ── 1. Branch Hero with Clean Spacious Branch Image Background ── */
   .nd-branch-hero {
     position: relative;
-    min-height: 430px;
+    min-height: 360px;
     display: flex;
-    align-items: center;
-    padding: 84px 0 70px;
+    align-items: flex-end;
+    padding: 72px 0 48px;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -24,7 +24,7 @@
   .nd-branch-hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(13, 26, 49, 0.88) 0%, rgba(5, 131, 194, 0.72) 60%, rgba(13, 148, 136, 0.65) 100%);
+    background: linear-gradient(180deg, rgba(13, 26, 49, 0.25) 0%, rgba(13, 26, 49, 0.72) 65%, rgba(8, 28, 51, 0.88) 100%);
     z-index: 1;
   }
 
@@ -35,17 +35,15 @@
 
   .nd-branch-kicker {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: #CCFBF1;
-    font-size: 0.76rem;
+    background: rgba(13, 148, 136, 0.85);
+    color: #FFFFFF;
+    font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 5px 15px;
+    padding: 4px 13px;
     border-radius: 50px;
-    margin-bottom: 14px;
-    backdrop-filter: blur(8px);
+    margin-bottom: 10px;
   }
 
   .nd-branch-hero-title {
@@ -54,23 +52,39 @@
     font-weight: 800;
     color: #FFFFFF;
     line-height: 1.22;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     letter-spacing: -0.02em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   }
 
   .nd-branch-hero-loc {
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 600;
-    color: #BAE6FD;
-    margin-bottom: 14px;
+    color: #E0F2FE;
+    margin-bottom: 0;
   }
 
-  .nd-branch-hero-desc {
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.9);
-    max-width: 720px;
-    line-height: 1.65;
-    margin-bottom: 26px;
+  /* ── 1b. Clean Branch Introduction Section ── */
+  .nd-branch-intro-section {
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 56px 0;
+  }
+
+  .nd-branch-intro-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid #0D9488;
+    border-radius: 18px;
+    padding: 36px 40px;
+    box-shadow: 0 10px 28px rgba(13, 26, 49, 0.04);
+  }
+
+  .nd-branch-intro-text {
+    font-size: 1.05rem;
+    color: #334155;
+    line-height: 1.85;
+    margin-bottom: 0;
   }
 
   .nd-branch-hero-cta {
@@ -78,40 +92,40 @@
     color: #FFFFFF !important;
     font-weight: 700;
     font-size: 0.94rem;
-    padding: 12px 28px;
+    padding: 12px 26px;
     border-radius: 50px;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .nd-branch-hero-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(13, 148, 136, 0.45);
+    box-shadow: 0 10px 24px rgba(13, 148, 136, 0.38);
   }
 
-  .nd-branch-hero-outline {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    color: #FFFFFF !important;
+  .nd-branch-intro-outline {
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    color: #0D1A31 !important;
     font-weight: 700;
-    font-size: 0.94rem;
-    padding: 11px 24px;
+    font-size: 0.92rem;
+    padding: 11px 22px;
     border-radius: 50px;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    backdrop-filter: blur(8px);
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
   }
 
-  .nd-branch-hero-outline:hover {
-    background: #FFFFFF;
-    color: #0D1A31 !important;
+  .nd-branch-intro-outline:hover {
+    border-color: #0583C2;
+    color: #0583C2 !important;
+    background: #F0F9FF;
   }
 
   /* ── 2. Branch Services Cards ── */
@@ -281,11 +295,11 @@
 
 {% block content %}
 
-<!-- 1. HERO SECTION: BRANCH MAIN IMAGE BACKGROUND + BRANCH NAME -->
+<!-- 1. CLEAN HERO BANNER: MAIN BRANCH IMAGE + BRANCH NAME ONLY -->
 <section class="nd-branch-hero" style="background-image: url('{% if branch.image %}{{ branch.image.url }}{% else %}{% static "niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp" %}{% endif %}');">
   <div class="nd-branch-hero-overlay"></div>
   <div class="container nd-branch-hero-inner">
-    <nav aria-label="breadcrumb" class="mb-3">
+    <nav aria-label="breadcrumb" class="mb-2">
       <ol class="breadcrumb mb-0 small">
         <li class="breadcrumb-item"><a href="{% url 'main:home' %}" class="text-white text-decoration-none opacity-75">{% trans "Home" %}</a></li>
         <li class="breadcrumb-item"><a href="{% url 'main:branches_list' %}" class="text-white text-decoration-none opacity-75">{% trans "Our Branch" %}</a></li>
@@ -308,22 +322,40 @@
       {% if request.LANGUAGE_CODE == 'ne' and branch.location_ne %}{{ branch.location_ne }}{% else %}{{ branch.location }}{% endif %}
     </div>
     {% endif %}
+  </div>
+</section>
 
-    {% if branch.short_description %}
-    <p class="nd-branch-hero-desc">
-      {% if request.LANGUAGE_CODE == 'ne' and branch.short_description_ne %}{{ branch.short_description_ne }}{% else %}{{ branch.short_description }}{% endif %}
-    </p>
-    {% endif %}
-
-    <div class="d-flex flex-wrap gap-3">
-      <a href="{% url 'appointments:book' %}?branch={{ branch.id }}" class="nd-branch-hero-cta">
-        {% trans "Book Appointment at This Branch" %} &rarr;
-      </a>
-      {% if branch.map_url %}
-      <a href="{{ branch.map_url }}" target="_blank" rel="noopener noreferrer" class="nd-branch-hero-outline">
-        {% trans "Open Directions in Maps" %} &rarr;
-      </a>
-      {% endif %}
+<!-- 2. BRANCH INTRODUCTION SECTION (CLEAN READABLE DESCRIPTION BELOW HERO) -->
+<section class="nd-branch-intro-section" id="branch-introduction">
+  <div class="container">
+    <div class="nd-branch-intro-card">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-lg-8">
+          <span class="nd-section-kicker">{% trans "Branch Introduction" %}</span>
+          <h2 class="nd-section-h2 mb-3">
+            {% trans "About" %} {% if request.LANGUAGE_CODE == 'ne' and branch.name_ne %}{{ branch.name_ne }}{% else %}{{ branch.name }}{% endif %}
+          </h2>
+          <p class="nd-branch-intro-text">
+            {% if request.LANGUAGE_CODE == 'ne' and branch.short_description_ne %}
+              {{ branch.short_description_ne }}
+            {% elif branch.short_description %}
+              {{ branch.short_description }}
+            {% else %}
+              {% trans "Dedicated dental care center equipped with modern diagnostic imaging, sterilized operatories, and experienced specialist dental surgeons." %}
+            {% endif %}
+          </p>
+        </div>
+        <div class="col-lg-4 d-flex flex-column gap-2 align-items-lg-end">
+          <a href="{% url 'appointments:book' %}?branch={{ branch.id }}" class="nd-branch-hero-cta w-100 justify-content-center">
+            {% trans "Book Appointment at This Branch" %} &rarr;
+          </a>
+          {% if branch.map_url %}
+          <a href="{{ branch.map_url }}" target="_blank" rel="noopener noreferrer" class="nd-branch-intro-outline w-100 justify-content-center">
+            {% trans "Open Directions in Maps" %} &rarr;
+          </a>
+          {% endif %}
+        </div>
+      </div>
     </div>
   </div>
 </section>
