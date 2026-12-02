@@ -19,9 +19,13 @@
   border-spacing: 0;
 }
 
+.price-list-table thead tr {
+  background: linear-gradient(135deg, #0583C2 0%, #0D9488 100%);
+}
+
 .price-list-table thead tr th {
-  background: #1E2356;
-  color: #FFFFFF;
+  background: transparent !important;
+  color: #FFFFFF !important;
   font-family: var(--cf-font-head, 'Outfit', sans-serif);
   font-weight: 700;
   font-size: 0.96rem;
