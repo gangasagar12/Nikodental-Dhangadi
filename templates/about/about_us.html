@@ -432,26 +432,55 @@
     border-radius: 18px;
     padding: 28px 24px;
     border: 1px solid #E2E8F0;
+    border-top: 3px solid #0583C2;
     box-shadow: 0 4px 18px rgba(11, 37, 69, 0.04);
     height: 100%;
     transition: all 0.28s ease;
   }
   .why-choose-card:hover {
     transform: translateY(-5px);
-    border-color: #0284C7;
-    box-shadow: 0 14px 32px rgba(2, 132, 199, 0.16);
+    border-color: #0D9488;
+    box-shadow: 0 14px 32px rgba(13, 148, 136, 0.14);
   }
-  .why-icon-circle {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: #E0F2FE;
-    color: #0284C7;
+  .why-choose-num {
+    display: inline-block;
+    font-family: var(--cf-font-head, 'Outfit', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #0D9488;
+    background: #F0FDFA;
+    border: 1px solid #CCFBF1;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+    width: fit-content;
+  }
+  .why-choose-list {
+    list-style: none;
+    padding: 12px 0 0 0;
+    margin: auto 0 0 0;
+    border-top: 1px solid #F1F5F9;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    margin-bottom: 16px;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .why-choose-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.45;
+  }
+  .why-choose-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #0D9488;
   }
 
   /* 7. PATIENT JOURNEY TIMELINE */
@@ -890,68 +919,101 @@
   <!-- =========================================================================
        6. WHY CHOOSE Niko Dental? (Trust Feature Grid)
        ========================================================================= -->
-  <section class="about-section-py bg-light">
+  <section class="about-section-py bg-light" id="why-choose-niko">
     <div class="container">
       
-      <div class="text-center mx-auto mb-5" style="max-width: 650px;">
+      <div class="text-center mx-auto mb-5" style="max-width: 740px;">
         <div class="cf-eyebrow-badge">
-          {% trans "PATIENT ADVANTAGES" %}
+          {% trans "WHY CHOOSE NIKO DENTAL" %}
         </div>
-        <h2 class="cf-section-title">{% trans "Why Choose Niko Dental?" %}</h2>
+        <h2 class="cf-section-title mb-3">{% trans "What Makes Us the Best Dental Clinic in Dhangadhi?" %}</h2>
+        <p class="text-muted mb-0" style="font-size: 1.02rem; line-height: 1.7;">
+          {% trans "At Niko Dental and Health Care, we're committed to providing exceptional dental care that combines expertise, technology, and compassion." %}
+        </p>
       </div>
 
       <div class="row g-4">
-        <!-- Feature 1 -->
+        <!-- Feature 1: Expert Dental Team -->
         <div class="col-lg-4 col-md-6">
           <div class="why-choose-card h-100 d-flex flex-column">
-           
-            <h4 class="cf-card-title mb-2">{% trans "Patient-Focused Care" %}</h4>
-            <p class="cf-card-desc mb-0">{% trans "Every visit is centered on your personal comfort, listening carefully to your concerns." %}</p>
+            <span class="why-choose-num">01</span>
+            <h4 class="cf-card-title mb-2">{% trans "Expert Dental Team" %}</h4>
+            <p class="cf-card-desc mb-0">{% trans "Our team consists of highly qualified and experienced dentists and orthodontists who are passionate about oral health. Each member brings specialized skills to ensure you receive the best possible care." %}</p>
           </div>
         </div>
 
-        <!-- Feature 2 -->
+        <!-- Feature 2: Modern Technology -->
         <div class="col-lg-4 col-md-6">
           <div class="why-choose-card h-100 d-flex flex-column">
-            
-            <h4 class="cf-card-title mb-2">{% trans "Ethical Treatment Approach" %}</h4>
-            <p class="cf-card-desc mb-0">{% trans "Transparent advice and only recommended procedures that genuinely benefit your oral health." %}</p>
+            <span class="why-choose-num">02</span>
+            <h4 class="cf-card-title mb-2">{% trans "Modern Technology" %}</h4>
+            <p class="cf-card-desc mb-3">{% trans "We invest in the latest dental technology to provide accurate diagnoses and effective treatments. Our state-of-the-art equipment ensures precision and comfort." %}</p>
+            <ul class="why-choose-list">
+              <li>{% trans "Digital X-ray systems" %}</li>
+              <li>{% trans "Advanced dental chairs" %}</li>
+              <li>{% trans "Sterilization equipment" %}</li>
+              <li>{% trans "Modern treatment tools" %}</li>
+            </ul>
           </div>
         </div>
 
-        <!-- Feature 3 -->
+        <!-- Feature 3: Affordable Pricing -->
         <div class="col-lg-4 col-md-6">
           <div class="why-choose-card h-100 d-flex flex-column">
-          
-            <h4 class="cf-card-title mb-2">{% trans "Multispecialty Dental Team" %}</h4>
-            <p class="cf-card-desc mb-0">{% trans "Senior consultant doctors covering all branches of modern dentistry in one clinic." %}</p>
+            <span class="why-choose-num">03</span>
+            <h4 class="cf-card-title mb-2">{% trans "Affordable Pricing" %}</h4>
+            <p class="cf-card-desc mb-3">{% trans "Quality dental care shouldn't break the bank. We offer competitive, transparent pricing with no hidden costs, making professional dental services accessible to everyone in Dhangadhi." %}</p>
+            <ul class="why-choose-list">
+              <li>{% trans "Transparent cost structure" %}</li>
+              <li>{% trans "Flexible payment options" %}</li>
+              <li>{% trans "Special discounts available" %}</li>
+              <li>{% trans "Insurance accepted" %}</li>
+            </ul>
           </div>
         </div>
 
-        <!-- Feature 4 -->
+        <!-- Feature 4: Convenient Location -->
         <div class="col-lg-4 col-md-6">
           <div class="why-choose-card h-100 d-flex flex-column">
-         
-            <h4 class="cf-card-title mb-2">{% trans "Convenient Dhangadhi Location" %}</h4>
-            <p class="cf-card-desc mb-0">{% trans "Easily accessible at Pragatinagar Road, Campus Chowk, Dhangadhi (near New Baneshwor)." %}</p>
+            <span class="why-choose-num">04</span>
+            <h4 class="cf-card-title mb-2">{% trans "Convenient Location" %}</h4>
+            <p class="cf-card-desc mb-3">{% trans "Located at Campus Chowk, Campus Road, Dhangadhi, we're easily accessible from all parts of the city. When you search for \"dental clinic near me,\" we're here to serve you." %}</p>
+            <ul class="why-choose-list">
+              <li>{% trans "Central Dhangadhi location" %}</li>
+              <li>{% trans "Easy parking available" %}</li>
+              <li>{% trans "Accessible by public transport" %}</li>
+              <li>{% trans "Comfortable waiting area" %}</li>
+            </ul>
           </div>
         </div>
 
-        <!-- Feature 5 -->
+        <!-- Feature 5: Comprehensive Services -->
         <div class="col-lg-4 col-md-6">
           <div class="why-choose-card h-100 d-flex flex-column">
-       
-            <h4 class="cf-card-title mb-2">{% trans "Open Daily (7:30 AM – 7:30 PM)" %}</h4>
-            <p class="cf-card-desc mb-0">{% trans "Flexible appointment hours 7 days a week to fit easily into busy work and family schedules." %}</p>
+            <span class="why-choose-num">05</span>
+            <h4 class="cf-card-title mb-2">{% trans "Comprehensive Services" %}</h4>
+            <p class="cf-card-desc mb-3">{% trans "From routine check-ups to complex procedures, we offer a complete range of dental services under one roof, eliminating the need for multiple clinic visits." %}</p>
+            <ul class="why-choose-list">
+              <li>{% trans "Preventive dentistry" %}</li>
+              <li>{% trans "Restorative treatments" %}</li>
+              <li>{% trans "Cosmetic dentistry" %}</li>
+              <li>{% trans "Orthodontic services" %}</li>
+            </ul>
           </div>
         </div>
 
-        <!-- Feature 6 -->
+        <!-- Feature 6: Patient-Centered Care -->
         <div class="col-lg-4 col-md-6">
           <div class="why-choose-card h-100 d-flex flex-column">
-          
-            <h4 class="cf-card-title mb-2">{% trans "Personalized Treatment Plans" %}</h4>
-            <p class="cf-card-desc mb-0">{% trans "Tailored treatment options with clear discussions on timelines and costs before starting." %}</p>
+            <span class="why-choose-num">06</span>
+            <h4 class="cf-card-title mb-2">{% trans "Patient-Centered Care" %}</h4>
+            <p class="cf-card-desc mb-3">{% trans "Your comfort and satisfaction are our top priorities. We take time to understand your concerns and create personalized treatment plans that meet your specific needs." %}</p>
+            <ul class="why-choose-list">
+              <li>{% trans "Gentle, compassionate care" %}</li>
+              <li>{% trans "Detailed treatment explanations" %}</li>
+              <li>{% trans "Pain management options" %}</li>
+              <li>{% trans "Follow-up care included" %}</li>
+            </ul>
           </div>
         </div>
       </div>
