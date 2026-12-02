@@ -441,3 +441,38 @@
 .nd-mobile-sublink:hover {
   color: #0284C7;
 }
+
+/* 7. Responsive Tuning (Mobile & Compact Desktop 992px-1199px) */
+@media (max-width: 575.98px) {
+  .nd-topbar {
+    font-size: 0.74rem;
+    padding: 6px 0;
+  }
+  .nd-topbar-btn-book {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
+  .nd-navbar {
+    height: 64px;
+  }
+  .nd-brand-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.8px;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .nd-nav-list {
+    gap: 0.62rem;
+  }
+  .nd-nav-link {
+    font-size: 0.81rem;
+  }
+  .nd-brand-name {
+    font-size: 1.18rem;
+  }
+  .nd-brand-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.7px;
+  }
+}
