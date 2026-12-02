@@ -7,7 +7,7 @@ class ServiceTranslationOptions(TranslationOptions):
 
 @register(Doctor)
 class DoctorTranslationOptions(TranslationOptions):
-    fields = ('designation', 'bio', 'qualifications', 'certifications')
+    fields = ('designation', 'bio')
 
 @register(PricingCategory)
 class PricingCategoryTranslationOptions(TranslationOptions):
@@ -19,7 +19,7 @@ class PricingItemTranslationOptions(TranslationOptions):
 
 @register(SpecialOffer)
 class SpecialOfferTranslationOptions(TranslationOptions):
-    fields = ('title', 'description', 'highlight_text', 'sub_text', 'badge_text', 'features', 'button_text')
+    fields = ('title', 'description', 'features', 'button_text')
 
 from .models import AboutPageSettings, Branch, CoreValue, Technology, Testimonial, ClinicGallery, FAQ, SEOFAQCategory, SEOFAQ
 

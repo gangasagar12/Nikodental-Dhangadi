@@ -17,7 +17,7 @@ def get_clinic_information() -> Dict[str, Any]:
     landmark = settings.landmark if settings and settings.landmark else "Campus Chowk, Dhangadhi"
     hours = settings.working_hours_weekdays if settings and settings.working_hours_weekdays else "Monday to Sunday (Open 7 Days): 7:30 AM to 7:30 PM"
 
-    director_str = f"Dr. {director.name} ({director.designation}, {director.qualifications}, NMC #{director.nmc_number})" if director else "Dental Specialist & Medical Team"
+    director_str = f"Dr. {director.name} ({director.designation}, NMC #{director.nmc_number})" if director else "Dental Specialist & Medical Team"
 
     return {
         'clinic_name': "Niko Dental and Health Care Dhangadi",

@@ -22,7 +22,7 @@ class DoctorAdmin(ModelAdmin, TranslationAdmin):
     list_display = ('name', 'designation', 'nmc_number', 'experience_years', 'order', 'is_active')
     list_editable = ('order', 'is_active')
     list_filter = ('is_active',)
-    search_fields = ('name', 'designation', 'qualifications', 'nmc_number')
+    search_fields = ('name', 'designation', 'nmc_number')
     ordering = ('order', 'name')
 
 @admin.register(PricingItem)
@@ -71,9 +71,9 @@ class BranchAdmin(ModelAdmin, TranslationAdmin):
 
 @admin.register(Testimonial)
 class TestimonialAdmin(ModelAdmin, TranslationAdmin):
-    list_display = ('photo_preview', 'patient_name', 'treatment', 'tag_color', 'rating', 'is_active', 'order')
+    list_display = ('photo_preview', 'patient_name', 'treatment', 'rating', 'is_active', 'order')
     list_editable = ('is_active', 'order')
-    list_filter = ('treatment', 'rating', 'is_active', 'tag_color')
+    list_filter = ('treatment', 'rating', 'is_active')
     search_fields = ('patient_name', 'treatment', 'headline', 'review')
 
     def photo_preview(self, obj):

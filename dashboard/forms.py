@@ -44,7 +44,7 @@ class ServiceForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = Service
         fields = [
-            'title', 'category', 'category_label', 'icon', 'starting_price',
+            'title', 'category', 'category_label', 'starting_price',
             'image', 'is_popular', 'is_active', 'order', 'features',
             'detail_content', 'detail_image', 'meta_title', 'meta_description'
         ]
@@ -60,12 +60,10 @@ class DoctorForm(BootstrapFormMixin, forms.ModelForm):
         model = Doctor
         fields = [
             'name', 'designation', 'photo', 'nmc_number',
-            'experience_years', 'qualifications', 'languages', 'email',
-            'linkedin', 'bio', 'certifications', 'order', 'is_active'
+            'experience_years', 'bio', 'order', 'is_active'
         ]
         widgets = {
             'bio': forms.Textarea(attrs={'rows': 4}),
-            'certifications': forms.Textarea(attrs={'rows': 3, 'placeholder': 'One certification per line'}),
         }
 
     def clean_name(self):
@@ -123,7 +121,7 @@ class SpecialOfferForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = SpecialOffer
         fields = [
-            'title', 'description', 'highlight_text', 'sub_text', 'badge_text',
+            'title', 'description',
             'features', 'image', 'start_date', 'end_date', 'is_active',
             'button_text', 'button_link'
         ]

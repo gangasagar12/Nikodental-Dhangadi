@@ -23,7 +23,7 @@
         {% else %}
         <div class="bg-gradient p-4 text-white d-flex align-items-center justify-content-center" style="height: 160px; background: linear-gradient(135deg, #0B2545 0%, #0284C7 100%);">
           <div class="text-center">
-            <span class="badge bg-warning text-dark mb-1">{{ offer.highlight_text|default:"SPECIAL OFFER" }}</span>
+            <span class="badge bg-warning text-dark mb-1">SPECIAL OFFER</span>
             <h5 class="fw-bold mb-0 text-white">{{ offer.title }}</h5>
           </div>
         </div>
@@ -31,7 +31,7 @@
 
         <div class="card-body p-4 d-flex flex-column">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="badge bg-light text-primary border">{{ offer.badge_text|default:"PROMOTION" }}</span>
+            <span class="badge bg-light text-primary border">PROMOTION</span>
             {% if offer.is_currently_valid %}
             <span class="badge bg-success">Active Now</span>
             {% elif not offer.is_active %}

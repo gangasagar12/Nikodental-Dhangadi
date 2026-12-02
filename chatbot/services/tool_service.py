@@ -21,7 +21,6 @@ class ToolService:
             active_doctors.append({
                 'name': doc.display_name,
                 'designation': doc.designation,
-                'qualifications': doc.qualifications,
                 'nmc_number': doc.nmc_number,
                 'bio': doc.bio,
             })

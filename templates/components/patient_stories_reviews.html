@@ -58,9 +58,6 @@
                 data-name="{{ ts.patient_name }}" 
                 data-treatment="{{ ts.treatment }}" 
                 data-img="{{ ts.get_image_url }}" 
-                data-concern="{{ ts.get_concern }}" 
-                data-journey="{{ ts.get_journey }}" 
-                data-outcome="{{ ts.get_outcome }}" 
                 data-quote="{{ ts.review }}"
                 onclick="openDynamicStoryModal(this)">
                 {% trans "Details" %} <i class="bi bi-arrow-right"></i>
@@ -98,18 +95,6 @@
             </div>
           </div>
           <div class="col-md-7">
-            <div class="mb-3">
-              <span class="text-muted small text-uppercase fw-bold">{% trans "Initial Concern" %}:</span>
-              <p id="modalStoryConcern" class="text-dark mb-2"></p>
-            </div>
-            <div class="mb-3">
-              <span class="text-muted small text-uppercase fw-bold">{% trans "Clinical Journey & Procedure" %}:</span>
-              <p id="modalStoryJourney" class="text-dark mb-2"></p>
-            </div>
-            <div class="mb-3">
-              <span class="text-muted small text-uppercase fw-bold">{% trans "Final Outcome" %}:</span>
-              <p id="modalStoryOutcome" class="text-success fw-semibold mb-0"></p>
-            </div>
             <blockquote class="p-3 bg-light rounded-3 border-start border-3 border-primary my-3">
               <p id="modalStoryQuote" class="mb-0 fst-italic text-secondary small"></p>
             </blockquote>
@@ -431,9 +416,6 @@
     const name = btn.getAttribute("data-name") || "Patient";
     const treatment = btn.getAttribute("data-treatment") || "Treatment Journey";
     const img = btn.getAttribute("data-img") || "{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}";
-    const concern = btn.getAttribute("data-concern") || "";
-    const journey = btn.getAttribute("data-journey") || "";
-    const outcome = btn.getAttribute("data-outcome") || "";
     const quote = btn.getAttribute("data-quote") || "";
 
     document.getElementById("psrStoryModalTitle").textContent = `${name} — ${treatment}`;
@@ -441,9 +423,6 @@
     const imgEl = document.getElementById("modalStoryImg");
     imgEl.src = img;
     imgEl.onerror = function() { this.src = "{% static 'niko-gallery/dental-chair-treatment-room-dhangadhi-clinic.webp' %}"; };
-    document.getElementById("modalStoryConcern").textContent = concern;
-    document.getElementById("modalStoryJourney").textContent = journey;
-    document.getElementById("modalStoryOutcome").textContent = outcome;
     document.getElementById("modalStoryQuote").textContent = quote ? `"${quote}"` : "";
 
     const modal = new bootstrap.Modal(document.getElementById("psrStoryModal"));

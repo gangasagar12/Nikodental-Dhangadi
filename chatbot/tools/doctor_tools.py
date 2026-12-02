@@ -21,11 +21,8 @@ def get_doctor_information(name_or_specialty: Optional[str] = None) -> List[Dict
         doctors.append({
             'name': doc.display_name,
             'designation': doc.designation,
-            'qualifications': doc.qualifications or "BDS, Senior Dental Surgeon",
             'nmc_number': doc.nmc_number or "NMC Registered",
             'experience_years': f"{doc.experience_years}+ years" if doc.experience_years else "Experienced",
-            'certifications': doc.get_certifications_list(),
-            'languages': doc.languages or "English, Nepali",
             'bio': doc.bio or f"{doc.display_name} provides advanced, patient-first dental care at Niko Dental and Health Care Dhangadhi."
         })
 

@@ -24,7 +24,6 @@ class Service(models.Model):
     slug = models.SlugField(unique=True, blank=True)
     category = models.CharField(max_length=50, choices=CATEGORY_CHOICES, default='general')
     category_label = models.CharField(max_length=50, help_text="e.g. GENERAL CARE")
-    icon = models.CharField(max_length=50, help_text="Bootstrap icon class, e.g. bi-tooth")
     image = models.ImageField(upload_to='services/', blank=True, null=True, help_text="Image for the service card")
     is_popular = models.BooleanField(default=False)
     short_description = models.TextField(blank=True, help_text="Short 1-2 sentence description for homepage & listing cards")
@@ -128,13 +127,8 @@ class Doctor(models.Model):
     designation = models.CharField(max_length=120, help_text="e.g. Chief Dental Surgeon")
     photo = models.ImageField(upload_to='doctors/', blank=True, null=True)
     bio = models.TextField(blank=True)
-    qualifications = models.CharField(max_length=255, help_text="e.g. BDS, MDS, FICOI", blank=True)
     nmc_number = models.CharField(max_length=50, blank=True, null=True, help_text="Nepal Medical Council Number (e.g. 32524)")
     experience_years = models.PositiveSmallIntegerField(default=0)
-    certifications = models.TextField(blank=True, help_text="One per line")
-    languages = models.CharField(max_length=120, blank=True, help_text="e.g. English, Nepali, Hindi")
-    email = models.EmailField(blank=True)
-    linkedin = models.URLField(blank=True)
     order = models.PositiveSmallIntegerField(default=0, help_text="Display order (lower = first)")
     is_active = models.BooleanField(default=True)
 
@@ -171,10 +165,6 @@ class Doctor(models.Model):
 
     def __str__(self):
         return f"{self.display_name} — {self.designation}" if self.designation else self.display_name
-
-    def get_certifications_list(self):
-        """Returns certifications as a Python list."""
-        return [c.strip() for c in self.certifications.splitlines() if c.strip()]
 
     def photo_url(self):
         if self.photo:
@@ -235,9 +225,6 @@ from django.utils import timezone
 class SpecialOffer(models.Model):
     title = models.CharField(max_length=200, help_text="e.g. Dashain Mega Offer (Used for admin and Top Bar)")
     description = models.TextField(help_text="Short description of the offer (Used for Top Bar)")
-    highlight_text = models.CharField(max_length=50, blank=True, help_text="e.g. 20% OFF")
-    sub_text = models.CharField(max_length=150, blank=True, help_text="e.g. ON TEETH WHITENING & SCALING")
-    badge_text = models.CharField(max_length=50, blank=True, help_text="e.g. SPECIAL DASHAIN OFFER")
     features = models.TextField(blank=True, help_text="Format: Title | Description (one per line). e.g. Safe & Painless | Advanced tech with gentle techniques.")
     image = models.ImageField(upload_to='offers/', blank=True, null=True, help_text="Promotional banner image for the popup right side")
     start_date = models.DateTimeField(help_text="When the offer should start appearing")
@@ -374,22 +361,11 @@ class Technology(models.Model):
         return self.title
 
 class Testimonial(models.Model):
-    TAG_COLOR_CHOICES = [
-        ('default', 'Teal (Standard)'),
-        ('cosmetic', 'Purple (Cosmetic)'),
-        ('whitening', 'Sky Blue (Whitening)'),
-        ('implant', 'Emerald (Implants)'),
-    ]
-
     patient_name = models.CharField(max_length=150)
     treatment = models.CharField(max_length=150, blank=True)
     headline = models.CharField(max_length=255, blank=True, help_text="Editorial story headline (e.g. A confident smile, restored.)")
     photo = models.ImageField(upload_to='testimonials/', blank=True, null=True, help_text="Patient portrait or clinical transformation image")
     review = models.TextField(help_text="Patient quote or story excerpt")
-    initial_concern = models.TextField(blank=True, help_text="Patient's initial dental concern/problem")
-    clinical_journey = models.TextField(blank=True, help_text="Procedure performed by Niko Dental Specialist Team and clinical team")
-    outcome = models.TextField(blank=True, help_text="Final aesthetic and clinical outcome")
-    tag_color = models.CharField(max_length=50, choices=TAG_COLOR_CHOICES, default='default', help_text="Badge color styling")
     rating = models.PositiveSmallIntegerField(default=5)
     is_active = models.BooleanField(default=True)
     order = models.PositiveSmallIntegerField(default=0)
@@ -409,31 +385,6 @@ class Testimonial(models.Model):
         if self.headline:
             return self.headline
         return f"A healthier, radiant smile restored."
-
-    def get_concern(self):
-        from django.utils.translation import get_language
-        if get_language() == 'ne':
-            return f"बिरामीले सहजता र मुखको स्वास्थ्य पुनः प्राप्त गर्न {self.treatment or 'दन्त उपचार'} को लागि विशेषज्ञ दन्त सेवा लिनुभयो।"
-        if self.initial_concern:
-            return self.initial_concern
-        return f"Patient sought expert clinical care for {self.treatment or 'dental rehabilitation'} to regain comfort and oral health."
-
-    def get_journey(self):
-        from django.utils.translation import get_language
-        if get_language() == 'ne':
-            return "विस्तृत डिजिटल परीक्षण पश्चात् निको डेन्टल विशेषज्ञ टोली (BDS, NMC #३२५२४) र स्वास्थ्य टोलीद्वारा आधुनिक तथा दुखाइरहित उपचार सम्पन्न गरियो।"
-        if self.clinical_journey:
-            return self.clinical_journey
-        return f"Comprehensive digital evaluation followed by painless, state-of-the-art procedure performed by Niko Dental Specialist Team (BDS, NMC #32524)."
-
-    def get_outcome(self):
-        from django.utils.translation import get_language
-        if get_language() == 'ne':
-            return "सफल कार्यात्मक पुनर्स्थापना र प्राकृतिक, आकर्षक सुन्दर मुस्कान प्राप्त भयो।"
-        if self.outcome:
-            return self.outcome
-        return f"Successful functional restoration and harmonious natural aesthetics achieved."
-
 
     def get_image_url(self):
         if self.photo:

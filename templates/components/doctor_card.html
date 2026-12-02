@@ -3,12 +3,9 @@
 <style>
   /* ── Niko Dental Doctor Profile Card (Clean Circular Portrait, 3-in-a-Row, No Keyword on Photo) ── */
   .cf-doctor-card {
-    background: #FFFFFF;
+   
     border-radius: 28px;
     overflow: hidden;
-    box-shadow: 0 6px 22px rgba(13, 26, 49, 0.05);
-    border: 1px solid #E2E8F0;
-    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     width: 100%;
     margin: 0 auto;
     padding: 28px 20px 22px;
@@ -18,19 +15,13 @@
     text-align: center;
     height: 100%;
   }
-  .cf-doctor-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(5, 131, 194, 0.12);
-    border-color: #0583C2;
-  }
+
   .cf-doc-photo-box {
     position: relative;
-    width: 210px;
-    height: 210px;
+    width: 280px;
+    height: 280px;
     border-radius: 50%;
     overflow: hidden;
-    background: #F8FAFC;
-    box-shadow: 0 8px 24px rgba(13, 26, 49, 0.1);
     margin: 0 auto 18px;
     flex-shrink: 0;
   }
@@ -66,7 +57,7 @@
     align-items: center;
     flex-grow: 1;
     width: 100%;
-    background: #FFFFFF;
+  
   }
   .cf-doc-name-title {
     font-family: var(--cf-font-head, 'Outfit', sans-serif);
@@ -99,7 +90,7 @@
     font-weight: 600;
     padding: 3px 10px;
     border-radius: 50px;
-    border: 1px solid #E2E8F0;
+   
   }
   .cf-doc-nmc-tag {
     display: inline-block;
@@ -167,11 +158,8 @@
     <h3 class="cf-doc-name-title">{{ doc.display_name|default:doc.name }}</h3>
     <div class="cf-doc-role">{{ doc.designation }}</div>
 
-    <!-- Meta Details (Qualifications, NMC) -->
+    <!-- Meta Details (NMC) -->
     <div class="cf-doc-meta-wrap">
-      {% if doc.qualifications %}
-      <span class="cf-doc-tag">{{ doc.qualifications }}</span>
-      {% endif %}
       {% if doc.nmc_number %}
       <span class="cf-doc-nmc-tag">NMC: {{ doc.nmc_number }}</span>
       {% endif %}
@@ -193,11 +181,6 @@
       <a href="{% url 'appointments:book' %}?doctor={{ doc.id }}" class="cf-doc-btn-book flex-grow-1">
         <span>{% trans "Book Consultation" %}</span> &rarr;
       </a>
-      {% if doc.linkedin %}
-      <a href="{{ doc.linkedin }}" target="_blank" rel="noopener" class="btn btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center fw-bold" style="width:34px;height:34px;font-size:0.8rem;color:#0583C2;border-color:#CBD5E1;padding:0;" title="LinkedIn">
-        in
-      </a>
-      {% endif %}
     </div>
   </div>
 </div>
