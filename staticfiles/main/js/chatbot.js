@@ -225,7 +225,7 @@
             <div class="cf-chat-card-title">${card.treatment} Price List</div>
             <ul class="list-unstyled mb-2 small text-muted">${itemsHtml}</ul>
             <small class="text-muted d-block mb-2">${card.note || ''}</small>
-            <button class="cf-chat-card-btn w-100 border-0" onclick="window.Niko DentalChat.startAppointment('${card.treatment}')">Book Consultation</button>
+            <button class="cf-chat-card-btn w-100 border-0" onclick="window.NikoDentalChat.startAppointment('${card.treatment}')">Book Consultation</button>
           `;
         } else if (card.type === 'contact_card' || card.type === 'emergency_contact') {
           cardEl.innerHTML = `
@@ -239,7 +239,7 @@
         } else if (card.type === 'appointment_launcher') {
           cardEl.innerHTML = `
             <div class="cf-chat-card-title">${card.title}</div>
-            <button class="cf-chat-card-btn w-100 border-0" onclick="window.Niko DentalChat.startAppointment('${card.treatment}')">Open Appointment Form</button>
+            <button class="cf-chat-card-btn w-100 border-0" onclick="window.NikoDentalChat.startAppointment('${card.treatment}')">Open Appointment Form</button>
           `;
         }
         bubble.appendChild(cardEl);
@@ -254,8 +254,8 @@
       feedbackWrap.innerHTML = `
         <span style="font-size:0.7rem; color:#94A3B8;">Was this helpful?</span>
         <div class="d-flex gap-2">
-          <button class="btn btn-sm p-0 border-0 shadow-none text-muted" style="font-size:0.75rem;" onclick="window.Niko DentalChat.sendFeedback(${msgId}, 'positive', this)">👍 Yes</button>
-          <button class="btn btn-sm p-0 border-0 shadow-none text-muted" style="font-size:0.75rem;" onclick="window.Niko DentalChat.sendFeedback(${msgId}, 'negative', this)">👎 No</button>
+          <button class="btn btn-sm p-0 border-0 shadow-none text-muted" style="font-size:0.75rem;" onclick="window.NikoDentalChat.sendFeedback(${msgId}, 'positive', this)">👍 Yes</button>
+          <button class="btn btn-sm p-0 border-0 shadow-none text-muted" style="font-size:0.75rem;" onclick="window.NikoDentalChat.sendFeedback(${msgId}, 'negative', this)">👎 No</button>
         </div>
       `;
       bubble.appendChild(feedbackWrap);
@@ -650,7 +650,7 @@
   }
 
   // Global window API for buttons
-  window.Niko DentalChat = {
+  window.NikoDentalChat = {
     open: (treatmentSlug) => {
       toggleChat(true);
       if (treatmentSlug) {
@@ -658,6 +658,15 @@
       }
     },
     close: () => toggleChat(false),
+    clear: () => {
+      try {
+        localStorage.removeItem('niko_chat_msgs_' + sessionId);
+        sessionId = generateUUID();
+        localStorage.setItem('niko_chat_session', sessionId);
+      } catch (e) {}
+      if (body) body.innerHTML = '';
+      loadHistory(true);
+    },
     startAppointment: (treatment) => startAppointmentModal(treatment),
     submitAppointmentForm: async (treatment) => {
       const nameInput = document.getElementById('cfQuickName');
