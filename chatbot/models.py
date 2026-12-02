@@ -37,6 +37,7 @@ class Conversation(models.Model):
 
     def __str__(self):
         return f"Chat {str(self.id)[:8]} ({self.current_treatment or 'General'})"
+        "find the appropricate valur to the converti"
 
 
 class ChatMessage(models.Model):
