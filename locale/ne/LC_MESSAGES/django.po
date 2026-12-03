@@ -154,8 +154,8 @@ msgid ""
 "Because a root canal treated tooth becomes brittle, a Dental Crown is highly"
 " recommended to protect it."
 msgstr ""
-"* नोट: माथिका मूल्यहरूले रूट नहर प्रक्रिया र कोर फिलिंगलाई प्रतिबिम्बित "
-"गर्दछ। किनभने रूट नहर उपचार गरिएको दाँत भंगुर हुन्छ, यसलाई जोगाउनको लागि "
+"* नोट: माथिका मूल्यहरूले रूट क्यानल प्रक्रिया र कोर फिलिंगलाई प्रतिबिम्बित "
+"गर्दछ। किनभने रूट क्यानल उपचार गरिएको दाँत भंगुर हुन्छ, यसलाई जोगाउनको लागि "
 "डेन्टल क्राउन अत्यधिक सिफारिस गरिन्छ।"
 
 msgid ""
@@ -427,7 +427,7 @@ msgid "4. Polishing & Bite Check"
 msgstr "४. पोलिसिङ तथा टोकाइ (Bite) परीक्षण"
 
 msgid "4. Root Canal Filling"
-msgstr "४. रूट नहर भर्ने"
+msgstr "४. रूट क्यानल भर्ने"
 
 msgid "4.9 / 5"
 msgstr "४.९ / ५"
@@ -543,7 +543,7 @@ msgstr ""
 "(अबटमेन्टहरू) मा राखिएको हुन्छ।"
 
 msgid "A cavity so deep that the tooth cannot be saved by a root canal."
-msgstr "एउटा गुफा यति गहिरो छ कि दाँतलाई रूट नहरले बचाउन सक्दैन।"
+msgstr "एउटा गुफा यति गहिरो छ कि दाँतलाई रूट क्यानलले बचाउन सक्दैन।"
 
 msgid ""
 "A complex full-arch case combining implants, crowns, and gum treatment — "
@@ -574,8 +574,8 @@ msgid ""
 msgstr ""
 "मुकुट (वा \\\"टोपी\\\") ले क्षतिग्रस्त, कमजोर, वा गम्भीर रूपमा सडेको दाँतलाई"
 " यसको मूल आकार, आकार, बल र उपस्थिति पुनर्स्थापित गर्न पूर्ण रूपमा ढाक्छ। यो "
-"सामान्यतया रूट नहर पछि वा ठूलो गुफा दाँतको स्वास्थ्यलाई खतरामा पर्दा प्रयोग "
-"गरिन्छ।"
+"सामान्यतया रूट क्यानल पछि वा ठूलो गुफा दाँतको स्वास्थ्यलाई खतरामा पर्दा "
+"प्रयोग गरिन्छ।"
 
 msgid ""
 "A custom-milled, perfectly shade-matched Zirconia or Porcelain crown is "
@@ -700,7 +700,7 @@ msgid ""
 " pulp inside the tooth are removed, and the inside of the tooth is "
 "thoroughly cleaned and sealed."
 msgstr ""
-"रूट नहर (एन्डोडोन्टिक थेरापी) एक उपचार हो जुन नराम्ररी सडेको वा संक्रमित "
+"रूट क्यानल (एन्डोडोन्टिक थेरापी) एक उपचार हो जुन नराम्ररी सडेको वा संक्रमित "
 "दाँतलाई मर्मत गर्न र बचाउन प्रयोग गरिन्छ। प्रक्रियाको क्रममा, दाँत भित्रको "
 "स्नायु र पल्प हटाइन्छ, र दाँतको भित्री भाग राम्ररी सफा गरी बन्द गरिन्छ।"
 
@@ -777,7 +777,7 @@ msgstr ""
 "दाँत निकासी भनेको हड्डीमा रहेको सकेटबाट दाँत हटाउनु हो। Niko Dental and "
 "Health Care Clinic मा, हाम्रो प्राथमिक लक्ष्य सधैं तपाइँको प्राकृतिक दाँत "
 "बचाउनु हो। यद्यपि, जब दाँत धेरै गम्भीर रूपमा क्षतिग्रस्त हुन्छ भरिने वा रूट "
-"नहरको साथ मर्मत गर्न, निकासी तपाईंको समग्र मौखिक स्वास्थ्यको रक्षा गर्न "
+"क्यानलको साथ मर्मत गर्न, निकासी तपाईंको समग्र मौखिक स्वास्थ्यको रक्षा गर्न "
 "आवश्यक हुन्छ।"
 
 msgid "A tooth fractured below the gumline."
@@ -1359,7 +1359,7 @@ msgid ""
 msgstr ""
 "<strong class=\"text-green\">निको डेन्टल एण्ड हेल्थ केयर</strong> मा, हामी "
 "विश्वास गर्छौं कि प्रत्येक बिरामीले न्यानो, स्वागत वातावरणमा असाधारण दन्त "
-"हेरचाहको योग्य छ। काठमाडौंका मानिसहरूलाई अन्तर्राष्ट्रिय स्तरमा बेन्चमार्क "
+"हेरचाहको योग्य छ। धनगढीका मानिसहरूलाई अन्तर्राष्ट्रिय स्तरमा बेन्चमार्क "
 "गरिएको दन्तचिकित्सा उपलब्ध गराउने दृष्टिकोणका साथ स्थापना गरिएको, हाम्रो "
 "क्लिनिकले <strong>उन्नत प्रविधि</strong>, <strong>उच्च दक्ष "
 "विशेषज्ञहरू</strong>, र <strong>व्यक्तिगत उपचार योजनाहरू </strong> प्रत्येक "
@@ -1779,8 +1779,8 @@ msgid ""
 "Simple multi-step appointment request for root canal, implants, teeth "
 "whitening, braces, and general care."
 msgstr ""
-"निको डेन्टल एण्ड हेल्थ केयर काठमाडौंमा आफ्नो दन्त परामर्श बुक गर्नुहोस्। रूट"
-" नहर, प्रत्यारोपण, दाँत सेतो बनाउने, कोष्ठकहरू, र सामान्य हेरचाहको लागि "
+"निको डेन्टल एण्ड हेल्थ केयर धनगढीमा आफ्नो दन्त परामर्श बुक गर्नुहोस्। रूट "
+"क्यानल, प्रत्यारोपण, दाँत सेतो बनाउने, कोष्ठकहरू, र सामान्य हेरचाहको लागि "
 "साधारण बहु-चरण अपोइन्टमेन्ट अनुरोध।"
 
 msgid "Booked via AI Chatbot"
@@ -2040,7 +2040,7 @@ msgid ""
 "Captures the entire tooth from crown to root apex. Essential for diagnosing "
 "root canal infections and assessing bone health."
 msgstr ""
-"मुकुट देखि जरा शीर्ष सम्म सम्पूर्ण दाँत क्याप्चर गर्दछ। रूट नहर संक्रमण "
+"मुकुट देखि जरा शीर्ष सम्म सम्पूर्ण दाँत क्याप्चर गर्दछ। रूट क्यानल संक्रमण "
 "निदान र हड्डी स्वास्थ्य मूल्याङ्कन लागि आवश्यक।"
 
 msgid "Care Process"
@@ -2088,9 +2088,8 @@ msgid ""
 "Dhangadhi, Dhangadhi 44600 (easily accessible from New Baneshwor and "
 "surrounding Dhangadhi areas)."
 msgstr ""
-"निको डेन्टल एण्ड हेल्थ केयर क्याम्पस रोड रोड, क्याम्पस चोक, धनगढी, काठमाडौं "
-"४४६०० (क्याम्पस चोक र काठमाडौं वरपरका क्षेत्रहरूबाट सजिलै पहुँचयोग्य) मा "
-"अवस्थित छ।"
+"निको डेन्टल एण्ड हेल्थ केयर क्याम्पस रोड, क्याम्पस चोक, धनगढी, धनगढी १०९०० "
+"(क्याम्पस चोक र धनगढी वरपरका क्षेत्रहरूबाट सजिलै पहुँचयोग्य) मा अवस्थित छ।"
 
 msgid ""
 "Niko Dental and Health Care was founded with a simple belief: every patient "
@@ -2102,8 +2101,8 @@ msgstr ""
 "निको डेन्टल एण्ड हेल्थ केयर एक साधारण विश्वासको साथ स्थापना गरिएको थियो: "
 "प्रत्येक बिरामीले सम्मानजनक, नैतिक र व्यक्तिगत दन्त हेरचाहको हकदार हुन्छ। "
 "बिरामी-पहिलो दन्त चिकित्सा अभ्यास सिर्जना गर्ने दृष्टिकोणको रूपमा सुरु भएको "
-"क्याम्पस चोक, धनगढी, क्याम्पस चोक र काठमाडौंको वरपरका क्षेत्रहरूमा "
-"परिवारहरूलाई सेवा दिने एक विश्वसनीय बहुविशेषता क्लिनिकमा परिणत भएको छ।"
+"क्याम्पस चोक, धनगढी, क्याम्पस चोक र धनगढीको वरपरका क्षेत्रहरूमा परिवारहरूलाई"
+" सेवा दिने एक विश्वसनीय बहुविशेषता क्लिनिकमा परिणत भएको छ।"
 
 msgid "Niko Dental and Health Care — Campus Chowk, Dhangadhi"
 msgstr "केयर फर्स्ट डेन्टल क्लिनिक - क्याम्पस चोक, धनगढी"
@@ -2144,7 +2143,7 @@ msgstr ""
 "चिकित्सा क्लिनिक"
 
 msgid "Niko Dental and Health Care — Dhangadhi"
-msgstr "निको डेन्टल एण्ड हेल्थ केयर - काठमाडौं"
+msgstr "निको डेन्टल एण्ड हेल्थ केयर - धनगढी"
 
 msgid "Careful brushing needed"
 msgstr "सावधानीपूर्वक ब्रश गर्न आवश्यक छ"
@@ -2285,7 +2284,7 @@ msgstr ""
 "सही दन्त चिकित्सा क्लिनिक छनोट एक ठूलो निर्णय हो। निको डेन्टल एण्ड हेल्थ "
 "केयर क्लिनिकमा, हामी मानक हेरचाह भन्दा पर जान्छौं - अत्याधुनिक प्रविधिलाई "
 "वास्तविक अनुकम्पा, पारदर्शी मूल्य निर्धारण, र प्रमाणित क्लिनिकल उत्कृष्टताको"
-" संयोजन गर्दै तपाईंलाई काठमाडौंमा उत्कृष्ट दन्त अनुभव प्रदान गर्न।"
+" संयोजन गर्दै तपाईंलाई धनगढीमा उत्कृष्ट दन्त अनुभव प्रदान गर्न।"
 
 msgid ""
 "Choosing the right dental clinic is a big decision. At Niko Dental and "
@@ -2296,7 +2295,7 @@ msgstr ""
 "सही दन्त चिकित्सा क्लिनिक छनोट एक ठूलो निर्णय हो। निको डेन्टल एण्ड हेल्थ "
 "केयर क्लिनिकमा, हामी मानक हेरचाह भन्दा पर जान्छौं - अत्याधुनिक प्रविधिलाई "
 "वास्तविक अनुकम्पा, पारदर्शी मूल्य निर्धारण, र प्रमाणित क्लिनिकल उत्कृष्टताको"
-" संयोजन गर्दै तपाईंलाई काठमाडौंमा उत्कृष्ट दन्त अनुभव प्रदान गर्न।"
+" संयोजन गर्दै तपाईंलाई धनगढीमा उत्कृष्ट दन्त अनुभव प्रदान गर्न।"
 
 msgid ""
 "Class B autoclave sterilization, barrier-protected surfaces, and WHO-"
@@ -2717,8 +2716,8 @@ msgid ""
 "our clinic location in Campus Chowk, Dhangadhi / New Baneshwor, or call for "
 "emergency dental care."
 msgstr ""
-"काठमाडौंको निको डेन्टल एण्ड हेल्थ केयरमा सम्पर्क गर्नुहोस्। अपोइन्टमेन्ट बुक"
-" गर्नुहोस्, क्याम्पस चोक, धनगढी / क्याम्पस चोकमा हाम्रो क्लिनिक स्थान "
+"धनगढीको निको डेन्टल एण्ड हेल्थ केयरमा सम्पर्क गर्नुहोस्। अपोइन्टमेन्ट बुक "
+"गर्नुहोस्, क्याम्पस चोक, धनगढी / क्याम्पस चोकमा हाम्रो क्लिनिक स्थान "
 "हेर्नुहोस्, वा आपत्कालीन दन्त उपचारको लागि कल गर्नुहोस्।"
 
 msgid "Contact Number"
@@ -2755,15 +2754,14 @@ msgid "Continuous Fluoride Release"
 msgstr "लगातार फ्लोराइड रिलीज"
 
 msgid "Convenient Dhangadhi Location"
-msgstr "सुविधाजनक काठमाडौं स्थान"
+msgstr "सुविधाजनक धनगढी स्थान"
 
 msgid ""
 "Conveniently located at Campus Chowk, Campus Road, Dhangadhi, easily "
 "accessible with parking, open 7 days a week from 7:30 AM to 7:30 PM."
 msgstr ""
-"सुविधाजनक रूपमा क्याम्पस रोड रोड, क्याम्पस चोक, धनगढी मा अवस्थित, पार्किङको "
-"साथ सजिलै पहुँचयोग्य, हप्ताको 7 दिन बिहान 7:30 बजे देखि 7:30 बजे सम्म खुला "
-"छ।"
+"सुविधाजनक रूपमा क्याम्पस रोड, क्याम्पस चोक, धनगढी मा अवस्थित, पार्किङको साथ "
+"सजिलै पहुँचयोग्य, हप्ताको 7 दिन बिहान 7:30 बजे देखि 7:30 बजे सम्म खुला छ।"
 
 msgid ""
 "Conveniently located in Campus Chowk, Dhangadhi with accessible parking, "
@@ -2777,7 +2775,7 @@ msgid ""
 " transfers, and heritage sights."
 msgstr ""
 "प्रमुख होटल, एयरपोर्ट स्थानान्तरण, र सम्पदा स्थलहरूमा सजिलो पहुँचको साथ "
-"सुविधाजनक रूपमा काठमाडौंमा अवस्थित छ।"
+"सुविधाजनक रूपमा धनगढीमा अवस्थित छ।"
 
 msgid "Conversation"
 msgstr "कुराकानी"
@@ -3432,7 +3430,7 @@ msgid "Do I really have to wear a retainer after treatment?"
 msgstr "के मैले उपचार पछि साँच्चै रिटेनर लगाउनु पर्छ?"
 
 msgid "Do I really need a crown after a root canal?"
-msgstr "के मलाई साँच्चै रूट नहर पछि मुकुट चाहिन्छ?"
+msgstr "के मलाई साँच्चै रूट क्यानल पछि मुकुट चाहिन्छ?"
 
 msgid "Do NOT Spit or Use a Straw"
 msgstr "थुक्नुहोस् वा पराल प्रयोग नगर्नुहोस्"
@@ -3644,9 +3642,7 @@ msgstr "सफा गर्न सजिलो"
 msgid ""
 "Easily accessible at Pragatinagar Road, Campus Chowk, Dhangadhi (near New "
 "Baneshwor)."
-msgstr ""
-"क्याम्पस रोड रोड, क्याम्पस चोक, धनगढी (क्याम्पस चोक नजिक) मा सजिलै "
-"पहुँचयोग्य।"
+msgstr "क्याम्पस रोड, क्याम्पस चोक, धनगढी मा सजिलै पहुँचयोग्य।"
 
 msgid "Easy Appointments"
 msgstr "सजिलो अपोइन्टमेन्ट"
@@ -3735,7 +3731,7 @@ msgid "Emergency Dental Services"
 msgstr "आपतकालीन दन्त सेवाहरू"
 
 msgid "Emergency Root Canal Patient"
-msgstr "आकस्मिक रूट नहर रोगी"
+msgstr "आकस्मिक रूट क्यानल रोगी"
 
 msgid "Emergency Safety Alerted"
 msgstr "आपतकालीन सुरक्षा सतर्कता"
@@ -4046,7 +4042,7 @@ msgid ""
 msgstr ""
 "निको डेन्टल एण्ड हेल्थ केयर, क्याम्पस चोक, धनगढी, काठमाण्डौमा दुखाइरहित, "
 "विश्व स्तरीय दन्त उपचारको अनुभव लिनुहोस्। निको डेन्टल विशेषज्ञ टोली (NMC "
-"#३२५२४) को नेतृत्वमा, प्रत्यारोपण, रूट नहर, ब्रेसेस, दाँत सेतो बनाउने, र "
+"#३२५२४) को नेतृत्वमा, प्रत्यारोपण, रूट क्यानल, ब्रेसेस, दाँत सेतो बनाउने, र "
 "सामान्य दन्त चिकित्सा प्रदान गर्दै।"
 
 msgid ""
@@ -4197,16 +4193,16 @@ msgid ""
 "Explore the modern low-radiation diagnostic equipment and chairside digital "
 "imaging we use to safeguard your smile in Dhangadhi."
 msgstr ""
-"काठमाडौंमा तपाईंको मुस्कान सुरक्षित गर्न हामीले प्रयोग गर्ने आधुनिक कम "
-"विकिरण निदान उपकरण र चेयरसाइड डिजिटल इमेजिङको अन्वेषण गर्नुहोस्।"
+"धनगढीमा तपाईंको मुस्कान सुरक्षित गर्न हामीले प्रयोग गर्ने आधुनिक कम विकिरण "
+"निदान उपकरण र चेयरसाइड डिजिटल इमेजिङको अन्वेषण गर्नुहोस्।"
 
 msgid ""
 "Explore transparent and competitive treatment fees at Niko Dental and Health"
 " Care Clinic Dhangadhi. View pricing in NPR and USD with no hidden costs."
 msgstr ""
-"निको डेन्टल एण्ड हेल्थ केयर काठमाडौंमा पारदर्शी र प्रतिस्पर्धी उपचार "
-"शुल्कहरू पत्ता लगाउनुहोस्। कुनै लुकेको लागत बिना NPR र USD मा मूल्य निर्धारण"
-" हेर्नुहोस्।"
+"निको डेन्टल एण्ड हेल्थ केयर धनगढीमा पारदर्शी र प्रतिस्पर्धी उपचार शुल्कहरू "
+"पत्ता लगाउनुहोस्। कुनै लुकेको लागत बिना NPR र USD मा मूल्य निर्धारण "
+"हेर्नुहोस्।"
 
 msgid "Extent Aggregate Field"
 msgstr "विस्तार समग्र क्षेत्र"
@@ -4818,8 +4814,8 @@ msgid ""
 "was gone by evening. The level of care and professionalism is unmatched in "
 "Nepal."
 msgstr ""
-"शनिबार एक आपतकालीन रूट नहर थियो - तिनीहरूले मलाई एकै दिनमा फिट गरे। साँझसम्म"
-" पीडा हट्यो । हेरचाह र व्यावसायिकताको स्तर नेपालमा बेजोड छ।"
+"शनिबार एक आपतकालीन रूट क्यानल थियो - तिनीहरूले मलाई एकै दिनमा फिट गरे। "
+"साँझसम्म पीडा हट्यो । हेरचाह र व्यावसायिकताको स्तर नेपालमा बेजोड छ।"
 
 msgid "Halitosis (Bad Breath)"
 msgstr "ह्यालिटोसिस (सासको दुर्गन्ध)"
@@ -4956,7 +4952,7 @@ msgid ""
 "High-resolution digital X-rays help us map out your root canals precisely, "
 "increasing the success rate significantly."
 msgstr ""
-"उच्च-रिजोल्युसन डिजिटल एक्स-रेहरूले हामीलाई तपाईंको रूट नहरहरू सटीक रूपमा "
+"उच्च-रिजोल्युसन डिजिटल एक्स-रेहरूले हामीलाई तपाईंको रूट क्यानल सटीक रूपमा "
 "नक्सा गर्न मद्दत गर्दछ, सफलता दर उल्लेखनीय रूपमा बढाउँछ।"
 
 msgid "High/Moderate"
@@ -5000,7 +4996,7 @@ msgid "Hospital-Grade Safety"
 msgstr "अस्पताल-ग्रेड सुरक्षा"
 
 msgid "Hospital-Grade Sterilization"
-msgstr "अस्पताल-ग्रेड नसबंदी"
+msgstr "अस्पताल-ग्रेड निर्मलीकरण"
 
 msgid "Hospital-Grade Sterilization & Safety"
 msgstr "अस्पताल-ग्रेड नसबंदी र सुरक्षा"
@@ -5520,7 +5516,7 @@ msgid "Invoice / Receipt Ref"
 msgstr "इनभ्वाइस / रसिद सन्दर्भ"
 
 msgid "Is a root canal painful?"
-msgstr "रूट नहर पीडादायी छ?"
+msgstr "रूट क्यानल पीडादायी छ?"
 
 msgid "Is deep cleaning painful?"
 msgstr "के गहिरो सफाई पीडादायी छ?"
@@ -5598,13 +5594,13 @@ msgid "June"
 msgstr "जुन"
 
 msgid "Dhangadhi"
-msgstr "काठमाडौं ।"
+msgstr "धनगढी ।"
 
 msgid "Dhangadhi 44600"
-msgstr "धनगढी ४४६००"
+msgstr "धनगढी १०९००"
 
 msgid "Dhangadhi Central Clinic"
-msgstr "काठमाडौं केन्द्रीय क्लिनिक"
+msgstr "धनगढी केन्द्रीय क्लिनिक"
 
 msgid "Dhangadhi's Trusted Dental Clinic"
 msgstr "धनगढीको भरपर्दो दन्त क्लिनिक"
@@ -5615,12 +5611,12 @@ msgid ""
 "treatments with advanced digital imaging and Class-B autoclave "
 "sterilization."
 msgstr ""
-"काठमाडौंको क्याम्पस चोक, धनगढीमा रहेको अत्याधुनिक दन्त उपचार केन्द्र। उन्नत "
+"धनगढीको क्याम्पस चोक, धनगढीमा रहेको अत्याधुनिक दन्त उपचार केन्द्र। उन्नत "
 "डिजिटल इमेजिङ र क्लास-बी अटोक्लेभ नसबंदीको साथ पीडारहित, सटीक, र "
 "अन्तर्राष्ट्रिय-मानक उपचारहरू प्रदान गर्न समर्पित।"
 
 msgid "Dhangadhi, Nepal"
-msgstr "काठमाडौं, नेपाल"
+msgstr "धनगढी, नेपाल"
 
 msgid "Keep Appointment"
 msgstr "अपोइन्टमेन्ट कायमै राख्नुहोस्"
@@ -5696,7 +5692,7 @@ msgid ""
 "dentists, and commitment to premium, patient-first dental care in Dhangadhi."
 msgstr ""
 "निको डेन्टल एण्ड हेल्थ केयर बारे जान्नुहोस् — हाम्रो मिशन, दृष्टि, अनुभवी "
-"दन्त चिकित्सकहरू, र काठमाडौंमा प्रिमियम, बिरामी-पहिलो डेन्टल हेरचाहको लागि "
+"दन्त चिकित्सकहरू, र धनगढीमा प्रिमियम, बिरामी-पहिलो डेन्टल हेरचाहको लागि "
 "प्रतिबद्धता।"
 
 msgid "Leave a Review"
@@ -5962,10 +5958,11 @@ msgid ""
 "Mapping root canal anatomy and measuring jawbone density for dental "
 "implants."
 msgstr ""
-"रूट नहर शरीर रचना म्यापिङ र दन्त प्रत्यारोपण लागि जबडाको हड्डी घनत्व मापन।"
+"रूट क्यानल शरीर रचना म्यापिङ र दन्त प्रत्यारोपण लागि जबडाको हड्डी घनत्व "
+"मापन।"
 
 msgid "Mapping the shape of the root canals."
-msgstr "रूट नहरहरूको आकार म्यापिङ।"
+msgstr "रूट क्यानलको आकार म्यापिङ।"
 
 msgid "March"
 msgstr "मार्च"
@@ -6780,7 +6777,7 @@ msgid "Our Clinic"
 msgstr "हाम्रो क्लिनिक"
 
 msgid "Our Clinic — Niko Dental and Health Care | Dhangadhi"
-msgstr "हाम्रो क्लिनिक - निको डेन्टल एण्ड हेल्थ केयर | काठमाडौं ।"
+msgstr "हाम्रो क्लिनिक - निको डेन्टल एण्ड हेल्थ केयर | धनगढी ।"
 
 msgid "Our Denture"
 msgstr "हाम्रो दाँत"
@@ -6834,7 +6831,7 @@ msgid "Our Premium Dental Services"
 msgstr "हाम्रो प्रिमियम दन्त सेवाहरू"
 
 msgid "Our Root Canal"
-msgstr "हाम्रो रूट नहर"
+msgstr "हाम्रो रूट क्यानल"
 
 msgid "Our Root Canal Process"
 msgstr "हाम्रो रूट क्यानल प्रक्रिया"
@@ -6991,7 +6988,7 @@ msgid ""
 "Our team has successfully performed hundreds of root canals, saving teeth "
 "that other clinics might extract."
 msgstr ""
-"हाम्रो टोलीले सयौं रूट नहरहरू सफलतापूर्वक प्रदर्शन गरेको छ, दाँत बचाउन जुन "
+"हाम्रो टोलीले सयौं रूट क्यानल सफलतापूर्वक प्रदर्शन गरेको छ, दाँत बचाउन जुन "
 "अन्य क्लिनिकहरूले निकाल्न सक्छ।"
 
 msgid ""
@@ -7012,10 +7009,10 @@ msgid ""
 " visual inspection cannot reach. Digital radiography enables early detection"
 " before severe pain or tooth loss occurs."
 msgstr ""
-"50% भन्दा बढी दाँतका गम्भीर समस्याहरू-जस्तै रूट नहरको संक्रमण, गिजाको रोगबाट"
-" हड्डीको क्षति, र इन्टरडेन्टल क्याभिटीहरू - दृश्य निरीक्षण पुग्न नसक्ने "
-"सतहको मुनि विकास हुन्छ। डिजिटल रेडियोग्राफीले गम्भीर दुखाइ वा दाँत हानि हुनु"
-" अघि प्रारम्भिक पत्ता लगाउन सक्षम बनाउँछ।"
+"50% भन्दा बढी दाँतका गम्भीर समस्याहरू-जस्तै रूट क्यानलको संक्रमण, गिजाको "
+"रोगबाट हड्डीको क्षति, र इन्टरडेन्टल क्याभिटीहरू - दृश्य निरीक्षण पुग्न "
+"नसक्ने सतहको मुनि विकास हुन्छ। डिजिटल रेडियोग्राफीले गम्भीर दुखाइ वा दाँत "
+"हानि हुनु अघि प्रारम्भिक पत्ता लगाउन सक्षम बनाउँछ।"
 
 msgid ""
 "Over the next 3 to 6 months, the jawbone naturally grows and fuses tightly "
@@ -7113,7 +7110,7 @@ msgid "Painless Procedure"
 msgstr "पीडारहित प्रक्रिया"
 
 msgid "Painless Root Canal & 3D Digital Dental Implants"
-msgstr "पीडारहित रूट नहर र 3D डिजिटल दन्त प्रत्यारोपण"
+msgstr "पीडारहित रूट क्यानल र 3D डिजिटल दन्त प्रत्यारोपण"
 
 msgid "Painless capture in less than 3 seconds."
 msgstr "3 सेकेन्ड भन्दा कममा पीडारहित क्याप्चर।"
@@ -7597,7 +7594,7 @@ msgstr ""
 "क्याम्पस चोक)"
 
 msgid "Campus Chowk, Campus Road, Dhangadhi 10900 44600"
-msgstr "क्याम्पस रोड रोड, क्याम्पस चोक, धनगढी, काठमाडौं ४४६००"
+msgstr "क्याम्पस रोड, क्याम्पस चोक, धनगढी, धनगढी १०९००"
 
 msgid "Pre-Travel Estimates"
 msgstr "पूर्व-यात्रा अनुमान"
@@ -7610,7 +7607,7 @@ msgid "Precision Fitting:"
 msgstr "सटीक फिटिंग:"
 
 msgid "Precision Rotary Endodontics & Microscopic Root Canal Equipment"
-msgstr "प्रेसिजन रोटरी एन्डोडोन्टिक्स र माइक्रोस्कोपिक रूट नहर उपकरण"
+msgstr "प्रेसिजन रोटरी एन्डोडोन्टिक्स र माइक्रोस्कोपिक रूट क्यानल उपकरण"
 
 msgid "Precision Treatment Planning"
 msgstr "सटीक उपचार योजना"
@@ -7754,7 +7751,7 @@ msgid "Prime Central Location"
 msgstr "प्राइम केन्द्रीय स्थान"
 
 msgid "Prime Dhangadhi Location"
-msgstr "प्राइम काठमाडौं स्थान"
+msgstr "प्राइम धनगढी स्थान"
 
 msgid ""
 "Privacy reminder: Avoid entering sensitive personal medical history into "
@@ -7973,9 +7970,9 @@ msgid ""
 "pain-free root canals, and oral hygiene tips from Niko Dental and Health "
 "Care Dhangadhi."
 msgstr ""
-"निको डेन्टल एण्ड हेल्थ केयर काठमाडौंबाट दन्त प्रत्यारोपण, अर्थोडोन्टिक्स, "
-"दाँत सेतो बनाउने, दुखाइ-मुक्त रूट नहरहरू, र मौखिक स्वच्छता सुझावहरूमा "
-"विशेषज्ञ लेखहरू पढ्नुहोस्।"
+"निको डेन्टल एण्ड हेल्थ केयर धनगढीबाट दन्त प्रत्यारोपण, अर्थोडोन्टिक्स, दाँत "
+"सेतो बनाउने, दुखाइ-मुक्त रूट क्यानल, र मौखिक स्वच्छता सुझावहरूमा विशेषज्ञ "
+"लेखहरू पढ्नुहोस्।"
 
 msgid "Ready for Your Next Visit?"
 msgstr "अर्को उपचारको लागि तयार हुनुहुन्छ?"
@@ -8407,13 +8404,13 @@ msgid "Right for You?"
 msgstr "तपाईंको लागि सही?"
 
 msgid "Root Canal (RCT)"
-msgstr "रूट नहर (RCT)"
+msgstr "रूट क्यानल (RCT)"
 
 msgid "Root Canal Filling"
 msgstr "रूट क्यानल भर्ने कार्य"
 
 msgid "Root Canal Patient — Campus Chowk, Dhangadhi"
-msgstr "रूट नहर रोगी - क्याम्पस चोक, धनगढी"
+msgstr "रूट क्यानल रोगी - क्याम्पस चोक, धनगढी"
 
 msgid "Root Canal Treatment"
 msgstr "रूट क्यानल उपचार (RCT)"
@@ -8422,10 +8419,10 @@ msgid "Root Canal Treatment (RCT)"
 msgstr "रूट क्यानल उपचार (RCT)"
 
 msgid "Root Canal?"
-msgstr "रूट नहर?"
+msgstr "रूट क्यानल?"
 
 msgid "Root Canals & Implants"
-msgstr "रूट नहर र प्रत्यारोपण"
+msgstr "रूट क्यानल र प्रत्यारोपण"
 
 msgid "Rotary Endodontics"
 msgstr "रोटरी एन्डोडोन्टिक्स"
@@ -8797,7 +8794,7 @@ msgid ""
 "Senior dental surgeon and specialist at Niko Dental and Health Care "
 "Dhangadhi, dedicated to evidence-based oral healthcare."
 msgstr ""
-"निको डेन्टल एण्ड हेल्थ केयर काठमाडौंका वरिष्ठ दन्त चिकित्सक र विशेषज्ञ, "
+"निको डेन्टल एण्ड हेल्थ केयर धनगढीका वरिष्ठ दन्त चिकित्सक र विशेषज्ञ, "
 "प्रमाणमा आधारित मौखिक स्वास्थ्य सेवामा समर्पित।"
 
 msgid "Sent"
@@ -8915,7 +8912,7 @@ msgstr ""
 "डेन्टल इम्प्लान्ट प्रत्यारोपण गरिएको।"
 
 msgid "Single root canal"
-msgstr "एकल रूट नहर"
+msgstr "एकल रूट क्यानल"
 
 msgid ""
 "Single titanium implant with customized ceramic crown placed seamlessly to "
@@ -9337,7 +9334,7 @@ msgid ""
 "and comfortable consultation lounge in Campus Chowk, Dhangadhi."
 msgstr ""
 "हाम्रा आधुनिक अपरेटरीहरू, उन्नत डायग्नोस्टिक इमेजिङ प्रणालीहरू, र क्याम्पस "
-"चोक, धनगढी, काठमाडौंमा आरामदायी परामर्श लाउन्जको भ्रमण गर्नुहोस्।"
+"चोक, धनगढी, धनगढीमा आरामदायी परामर्श लाउन्जको भ्रमण गर्नुहोस्।"
 
 msgid ""
 "Take a tour through our specialized operatories, consultation lounges, and "
@@ -9438,8 +9435,8 @@ msgid ""
 "Thank you for reaching out to Niko Dental and Health Care Dhangadhi. We have"
 " logged your request."
 msgstr ""
-"निको डेन्टल एण्ड हेल्थ केयर काठमाडौंमा पुग्नु भएकोमा धन्यवाद। हामीले तपाईंको"
-" अनुरोध लग इन गरेका छौं।"
+"निको डेन्टल एण्ड हेल्थ केयर धनगढीमा पुग्नु भएकोमा धन्यवाद। हामीले तपाईंको "
+"अनुरोध लग इन गरेका छौं।"
 
 msgid ""
 "Thank you, <strong>{{ name }}</strong>. We have received your appointment "
@@ -9720,7 +9717,7 @@ msgid "This is not a valid IPv6 address."
 msgstr "यो मान्य IPv6 ठेगाना होइन।"
 
 msgid "This is the most common myth! A root canal doesn't cause pain; it"
-msgstr "यो सबैभन्दा सामान्य मिथक हो! रूट नहरले दुखाइ दिदैन; यो"
+msgstr "यो सबैभन्दा सामान्य मिथक हो! रूट क्यानलले दुखाइ दिदैन; यो"
 
 msgid "This month"
 msgstr "यो महिना"
@@ -9802,7 +9799,7 @@ msgid ""
 msgstr "हराएको दाँत (ब्रिज) को खाली ठाउँ भर्न दाँत सार्नबाट रोक्न।"
 
 msgid "To protect a weak tooth from fracturing after a root canal."
-msgstr "रूट नहर पछि भाँचिएको देखि कमजोर दाँत जोगाउन।"
+msgstr "रूट क्यानल पछि भाँचिएको देखि कमजोर दाँत जोगाउन।"
 
 msgid "To replace a large filling when there isn't enough tooth remaining."
 msgstr "पर्याप्त दाँत बाँकी नभएको बेला ठूलो फिलिंग बदल्न।"
@@ -10502,9 +10499,9 @@ msgid ""
 "Watch expert dental video guides, patient smile makeovers, dental implant "
 "procedures, and oral health tips from Niko Dental and Health Care Dhangadhi."
 msgstr ""
-"निको डेन्टल एण्ड हेल्थ केयर काठमाडौंबाट विशेषज्ञ दन्त भिडियो गाइडहरू, "
-"बिरामीको मुस्कान परिवर्तन, दन्त प्रत्यारोपण प्रक्रियाहरू, र मौखिक स्वास्थ्य "
-"सुझावहरू हेर्नुहोस्।"
+"निको डेन्टल एण्ड हेल्थ केयर धनगढीबाट विशेषज्ञ दन्त भिडियो गाइडहरू, बिरामीको "
+"मुस्कान परिवर्तन, दन्त प्रत्यारोपण प्रक्रियाहरू, र मौखिक स्वास्थ्य सुझावहरू "
+"हेर्नुहोस्।"
 
 msgid "Wax Try-In"
 msgstr "मोम परीक्षण"
@@ -10619,7 +10616,7 @@ msgid ""
 "We combine advanced technology, clinical expertise, and compassionate care "
 "to deliver the highest standard of root canal treatment."
 msgstr ""
-"हामी उन्नत टेक्नोलोजी, क्लिनिकल विशेषज्ञता, र दयालु हेरचाहलाई रूट नहर "
+"हामी उन्नत टेक्नोलोजी, क्लिनिकल विशेषज्ञता, र दयालु हेरचाहलाई रूट क्यानल "
 "उपचारको उच्चतम स्तर प्रदान गर्न संयोजन गर्छौं।"
 
 msgid "We ensure absolute numbness before beginning."
@@ -10683,9 +10680,9 @@ msgid ""
 "Canal Treatment, Dental Implants, Crowns & Bridges, Orthodontic Braces, "
 "Scaling & Polishing, Teeth Whitening, and Wisdom Tooth Extractions."
 msgstr ""
-"हामी सामान्य डेन्टल चेकअप, रूट नहर उपचार, दन्त प्रत्यारोपण, क्राउन र ब्रिज, "
-"अर्थोडन्टिक ब्रेसेस, स्केलि and र पालिसिङ, दाँत सेतो बनाउने, र बुद्धि दाँत "
-"निकाल्ने सहित व्यापक सेवाहरू प्रदान गर्दछौं।"
+"हामी सामान्य डेन्टल चेकअप, रूट क्यानल उपचार, दन्त प्रत्यारोपण, क्राउन र "
+"ब्रिज, अर्थोडन्टिक ब्रेसेस, स्केलि and र पालिसिङ, दाँत सेतो बनाउने, र बुद्धि"
+" दाँत निकाल्ने सहित व्यापक सेवाहरू प्रदान गर्दछौं।"
 
 msgid ""
 "We offer different types of dentures depending on how many teeth you need "
@@ -10914,8 +10911,7 @@ msgid ""
 "Welcoming Reception Desk & Patient Waiting Area — Pragatinagar Road, Campus "
 "Chowk, Dhangadhi"
 msgstr ""
-"स्वागत कक्ष र बिरामी प्रतिक्षा क्षेत्र - क्याम्पस रोड रोड, क्याम्पस चोक, "
-"धनगढी"
+"स्वागत कक्ष र बिरामी प्रतिक्षा क्षेत्र - क्याम्पस रोड, क्याम्पस चोक, धनगढी"
 
 msgid "What Are"
 msgstr "के हो"
@@ -11215,7 +11211,7 @@ msgid "Why Choose Niko Dental and Health Care?"
 msgstr "निको डेन्टल एण्ड हेल्थ केयर किन रोज्ने?"
 
 msgid "Why Choose Niko Dental for Root Canal?"
-msgstr "रूट नहरको लागि किन निको डेन्टल छनौट गर्नुहोस्?"
+msgstr "रूट क्यानलको लागि किन निको डेन्टल छनौट गर्नुहोस्?"
 
 msgid "Why Choose Niko Dental?"
 msgstr "किन निको डेन्टल छनौट गर्ने?"
@@ -11285,7 +11281,7 @@ msgid ""
 "single visit (about 60 to 90 minutes). Severe infections may require two "
 "visits to ensure the tooth is completely clean before sealing."
 msgstr ""
-"हाम्रो आधुनिक रोटरी उपकरणको साथ, अधिकांश रूट नहरहरू एकल भ्रमणमा पूरा गर्न "
+"हाम्रो आधुनिक रोटरी उपकरणको साथ, अधिकांश रूट क्यानल एकल भ्रमणमा पूरा गर्न "
 "सकिन्छ (लगभग 60 देखि 90 मिनेट)। सील गर्नु अघि दाँत पूर्ण रूपमा सफा छ भनी "
 "सुनिश्चित गर्न गम्भीर संक्रमणहरूले दुई भ्रमणहरू आवश्यक पर्दछ।"
 
@@ -11356,7 +11352,7 @@ msgid ""
 msgstr ""
 "उपचार बिना, दाँत वरपरको तन्तुहरू भारी रूपमा संक्रमित हुनेछन्, र फोड़ाहरू "
 "बन्न सक्छ, जसले तीव्र दुखाइ, अनुहार सुन्निने, र अन्ततः, दाँत गुमाउन सक्छ। "
-"रूट नहरले तपाईंलाई आफ्नो प्राकृतिक दाँतको संरचना राख्न अनुमति दिँदा "
+"रूट क्यानलले तपाईंलाई आफ्नो प्राकृतिक दाँतको संरचना राख्न अनुमति दिँदा "
 "संक्रमणको स्रोतलाई पूर्ण रूपमा हटाउँछ।"
 
 msgid "Words From Our Happy Patients"
@@ -11368,8 +11364,8 @@ msgid ""
 "international patients visiting Dhangadhi."
 msgstr ""
 "अन्तर्राष्ट्रिय लागतको एक अंशमा विश्व-स्तरीय दन्त चिकित्सा। शून्य लुकेको "
-"शुल्कको साथ पारदर्शी अनुमानहरू अनुभव गर्नुहोस्, काठमाडौं भ्रमण गर्ने स्थानीय"
-" र अन्तर्राष्ट्रिय बिरामीहरूको लागि अनुकूल।"
+"शुल्कको साथ पारदर्शी अनुमानहरू अनुभव गर्नुहोस्, धनगढी भ्रमण गर्ने स्थानीय र "
+"अन्तर्राष्ट्रिय बिरामीहरूको लागि अनुकूल।"
 
 msgid "Write a Google Review"
 msgstr "Google समीक्षा लेख्नुहोस्"
@@ -11489,7 +11485,7 @@ msgid ""
 "Yes! We use the latest anesthesia techniques to ensure that even root canals"
 " or implants are as comfortable as possible."
 msgstr ""
-"हो! रूट नहर वा इम्प्लान्टहरू पनि सकेसम्म सहज छन् भनी सुनिश्चित गर्न हामी "
+"हो! रूट क्यानल वा इम्प्लान्टहरू पनि सकेसम्म सहज छन् भनी सुनिश्चित गर्न हामी "
 "नवीनतम एनेस्थेसिया प्रविधिहरू प्रयोग गर्छौं।"
 
 msgid ""
@@ -11540,9 +11536,9 @@ msgid ""
 "has a living blood supply, which makes it brittle over time. A crown covers "
 "and protects the tooth from fracturing when you chew."
 msgstr ""
-"हो, विशेष गरी पछाडिको दाँतको लागि। रूट नहर भएको दाँतमा अब जीवित रगत आपूर्ति "
-"हुँदैन, जसले गर्दा समयसँगै भंगुर हुन्छ। मुकुटले चपाउँदा दाँत भाँचिनबाट "
-"जोगाउँछ।"
+"हो, विशेष गरी पछाडिको दाँतको लागि। रूट क्यानल भएको दाँतमा अब जीवित रगत "
+"आपूर्ति हुँदैन, जसले गर्दा समयसँगै भंगुर हुन्छ। मुकुटले चपाउँदा दाँत "
+"भाँचिनबाट जोगाउँछ।"
 
 msgid ""
 "Yes, over time, your mouth naturally changes shape (bone and gums recede). "
@@ -11575,10 +11571,10 @@ msgid ""
 " team will be glad to give you a tour of our sterilization facilities and "
 "answer any questions."
 msgstr ""
-"तपाईं बिहान ७:३० देखि साँझ ७:३० बजेसम्म क्याम्पस चोक, धनगढी, काठमाडौं "
-"(क्याम्पस चोक नजिक) मा रहेको हाम्रो क्लिनिकमा जुनसुकै बेला आउन सक्नुहुन्छ। "
-"हाम्रो रिसेप्सन टोलीले तपाईंलाई क्लिनिक र स्टेरिलाइजेसन सुविधाहरू अवलोकन "
-"गराउन खुसीसाथ सहयोग गर्नेछ।"
+"तपाईं बिहान ७:३० देखि साँझ ७:३० बजेसम्म क्याम्पस चोक, धनगढी, धनगढी मा रहेको "
+"हाम्रो क्लिनिकमा जुनसुकै बेला आउन सक्नुहुन्छ। हाम्रो रिसेप्सन टोलीले "
+"तपाईंलाई क्लिनिक र स्टेरिलाइजेसन सुविधाहरू अवलोकन गराउन खुसीसाथ सहयोग "
+"गर्नेछ।"
 
 msgid "You are currently logged in as"
 msgstr "तपाईं हाल यस रूपमा लग इन हुनुहुन्छ"
@@ -11734,8 +11730,8 @@ msgid ""
 "care to deliver successful root canal treatments."
 msgstr ""
 "तपाईंको आराम, सुरक्षा, र दीर्घकालीन मौखिक स्वास्थ्य हाम्रो सर्वोच्च "
-"प्राथमिकताहरू हुन्। हाम्रो अनुभवी दन्त टोलीले सफल रूट नहर उपचारहरू प्रदान "
-"गर्न दयालु हेरचाह संग उन्नत प्रविधि संयोजन गर्दछ।"
+"प्राथमिकताहरू हुन्। हाम्रो अनुभवी दन्त टोलीले सफल रूट क्यानल उपचारहरू प्रदान"
+" गर्न दयालु हेरचाह संग उन्नत प्रविधि संयोजन गर्दछ।"
 
 msgid ""
 "Your comprehensive check-up is quick, thorough, and fits easily into your "
@@ -11855,7 +11851,7 @@ msgid ""
 "incredible. It honestly felt no different than getting a regular filling, "
 "and the excruciating pain I had was gone immediately.\\\""
 msgstr ""
-"\"मैले सुनेका सबै डरलाग्दा कथाहरूको कारणले गर्दा म रूट नहर प्राप्त गर्न "
+"\"मैले सुनेका सबै डरलाग्दा कथाहरूको कारणले गर्दा म रूट क्यानल प्राप्त गर्न "
 "डराएको थिएँ। तथापि, निको डेन्टल एण्ड हेल्थ केयरको टोली अविश्वसनीय थियो। यो "
 "इमानदारीपूर्वक नियमित फिलिंग पाउनु भन्दा फरक महसुस भएको थिएन, र मलाई भएको "
 "दर्दनाक पीडा तुरुन्तै हट्यो।\""
@@ -12035,7 +12031,7 @@ msgid "hash"
 msgstr "ह्यास"
 
 msgid "in the Heart of Dhangadhi"
-msgstr "काठमाडौंको मुटुमा"
+msgstr "धनगढीको मुटुमा"
 
 msgid ""
 "it. We use profound local anesthesia so you won't feel anything during the "
@@ -12534,10 +12530,10 @@ msgid ""
 " visual inspection cannot reach. Digital radiography enables early detection"
 " before severe pain or tooth loss occurs."
 msgstr ""
-"50% भन्दा बढी दाँतका गम्भीर समस्याहरू-जस्तै रूट नहरको संक्रमण, गिजाको रोगबाट"
-" हड्डीको क्षति, र इन्टरडेन्टल क्याभिटीहरू - दृश्य निरीक्षण पुग्न नसक्ने "
-"सतहको मुनि विकास हुन्छ। डिजिटल रेडियोग्राफीले गम्भीर दुखाइ वा दाँत हानि हुनु"
-" अघि प्रारम्भिक पत्ता लगाउन सक्षम बनाउँछ।"
+"50% भन्दा बढी दाँतका गम्भीर समस्याहरू-जस्तै रूट क्यानलको संक्रमण, गिजाको "
+"रोगबाट हड्डीको क्षति, र इन्टरडेन्टल क्याभिटीहरू - दृश्य निरीक्षण पुग्न "
+"नसक्ने सतहको मुनि विकास हुन्छ। डिजिटल रेडियोग्राफीले गम्भीर दुखाइ वा दाँत "
+"हानि हुनु अघि प्रारम्भिक पत्ता लगाउन सक्षम बनाउँछ।"
 
 msgid "Percentage Discount (e.g. 10%% OFF)"
 msgstr "प्रतिशत छुट (जस्तै १०% छुट)"
@@ -12776,3 +12772,911 @@ msgstr "शाखाको परिचय"
 
 msgid "Rating"
 msgstr "रेटिङ"
+
+msgid " Portal"
+msgstr " पोर्टल"
+
+msgid "091-591181"
+msgstr "०९१-५९११८१"
+
+msgid "A Trusted Dental Experience in Dhangadhi"
+msgstr "धनगढीमा भरपर्दो दन्त उपचार अनुभव"
+
+msgid ""
+"A comprehensive aesthetic and functional restoration combining crowns, "
+"bridges, and alignment for youthful facial harmony."
+msgstr ""
+"क्राउन, ब्रिज र दाँत मिलाउने उपचारको संयोजनबाट आकर्षक र कार्यात्मक मुस्कान "
+"पुनर्स्थापना।"
+
+msgid "ABOUT NIKO DENTAL AND HEALTH CARE"
+msgstr "निको डेन्टल एण्ड हेल्थ केयरको बारेमा"
+
+msgid "About Clinic"
+msgstr "क्लिनिकको बारेमा"
+
+msgid "About Us — Niko Dental and Health Care | Dhangadhi"
+msgstr "हाम्रो बारेमा — निको डेन्टल एण्ड हेल्थ केयर | धनगढी"
+
+msgid "Accessible by public transport"
+msgstr "सार्वजनिक यातायातबाट सहज पहुँच"
+
+msgid "Advanced dental chairs"
+msgstr "आधुनिक डेन्टल चेयरहरू"
+
+msgid "Affordable Pricing"
+msgstr "किफायती शुल्क"
+
+msgid "Afternoon (12:00 PM – 4:00 PM)"
+msgstr "दिउँसो (१२:०० PM – ४:०० PM)"
+
+msgid "All Articles"
+msgstr "सबै लेखहरू"
+
+msgid "Ask about treatments, pricing, appointments..."
+msgstr "उपचार, शुल्क वा अपोइन्टमेन्ट बारे सोध्नुहोस्..."
+
+msgid ""
+"At Niko Dental and Health Care, we're committed to providing exceptional "
+"dental care that combines expertise, technology, and compassion."
+msgstr ""
+"निको डेन्टल एण्ड हेल्थ केयरमा, हामी विशेषज्ञता, प्रविधि र करुणाको संयोजन "
+"गर्दै उत्कृष्ट दन्त सेवा प्रदान गर्न प्रतिबद्ध छौं।"
+
+msgid ""
+"Available with certified dental specialists and modern clinical equipment at"
+" this branch."
+msgstr ""
+"यस शाखामा प्रमाणित दन्त विशेषज्ञ र आधुनिक उपकरणहरू सहित सेवा उपलब्ध छ।"
+
+msgid "Balanced Gum-to-Tooth Symmetry"
+msgstr "सन्तुलित गिजा र दाँतको सुन्दरता"
+
+msgid "Before & After Outcomes at Niko Dental Dhangadhi"
+msgstr "निको डेन्टल धनगढीमा उपचार अघिको र पछिको नतिजा"
+
+msgid "Before & After: Dentures Transformation"
+msgstr "उपचार अघि र पछि: डेन्चर (दाँत सेट) रूपान्तरण"
+
+msgid "Blog & Journal"
+msgstr "ब्लग र जर्नल"
+
+msgid "Blog categories"
+msgstr "ब्लग वर्गहरू"
+
+msgid "Book Appointment at"
+msgstr "अपोइन्टमेन्ट बुक गर्नुहोस्:"
+
+msgid "Book Appointment at This Branch"
+msgstr "यस शाखामा अपोइन्टमेन्ट बुक गर्नुहोस्"
+
+msgid "Book Appointment →"
+msgstr "अपोइन्टमेन्ट बुक गर्नुहोस् →"
+
+msgid "Book This Service"
+msgstr "यो सेवा बुक गर्नुहोस्"
+
+msgid "Book at this Branch"
+msgstr "यस शाखामा बुक गर्नुहोस्"
+
+msgid "Branch"
+msgstr "शाखा"
+
+msgid "Branch Email"
+msgstr "शाखा इमेल"
+
+msgid "Branch Notification Email"
+msgstr "शाखा सूचना इमेल"
+
+msgid "Branch Reception Desk"
+msgstr "शाखा रिसेप्सन डेस्क"
+
+msgid "Browse All Guides"
+msgstr "सबै गाइडहरू हेर्नुहोस्"
+
+msgid "Call 091-591181"
+msgstr "०९१-५९११८१ मा कल गर्नुहोस्"
+
+msgid "Campus Chowk, Campus Road, Dhangadhi 10900"
+msgstr "क्याम्पस चोक, क्याम्पस रोड, धनगढी १०९००"
+
+msgid ""
+"Campus Chowk, Campus Road, Dhangadhi 10900 — Open 7 days a week, 7:30 AM to "
+"7:30 PM."
+msgstr ""
+"क्याम्पस चोक, क्याम्पस रोड, धनगढी १०९०० — हप्ताको ७ दिन, बिहान ७:३० देखि "
+"साँझ ७:३० बजेसम्म खुला।"
+
+msgid "Central Clinic"
+msgstr "केन्द्रीय क्लिनिक"
+
+msgid "Central Dhangadhi location"
+msgstr "धनगढीको मुख्य स्थान"
+
+msgid "Chat with Niko Dental Assistant"
+msgstr "निको डेन्टल सहायकसँग कुरा गर्नुहोस्"
+
+msgid ""
+"Choose your preferred branch and submit your details to book your "
+"consultation."
+msgstr "परामर्श बुक गर्न आफ्नो मनपर्ने शाखा छान्नुहोस् र विवरण पठाउनुहोस्।"
+
+msgid "Clear Aligners & Braces"
+msgstr "क्लियर एलाइनर र ब्रेसेस"
+
+msgid "Clear Aligners Before and After - Niko Dental"
+msgstr "क्लियर एलाइनर उपचार अघि र पछि - निको डेन्टल"
+
+msgid "Clear Aligners Midline Correction Before & After"
+msgstr "क्लियर एलाइनर मिडलाइन सुधार (अघि र पछि)"
+
+msgid "Clinic & Contact"
+msgstr "क्लिनिक र सम्पर्क"
+
+msgid "Clinical Care & Specialties"
+msgstr "क्लिनिकल सेवा र विशेषज्ञता"
+
+msgid "Close Assistant"
+msgstr "सहायक बन्द गर्नुहोस्"
+
+msgid "Comfortable waiting area"
+msgstr "आरामदायी प्रतीक्षा कक्ष"
+
+msgid "Comprehensive Services"
+msgstr "सम्पूर्ण दन्त सेवाहरू"
+
+msgid ""
+"Comprehensive treatments delivered by certified dental surgeons with digital"
+" diagnostics and pain-free protocols."
+msgstr ""
+"प्रमाणित दन्त चिकित्सकहरूद्वारा डिजिटल प्रविधि र दुखाइरहित विधिबाट सम्पूर्ण "
+"दन्त उपचार।"
+
+msgid ""
+"Contact Niko Dental and Health Care in Dhangadhi. Book an appointment, view "
+"our clinic location at Campus Chowk, Campus Road, Dhangadhi 10900, or call "
+"for dental care."
+msgstr ""
+"धनगढीस्थित निको डेन्टल एण्ड हेल्थ केयरमा सम्पर्क गर्नुहोस्। क्याम्पस चोक, "
+"क्याम्पस रोड, धनगढी १०९०० मा अपोइन्टमेन्ट बुक गर्नुहोस् वा कल गर्नुहोस्।"
+
+msgid "Continue Reading"
+msgstr "पढ्न जारी राख्नुहोस्"
+
+msgid "Convenient Location"
+msgstr "सुविधाजनक स्थान"
+
+msgid ""
+"Conveniently located at Campus Chowk, Campus Road, Dhangadhi 10900, easily "
+"accessible with parking, open 7 days a week from 7:30 AM to 7:30 PM."
+msgstr ""
+"क्याम्पस चोक, क्याम्पस रोड, धनगढी १०९०० मा सुविधाजनक रूपमा अवस्थित, पार्किङ "
+"सुविधा सहित हप्ताको ७ दिन बिहान ७:३० देखि साँझ ७:३० बजेसम्म खुला।"
+
+msgid ""
+"Conveniently located at Campus Chowk, Campus Road, Dhangadhi with accessible"
+" parking, peaceful clinical rooms, and modern digital facilities."
+msgstr ""
+"क्याम्पस चोक, क्याम्पस रोड, धनगढीमा पार्किङ सुविधा, शान्त उपचार कक्ष र "
+"आधुनिक डिजिटल प्रविधिसहित अवस्थित।"
+
+msgid "Copied!"
+msgstr "कपी भयो!"
+
+msgid "Copy Link"
+msgstr "लिङ्क कपी गर्नुहोस्"
+
+msgid "Cosmetic dentistry"
+msgstr "कस्मेटिक दन्त चिकित्सा"
+
+msgid "Crowns and Bridges Niko Dental"
+msgstr "क्राउन र ब्रिज - निको डेन्टल"
+
+msgid ""
+"Custom-fitted precision dentures restoring proper bite height, comfortable "
+"chewing, and natural facial aesthetics."
+msgstr ""
+"सही टोकाइ, सहज चपाउने क्षमता र प्राकृतिक मुस्कान फर्काउने कस्टम-फिट डेन्चर।"
+
+msgid ""
+"Customized clear aligner trays delivered midline harmony and a straight, "
+"radiant smile without metal wires."
+msgstr ""
+"धातुको तार बिना नै दाँत सिधा र चम्किलो मुस्कान दिने कस्टम क्लियर एलाइनर।"
+
+msgid ""
+"Dedicated dental care center equipped with modern diagnostic imaging, "
+"sterilized operatories, and experienced specialist dental surgeons."
+msgstr ""
+"आधुनिक डिजिटल एक्स-रे, निर्मलीकृत उपचार कक्ष र अनुभवी विशेषज्ञ दन्त "
+"चिकित्सकहरू भएको समर्पित दन्त सेवा केन्द्र।"
+
+msgid "Dental Blog"
+msgstr "दन्त ब्लग"
+
+msgid "Dental Crowns & Bridges"
+msgstr "डेन्टल क्राउन र ब्रिज"
+
+msgid "Dental Filling Niko Dental"
+msgstr "दाँत फिलिङ - निको डेन्टल"
+
+msgid "Dental Health & Oral Care Guides"
+msgstr "दन्त स्वास्थ्य तथा मुख हेरचाह गाइडहरू"
+
+msgid "Dental Health Journal & Articles"
+msgstr "दन्त स्वास्थ्य जर्नल र लेखहरू"
+
+msgid "Dental Implant & Smile Restoration"
+msgstr "डेन्टल इम्प्लान्ट र मुस्कान पुनर्स्थापना"
+
+msgid "Dental Implant Before & After"
+msgstr "डेन्टल इम्प्लान्ट उपचार अघि र पछि"
+
+msgid "Dental Implant Before and After - Niko Dental"
+msgstr "डेन्टल इम्प्लान्ट अघि र पछि - निको डेन्टल"
+
+msgid "Dental Implants Niko Dental"
+msgstr "डेन्टल इम्प्लान्ट - निको डेन्टल"
+
+msgid ""
+"Dental surgery & oral health specialist team at Niko Dental and Health Care,"
+" Campus Chowk, Dhangadhi."
+msgstr ""
+"क्याम्पस चोक, धनगढीस्थित निको डेन्टल एण्ड हेल्थ केयरको दन्त शल्यक्रिया तथा "
+"मुख स्वास्थ्य विशेषज्ञ टोली।"
+
+msgid "Dentures & Crowns"
+msgstr "डेन्चर र क्राउन"
+
+msgid "Dentures Niko Dental"
+msgstr "डेन्चर - निको डेन्टल"
+
+msgid "Dentures Treatment Before & After"
+msgstr "डेन्चर उपचार अघि र पछि"
+
+msgid "Dentures Treatment Before and After - Niko Dental"
+msgstr "डेन्चर उपचार अघि र पछि - निको डेन्टल"
+
+msgid "Detailed treatment explanations"
+msgstr "उपचारको विस्तृत जानकारी"
+
+msgid "Dhangadhi 10900"
+msgstr "धनगढी १०९००"
+
+msgid "Dhangadhi Clinic"
+msgstr "धनगढी क्लिनिक"
+
+msgid "Dhangadhi's Trusted Dental & Health Care Center"
+msgstr "धनगढीको भरपर्दो दन्त तथा स्वास्थ्य सेवा केन्द्र"
+
+msgid ""
+"Dhangadhi's premier modern dental facility at Campus Chowk, dedicated to "
+"pain-free, precise treatments with advanced digital diagnostics, "
+"international sterilisation protocols, and compassionate patient care."
+msgstr ""
+"क्याम्पस चोक, धनगढीस्थित आधुनिक डिजिटल निदान, अन्तर्राष्ट्रिय निर्मलीकरण "
+"मापदण्ड र दुखाइरहित उपचारमा समर्पित प्रमुख दन्त सेवा केन्द्र।"
+
+msgid "Digital Dental RVG X-Ray"
+msgstr "डिजिटल डेन्टल RVG एक्स-रे"
+
+msgid "Digital Dental X-Ray Niko Dental"
+msgstr "डिजिटल डेन्टल एक्स-रे - निको डेन्टल"
+
+msgid "Digital X-ray systems"
+msgstr "डिजिटल एक्स-रे प्रणाली"
+
+msgid "Direct & Verified Clinical Guidance • Niko Dental and Health Care"
+msgstr ""
+"प्रत्यक्ष र प्रमाणित क्लिनिकल मार्गदर्शन • निको डेन्टल एण्ड हेल्थ केयर"
+
+msgid "Direct Phone"
+msgstr "प्रत्यक्ष फोन"
+
+msgid "Directions"
+msgstr "दिशा-निर्देशन"
+
+msgid "Easy parking available"
+msgstr "सहज पार्किङ उपलब्ध"
+
+msgid ""
+"Evidence-based treatment breakdowns, preventive care advice, and specialist "
+"insights written by the dental surgeons at Niko Dental Dhangadhi."
+msgstr ""
+"निको डेन्टल धनगढीका दन्त चिकित्सकहरूद्वारा लिखित प्रमाणमा आधारित उपचार "
+"जानकारी र सल्लाह।"
+
+msgid ""
+"Experience pain-free, world-class dental care at Niko Dental and Health "
+"Care, Campus Chowk, Dhangadhi. Offering implants, root canal, braces, teeth "
+"whitening, and general dentistry."
+msgstr ""
+"क्याम्पस चोक, धनगढीस्थित निको डेन्टल एण्ड हेल्थ केयरमा दुखाइरहित विश्वस्तरीय"
+" दन्त सेवा अनुभव गर्नुहोस्। इम्प्लान्ट, रूट क्यानल, ब्रेसेस, दाँत सफाइ र "
+"सामान्य दन्त सेवाहरू उपलब्ध छन्।"
+
+msgid "Expert Dental Team"
+msgstr "विशेषज्ञ दन्त टोली"
+
+msgid ""
+"Explore 3D treatment walk-throughs, patient smile transformations, dental "
+"implant guides, and oral hygiene tips from the Niko Dental clinical team."
+msgstr ""
+"निको डेन्टल टोलीबाट ३डी उपचार प्रक्रिया, बिरामी मुस्कान रूपान्तरण र मुख "
+"स्वास्थ्य सुझावहरू हेर्नुहोस्।"
+
+msgid "Explore Topics"
+msgstr "विषयहरू हेर्नुहोस्"
+
+msgid ""
+"Explore all Niko Dental and Health Care branches, available specialist "
+"services, contact details, and interactive Google Maps locations."
+msgstr ""
+"निको डेन्टल एण्ड हेल्थ केयरका सबै शाखा, विशेषज्ञ सेवाहरू, सम्पर्क विवरण र "
+"गुगल नक्सा हेर्नुहोस्।"
+
+msgid ""
+"Explore real patient before and after smile transformations achieved at Niko"
+" Dental and Health Care."
+msgstr ""
+"निको डेन्टल एण्ड हेल्थ केयरमा भएका वास्तविक बिरामीहरूको उपचार अघि र पछिका "
+"मुस्कान रूपान्तरणहरू हेर्नुहोस्।"
+
+msgid ""
+"Explore transparent and competitive treatment fees at Niko Dental and Health"
+" Care Dhangadhi. View pricing in NPR and USD with no hidden costs."
+msgstr ""
+"निको डेन्टल एण्ड हेल्थ केयर धनगढीको पारदर्शी र प्रतिस्पर्धी उपचार शुल्क NPR "
+"र USD मा हेर्नुहोस्।"
+
+msgid "Fair Pricing"
+msgstr "उचित मूल्य"
+
+msgid "Featured Guide"
+msgstr "विशेष गाइड"
+
+msgid "Filtered View"
+msgstr "छानिएको नतिजा"
+
+msgid "Find Niko Dental in Dhangadhi"
+msgstr "धनगढीमा निको डेन्टल फेला पार्नुहोस्"
+
+msgid "Find Us in Dhangadhi and Kathmandu"
+msgstr "धनगढी र काठमाडौंमा हामीलाई फेला पार्नुहोस्"
+
+msgid "Flexible payment options"
+msgstr "लचिलो भुक्तानी विकल्पहरू"
+
+msgid "Follow-up care included"
+msgstr "फलो-अप हेरचाह समावेश"
+
+msgid "Found this helpful? Share with someone:"
+msgstr "उपयोगी लाग्यो? अरूसँग सेयर गर्नुहोस्:"
+
+msgid ""
+"From routine check-ups to complex procedures, we offer a complete range of "
+"dental services under one roof, eliminating the need for multiple clinic "
+"visits."
+msgstr ""
+"सामान्य जाँचदेखि जटिल उपचारसम्म, हामी एउटै छानामुनि सम्पूर्ण दन्त सेवाहरू "
+"प्रदान गर्दछौं।"
+
+msgid "Full Smile Makeover Before & After"
+msgstr "पूर्ण मुस्कान रूपान्तरण (अघि र पछि)"
+
+msgid "Full Smile Makeover Before and After - Niko Dental"
+msgstr "पूर्ण मुस्कान रूपान्तरण अघि र पछि - निको डेन्टल"
+
+msgid "General Dentistry Niko Dental"
+msgstr "साधारण दन्त चिकित्सा - निको डेन्टल"
+
+msgid "Gentle, compassionate care"
+msgstr "सौम्य र हेरचाहपूर्ण सेवा"
+
+msgid "Get Directions on Google Maps →"
+msgstr "गुगल म्याप्समा दिशा हेर्नुहोस् →"
+
+msgid "Guides"
+msgstr "गाइडहरू"
+
+msgid "Gum Care & General"
+msgstr "गिजाको हेरचाह र सामान्य"
+
+msgid "Gum Contouring (Before & After)"
+msgstr "गिजा कन्टुरिङ (अघि र पछि)"
+
+msgid "Gum and Periodontal Care Niko Dental"
+msgstr "गिजा र पेरियोडोन्टल हेरचाह - निको डेन्टल"
+
+msgid ""
+"Hardened stains and discoloration removed to restore enamel radiance and "
+"reveal a brighter, healthier smile."
+msgstr "कडा दाग र पहेँलोपन हटाएर चम्किलो र स्वस्थ मुस्कान पुनःस्थापना।"
+
+msgid "Hours"
+msgstr "खुल्ने समय"
+
+msgid ""
+"If you are experiencing severe toothache, acute swelling, continuous "
+"bleeding, or trauma from an accident, call our emergency line immediately at"
+" 091-591181 / 981-2646607 or message our WhatsApp desk. We maintain priority"
+" slots daily for immediate same-day pain relief."
+msgstr ""
+"तीव्र दाँत दुखाइ, सुन्निने, लगातार रगत बग्ने वा दुर्घटनाको चोटपटक भएमा "
+"तुरुन्तै ०९१-५९११८१ / ९८१-२६४६६०७ मा कल गर्नुहोस् वा व्हाट्सएपमा सन्देश "
+"पठाउनुहोस्।"
+
+msgid "In This Guide"
+msgstr "यस गाइडमा"
+
+msgid "Insurance accepted"
+msgstr "बीमा स्वीकार गरिन्छ"
+
+msgid ""
+"Invisible, durable composite restorations to stop tooth decay, relieve "
+"sensitivity, and preserve your natural tooth structure in Campus Chowk, "
+"Dhangadhi."
+msgstr ""
+"क्याम्पस चोक, धनगढीमा दाँतको क्षय रोक्न र प्राकृतिक दाँत जोगाउन टिकाउ र "
+"नदेखिने कम्पोजिट फिलिङ।"
+
+msgid "Key Clinical Overview"
+msgstr "मुख्य क्लिनिकल विवरण"
+
+msgid "Laser Gum Contouring Before & After"
+msgstr "लेजर गिजा कन्टुरिङ (अघि र पछि)"
+
+msgid "Laser Gum Contouring Before and After - Niko Dental"
+msgstr "लेजर गिजा कन्टुरिङ अघि र पछि - निको डेन्टल"
+
+msgid ""
+"Laser gum recontouring to eliminate uneven gum lines, creating balanced "
+"proportions and an attractive smile frame."
+msgstr "असमान गिजा मिलाएर आकर्षक र सन्तुलित मुस्कान बनाउने लेजर गिजा उपचार।"
+
+msgid "Latest Clinical Articles"
+msgstr "पछिल्ला क्लिनिकल लेखहरू"
+
+msgid ""
+"Learn about Niko Dental and Health Care in Campus Chowk, Dhangadhi offering "
+"ethical, patient-focused, and comprehensive oral healthcare."
+msgstr ""
+"क्याम्पस चोक, धनगढीमा नैतिक, बिरामी-केन्द्रित र सम्पूर्ण मुख स्वास्थ्य सेवा "
+"प्रदान गर्ने निको डेन्टल एण्ड हेल्थ केयरको बारेमा जान्नुहोस्।"
+
+msgid ""
+"Located at Campus Chowk, Campus Road, Dhangadhi, we're easily accessible "
+"from all parts of the city. When you search for \\\"dental clinic near "
+"me,\\\" we're here to serve you."
+msgstr ""
+"क्याम्पस चोक, क्याम्पस रोड, धनगढीमा अवस्थित भएकोले शहरको जुनसुकै भागबाट पनि "
+"सहजै पुग्न सकिन्छ।"
+
+msgid "Location / Address"
+msgstr "स्थान / ठेगाना"
+
+msgid "Main Central Clinic"
+msgstr "मुख्य केन्द्रीय क्लिनिक"
+
+msgid "Matching Articles"
+msgstr "मिल्दा लेखहरू"
+
+msgid "Modern Pharmacy and Medical Healthcare Facility"
+msgstr "आधुनिक फार्मेसी तथा स्वास्थ्य सेवा सुविधा"
+
+msgid "Modern Technology"
+msgstr "आधुनिक प्रविधि"
+
+msgid "Modern treatment tools"
+msgstr "आधुनिक उपचार उपकरणहरू"
+
+msgid "More Clinic Centers"
+msgstr "थप क्लिनिक केन्द्रहरू"
+
+msgid "More Dental Health Guides"
+msgstr "थप दन्त स्वास्थ्य गाइडहरू"
+
+msgid "Morning (7:30 AM – 12:00 PM)"
+msgstr "बिहान (७:३० AM – १२:०० PM)"
+
+msgid "Natural Denture Rehabilitation"
+msgstr "प्राकृतिक डेन्चर पुनर्स्थापना"
+
+msgid "Niko Clinical Journal"
+msgstr "निको क्लिनिकल जर्नल"
+
+msgid "Niko Dental AI"
+msgstr "निको डेन्टल एआई"
+
+msgid "Niko Dental Clinic Branch"
+msgstr "निको डेन्टल क्लिनिक शाखा"
+
+msgid "Niko Dental Dhangadhi"
+msgstr "निको डेन्टल धनगढी"
+
+msgid "Niko Dental Reception Lounge & Patient Welcome Desk — Dhangadhi"
+msgstr "निको डेन्टल रिसेप्सन लाउन्ज र स्वागत डेस्क — धनगढी"
+
+msgid ""
+"Niko Dental and Health Care is a highly-rated multispecialty dental practice"
+" at Campus Chowk, Campus Road, Dhangadhi, dedicated to providing patient-"
+"focused, ethical, and comprehensive oral healthcare for individuals and "
+"families."
+msgstr ""
+"निको डेन्टल एण्ड हेल्थ केयर क्याम्पस चोक, क्याम्पस रोड, धनगढीमा अवस्थित "
+"परिवार र व्यक्तिहरूका लागि नैतिक र सम्पूर्ण दन्त सेवा प्रदान गर्ने "
+"बहु-विशेषज्ञ दन्त क्लिनिक हो।"
+
+msgid ""
+"Niko Dental and Health Care is located at Campus Chowk, Campus Road, "
+"Dhangadhi 10900 (easily accessible from all areas of Dhangadhi)."
+msgstr ""
+"निको डेन्टल एण्ड हेल्थ केयर क्याम्पस चोक, क्याम्पस रोड, धनगढी १०९०० मा "
+"अवस्थित छ (धनगढीका सबै क्षेत्रबाट सहज पहुँच)।"
+
+msgid ""
+"Niko Dental and Health Care was founded with a simple belief: every patient "
+"deserves respectful, ethical, and personalized dental care. What began as a "
+"vision to create a patient-first dental practice has grown into a trusted "
+"multispecialty clinic serving families across Dhangadhi and surrounding "
+"areas."
+msgstr ""
+"निको डेन्टल एण्ड हेल्थ केयर हरेक बिरामीले सम्मानजनक, नैतिक र व्यक्तिगत दन्त "
+"हेरचाह पाउनुपर्छ भन्ने विश्वासका साथ स्थापना गरिएको हो। आज यो धनगढी र "
+"आसपासका क्षेत्रका परिवारहरूको भरपर्दो बहु-विशेषज्ञ क्लिनिक बनेको छ।"
+
+msgid "Niko Dental and Health Care | Dental Clinic in Dhangadhi, Nepal"
+msgstr "निको डेन्टल एण्ड हेल्थ केयर | धनगढी, नेपालको दन्त क्लिनिक"
+
+msgid "Niko Dental is replying..."
+msgstr "निको डेन्टल जवाफ दिँदैछ..."
+
+msgid "OUR CLINIC LOCATIONS"
+msgstr "हाम्रा क्लिनिक स्थानहरू"
+
+msgid "Official"
+msgstr "आधिकारिक"
+
+msgid "Online • 24/7 "
+msgstr "अनलाइन • २४/७ "
+
+msgid "Open Directions in Maps"
+msgstr "नक्सामा दिशा खोल्नुहोस्"
+
+msgid "Open Niko Dental Assistant"
+msgstr "निको डेन्टल सहायक खोल्नुहोस्"
+
+msgid "Opening Hours"
+msgstr "खुल्ने समय"
+
+msgid "Orthodontic (Braces)"
+msgstr "अर्थोडोन्टिक (ब्रेसेस)"
+
+msgid "Orthodontic Braces & Aligners"
+msgstr "अर्थोडोन्टिक ब्रेसेस र एलाइनर"
+
+msgid "Orthodontic services"
+msgstr "अर्थोडोन्टिक सेवाहरू"
+
+msgid "Orthodontics Braces Before and After - Niko Dental"
+msgstr "अर्थोडोन्टिक्स ब्रेसेस अघि र पछि - निको डेन्टल"
+
+msgid "Orthodontics and Braces Niko Dental"
+msgstr "अर्थोडोन्टिक्स र ब्रेसेस - निको डेन्टल"
+
+msgid "Orthodontics — Braces Before & After"
+msgstr "अर्थोडोन्टिक्स — ब्रेसेस अघि र पछि"
+
+msgid "Our Clinic Branches"
+msgstr "हाम्रा क्लिनिक शाखाहरू"
+
+msgid ""
+"Our team consists of highly qualified and experienced dentists and "
+"orthodontists who are passionate about oral health. Each member brings "
+"specialized skills to ensure you receive the best possible care."
+msgstr ""
+"हाम्रो टोलीमा मुखको स्वास्थ्यप्रति समर्पित उच्च योग्यता र अनुभव भएका दन्त "
+"चिकित्सक तथा अर्थोडोन्टिस्टहरू रहेका छन्।"
+
+msgid "Pain management options"
+msgstr "दुखाइ व्यवस्थापन विकल्पहरू"
+
+msgid "Patient Care"
+msgstr "बिरामी हेरचाह"
+
+msgid "Patient-Centered Care"
+msgstr "बिरामी-केन्द्रित हेरचाह"
+
+msgid "Periodontal Gum Treatment"
+msgstr "पेरियोडोन्टल गिजा उपचार"
+
+msgid "Periodontics — Gum Contouring"
+msgstr "पेरियोडोन्टिक्स — गिजा कन्टुरिङ"
+
+msgid ""
+"Permanent implant restoration halting bone loss and blending naturally with "
+"the patient's adjacent teeth."
+msgstr ""
+"हड्डी खिइन नदिने र छेउका प्राकृतिक दाँतसँग मिल्ने स्थायी इम्प्लान्ट उपचार।"
+
+msgid "Pharmacy & Clinical Facility"
+msgstr "फार्मेसी र क्लिनिकल सुविधा"
+
+msgid "Preventive dentistry"
+msgstr "रोकथाम दन्त चिकित्सा"
+
+msgid "Price ($ USD)"
+msgstr "शुल्क ($ USD)"
+
+msgid "Price (NPR)"
+msgstr "शुल्क (NPR)"
+
+msgid "Professional In-Office Brightening"
+msgstr "व्यावसायिक क्लिनिकल दाँत चम्काउने सेवा"
+
+msgid ""
+"Professional in-office whitening delivered an 8-shade improvement in a "
+"single comfortable clinical appointment."
+msgstr ""
+"एकै आरामदायी क्लिनिकल भ्रमणमा ८-शेडसम्म दाँत चम्काउने व्यावसायिक ह्वाइटनिङ।"
+
+msgid ""
+"Quality dental care shouldn't break the bank. We offer competitive, "
+"transparent pricing with no hidden costs, making professional dental "
+"services accessible to everyone in Dhangadhi."
+msgstr ""
+"गुणस्तरीय दन्त सेवा महँगो हुनु हुँदैन। हामी धनगढीका सबैका लागि बिना कुनै "
+"लुकेको शुल्क पारदर्शी र किफायती मूल्य प्रदान गर्दछौं।"
+
+msgid ""
+"Reach out directly to our branch team for appointments, inquiries, or urgent"
+" dental assistance."
+msgstr ""
+"अपोइन्टमेन्ट, सोधपुछ वा आकस्मिक दन्त सहायताका लागि सिधै हाम्रो शाखा टोलीमा "
+"सम्पर्क गर्नुहोस्।"
+
+msgid "Read Guide"
+msgstr "गाइड पढ्नुहोस्"
+
+msgid "Read guide"
+msgstr "गाइड पढ्नुहोस्"
+
+msgid "Real Patient Result"
+msgstr "वास्तविक बिरामी नतिजा"
+
+msgid "Real Patient Smile Transformation - Niko Dental"
+msgstr "वास्तविक बिरामी मुस्कान रूपान्तरण - निको डेन्टल"
+
+msgid "Rehabilitation (Before & After)"
+msgstr "पुनर्स्थापना (अघि र पछि)"
+
+msgid "Reset Chat"
+msgstr "च्याट रिसेट गर्नुहोस्"
+
+msgid "Restorative treatments"
+msgstr "पुनर्स्थापनात्मक उपचारहरू"
+
+msgid "Restorative — Dentures"
+msgstr "पुनर्स्थापना — डेन्चर"
+
+msgid "Root Canal Treatment Niko Dental"
+msgstr "रूट क्यानल उपचार - निको डेन्टल"
+
+msgid "Schedule Checkup"
+msgstr "जाँचको समय लिनुहोस्"
+
+msgid ""
+"Schedule a personalized consultation with the certified dental surgeons at "
+"Niko Dental and Health Care Dhangadhi."
+msgstr ""
+"निको डेन्टल एण्ड हेल्थ केयर धनगढीका प्रमाणित दन्त चिकित्सकहरूसँग व्यक्तिगत "
+"परामर्श बुक गर्नुहोस्।"
+
+msgid "Seamless Tooth Replacement"
+msgstr "सहज र प्राकृतिक दाँत प्रतिस्थापन"
+
+msgid "Search"
+msgstr "खोज्नुहोस्"
+
+msgid "Search Results for"
+msgstr "खोज नतिजा:"
+
+msgid "Search articles"
+msgstr "लेखहरू खोज्नुहोस्"
+
+msgid "Search dental topics..."
+msgstr "दन्त विषयहरू खोज्नुहोस्..."
+
+msgid ""
+"Select any branch below to view full treatment services, branch contact "
+"information, interactive directions map, and online booking."
+msgstr ""
+"संपूर्ण उपचार सेवा, सम्पर्क जानकारी, नक्सा र अनलाइन बुकिङ हेर्न तलको कुनै "
+"पनि शाखा छान्नुहोस्।"
+
+msgid "Selected Branch Desk"
+msgstr "छानिएको शाखा डेस्क"
+
+msgid "Show All Articles"
+msgstr "सबै लेखहरू देखाउनुहोस्"
+
+msgid ""
+"Show this QR code or your Booking ID when you arrive at Niko Dental and "
+"Health Care."
+msgstr ""
+"निको डेन्टल एण्ड हेल्थ केयरमा आउँदा यो QR कोड वा बुकिङ आईडी देखाउनुहोस्।"
+
+msgid ""
+"Speak directly with our specialists or reserve a same-day checkup at Campus "
+"Chowk."
+msgstr ""
+"हाम्रा विशेषज्ञहरूसँग सिधै कुरा गर्नुहोस् वा क्याम्पस चोकमा सोही दिनको जाँच "
+"बुक गर्नुहोस्।"
+
+msgid "Special discounts available"
+msgstr "विशेष छुट उपलब्ध"
+
+msgid "Step 3: Before & After Outcome"
+msgstr "चरण ३: उपचार अघि र पछिको नतिजा"
+
+msgid ""
+"Step inside Niko Dental and Health Care — a modern, calming dental "
+"environment in Dhangadhi."
+msgstr ""
+"धनगढीको आधुनिक र शान्त दन्त वातावरण — निको डेन्टल एण्ड हेल्थ केयरमा स्वागत "
+"छ।"
+
+msgid "Sterilization equipment"
+msgstr "निर्मलीकरण (स्टेरिलाइजेसन) उपकरण"
+
+msgid "THE NIKO DENTAL STANDARD"
+msgstr "निको डेन्टल मापदण्ड"
+
+msgid "Teeth Whitening Before & After"
+msgstr "दाँत सेतो बनाउने (अघि र पछि)"
+
+msgid "Teeth Whitening Before and After - Niko Dental"
+msgstr "दाँत सेतो बनाउने अघि र पछि - निको डेन्टल"
+
+msgid "Teeth Whitening and Scaling Niko Dental"
+msgstr "दाँत सेतो बनाउने र स्केलिङ - निको डेन्टल"
+
+msgid "Transformations"
+msgstr "रूपान्तरणहरू"
+
+msgid ""
+"Transparent and itemized treatment fees displayed in NPR and estimated USD "
+"($)"
+msgstr "NPR र अनुमानित USD ($) मा पारदर्शी उपचार शुल्क विवरण"
+
+msgid "Transparent cost structure"
+msgstr "पारदर्शी शुल्क संरचना"
+
+msgid ""
+"Try searching for another dental topic or explore all clinical categories "
+"above."
+msgstr "अर्को दन्त विषय खोज्नुहोस् वा माथिका वर्गहरू हेर्नुहोस्।"
+
+msgid "VISIT OUR CLINIC"
+msgstr "हाम्रो क्लिनिक भ्रमण गर्नुहोस्"
+
+msgid "View All 11 Treatments →"
+msgstr "सबै ११ उपचारहरू हेर्नुहोस् →"
+
+msgid "View All Branches"
+msgstr "सबै शाखाहरू हेर्नुहोस्"
+
+msgid "View All Treatments →"
+msgstr "सबै उपचारहरू हेर्नुहोस् →"
+
+msgid "View Branch"
+msgstr "शाखा हेर्नुहोस्"
+
+msgid "View Details"
+msgstr "विवरण हेर्नुहोस्"
+
+msgid "View Full Photo"
+msgstr "पूरा फोटो हेर्नुहोस्"
+
+msgid "View Treatment Guide"
+msgstr "उपचार गाइड हेर्नुहोस्"
+
+msgid "Visit Branch Page"
+msgstr "शाखा पृष्ठ हेर्नुहोस्"
+
+msgid "Visit Us in Person"
+msgstr "प्रत्यक्ष भ्रमण गर्नुहोस्"
+
+msgid ""
+"Visit our state-of-the-art dental centers in Dhangadhi for world-class, "
+"painless oral healthcare, advanced 3D diagnostics, and verified specialist "
+"care."
+msgstr ""
+"विश्वस्तरीय, दुखाइरहित मुख स्वास्थ्य सेवा, आधुनिक ३डी निदान र विशेषज्ञ "
+"हेरचाहको लागि धनगढीस्थित हाम्रा अत्याधुनिक दन्त केन्द्रहरूमा आउनुहोस्।"
+
+msgid "WHY CHOOSE NIKO DENTAL"
+msgstr "निको डेन्टल नै किन छान्ने"
+
+msgid ""
+"We invest in the latest dental technology to provide accurate diagnoses and "
+"effective treatments. Our state-of-the-art equipment ensures precision and "
+"comfort."
+msgstr ""
+"सही निदान र प्रभावकारी उपचारको लागि हामी नवीनतम दन्त प्रविधिमा लगानी गर्छौं।"
+" हाम्रा अत्याधुनिक उपकरणहरूले सटीकता र आराम सुनिश्चित गर्दछन्।"
+
+msgid "What Makes Us the Best Dental Clinic in Dhangadhi?"
+msgstr "हामीलाई धनगढीको उत्कृष्ट दन्त क्लिनिक के ले बनाउँछ?"
+
+msgid "Wisdom Tooth & Extraction"
+msgstr "अक्कल बंगारा र दाँत निकाल्ने"
+
+msgid "Wisdom Tooth and Extractions Niko Dental"
+msgstr "अक्कल बंगारा र दाँत निकाल्ने - निको डेन्टल"
+
+msgid ""
+"Yes, 100% of the photos and clinical transformations showcased in our "
+"gallery are authentic, unedited clinical records of patients treated by Niko"
+" Dental Specialist Team and our clinical team at Niko Dental and Health Care"
+" in Campus Chowk, Dhangadhi, published with patient consent."
+msgstr ""
+"हो, हाम्रो ग्यालरीमा देखाइएका १००% तस्बिरहरू क्याम्पस चोक, धनगढीस्थित निको "
+"डेन्टल विशेषज्ञ टोलीद्वारा उपचार गरिएका वास्तविक बिरामीहरूको सहमतिमा "
+"प्रकाशित गरिएका हुन्।"
+
+msgid ""
+"You are always welcome to visit our clinic in Campus Chowk, Campus Road, "
+"Dhangadhi during opening hours (7:30 AM – 7:30 PM daily). Our reception team"
+" will be glad to give you a tour of our sterilization facilities and answer "
+"any questions."
+msgstr ""
+"दैनिक बिहान ७:३० देखि साँझ ७:३० बजेसम्म क्याम्पस चोक, क्याम्पस रोड, "
+"धनगढीस्थित हाम्रो क्लिनिकमा तपाईंलाई सधैं स्वागत छ। हाम्रो रिसेप्सन टोलीले "
+"तपाईंलाई निर्मलीकरण सुविधाहरू देखाउन र प्रश्नहरूको उत्तर दिन खुसीसाथ सहयोग "
+"गर्नेछ।"
+
+msgid ""
+"You can book an appointment by filling out our online booking form, calling "
+"us directly at 091-591181 / 981-2646607 / 984-8631371, or messaging us on "
+"WhatsApp at 981-2646607."
+msgstr ""
+"तपाईं हाम्रो अनलाइन बुकिङ फारम भरेर, ०९१-५९११८१ / ९८१-२६४६६०७ / ९८४-८६३१३७१ "
+"मा कल गरेर वा ९८१-२६४६६०७ मा व्हाट्सएप गरेर अपोइन्टमेन्ट बुक गर्न "
+"सक्नुहुन्छ।"
+
+msgid ""
+"You can book an appointment by filling out our online form, calling us "
+"directly at 091-591181 / 981-2646607 / 984-8631371, or messaging us on "
+"WhatsApp at 981-2646607."
+msgstr ""
+"तपाईं हाम्रो अनलाइन फारम भरेर, ०९१-५९११८१ / ९८१-२६४६६०७ / ९८४-८६३१३७१ मा कल "
+"गरेर वा ९८१-२६४६६०७ मा व्हाट्सएप गरेर अपोइन्टमेन्ट बुक गर्न सक्नुहुन्छ।"
+
+msgid ""
+"You can reach us at 091-591181, 981-2646607, or 984-8631371, message us "
+"directly on WhatsApp, or email Info@nikodental.com.np."
+msgstr ""
+"तपाईं हामीलाई ०९१-५९११८१, ९८१-२६४६६०७, वा ९८४-८६३१३७१ मा कल गर्न, "
+"व्हाट्सएपमा सन्देश पठाउन वा Info@nikodental.com.np मा इमेल गर्न सक्नुहुन्छ।"
+
+msgid ""
+"Your appointment confirmation and alert are dispatched directly to the "
+"selected clinic branch desk for priority scheduling."
+msgstr ""
+"तपाईंको अपोइन्टमेन्ट पुष्टि र सूचना प्राथमिकताको साथ छानिएको क्लिनिक शाखा "
+"डेस्कमा सिधै पठाइन्छ।"
+
+msgid ""
+"Your comfort and satisfaction are our top priorities. We take time to "
+"understand your concerns and create personalized treatment plans that meet "
+"your specific needs."
+msgstr ""
+"तपाईंको आराम र सन्तुष्टि हाम्रो सर्वोच्च प्राथमिकता हो। हामी तपाईंको समस्या "
+"बुझेर व्यक्तिगत उपचार योजना बनाउँछौं।"
+
+msgid "Your message or symptoms (optional)"
+msgstr "तपाईंको सन्देश वा लक्षणहरू (ऐच्छिक)"
+
+msgid "articles"
+msgstr "लेखहरू"
